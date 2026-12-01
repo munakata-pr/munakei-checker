@@ -4,7 +4,7 @@
   "kind": "fix",
   "level": 1,
   "area": "all",
-  "ji": 1,
+  "ji": 0,
   "re": "お店",
   "to": "店",
   "label": "お店→店",
@@ -190,6 +190,57 @@
   "id": "k012",
   "kind": "check",
   "level": 1,
+  "area": "all",
+  "ji": 0,
+  "re": "商談会が開かれた",
+  "to": null,
+  "label": "商談会が開かれた→商談会を行った",
+  "why": "受動態は使わない（リード以外）",
+  "ch": 7,
+  "sec": "7-5 受動態は使わない（リード以外）",
+  "r": "",
+  "stat": "",
+  "n": 0,
+  "src": "guide"
+ },
+ {
+  "id": "k013",
+  "kind": "check",
+  "level": 1,
+  "area": "all",
+  "ji": 0,
+  "re": "協約が結ばれた",
+  "to": null,
+  "label": "協約が結ばれた→○○は、△△と協約を結んだ",
+  "why": "受動態は使わない（リード以外）",
+  "ch": 7,
+  "sec": "7-5 受動態は使わない（リード以外）",
+  "r": "",
+  "stat": "",
+  "n": 0,
+  "src": "guide"
+ },
+ {
+  "id": "k014",
+  "kind": "check",
+  "level": 1,
+  "area": "all",
+  "ji": 0,
+  "re": "今回の視察は[^。、「」\\n]{1,12}?企画された",
+  "to": null,
+  "label": "今回の視察は〜企画された→視察団は今回、〜訪れた",
+  "why": "受動態は使わない（リード以外）",
+  "ch": 7,
+  "sec": "7-5 受動態は使わない（リード以外）",
+  "r": "",
+  "stat": "",
+  "n": 0,
+  "src": "guide"
+ },
+ {
+  "id": "k015",
+  "kind": "check",
+  "level": 1,
   "area": "text",
   "ji": 1,
   "re": "意気込(?=[むんみまめ])",
@@ -204,12 +255,12 @@
   "src": "guide"
  },
  {
-  "id": "k013",
+  "id": "k016",
   "kind": "check",
   "level": 1,
   "area": "text",
   "ji": 1,
-  "re": "(?<=」と|と)呼び[掛か]け|呼び[掛か]け(?=[るたて、])",
+  "re": "(?<=」と|と)呼び[掛か]け|(?<!来場を)呼び[掛か]け(?=[るたて、])",
   "to": null,
   "label": "呼びかける→話す",
   "why": "「呼びかける」は記事末尾の締めだけ。中盤は「話す」",
@@ -221,7 +272,7 @@
   "src": "guide"
  },
  {
-  "id": "k014",
+  "id": "k017",
   "kind": "check",
   "level": 1,
   "area": "text",
@@ -238,7 +289,7 @@
   "src": "guide"
  },
  {
-  "id": "k015",
+  "id": "k018",
   "kind": "check",
   "level": 2,
   "area": "text",
@@ -255,7 +306,7 @@
   "src": "guide"
  },
  {
-  "id": "k016",
+  "id": "k019",
   "kind": "check",
   "level": 1,
   "area": "text",
@@ -272,7 +323,7 @@
   "src": "guide"
  },
  {
-  "id": "k017",
+  "id": "k020",
   "kind": "fix",
   "level": 1,
   "area": "text",
@@ -289,7 +340,7 @@
   "src": "guide"
  },
  {
-  "id": "k018",
+  "id": "k021",
   "kind": "fix",
   "level": 1,
   "area": "text",
@@ -306,7 +357,7 @@
   "src": "guide"
  },
  {
-  "id": "k019",
+  "id": "k022",
   "kind": "fix",
   "level": 1,
   "area": "text",
@@ -323,7 +374,7 @@
   "src": "guide"
  },
  {
-  "id": "k020",
+  "id": "k023",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -340,7 +391,7 @@
   "src": "guide"
  },
  {
-  "id": "k021",
+  "id": "k024",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -357,7 +408,7 @@
   "src": "guide"
  },
  {
-  "id": "k022",
+  "id": "k025",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -374,7 +425,7 @@
   "src": "guide"
  },
  {
-  "id": "k023",
+  "id": "k026",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -391,7 +442,7 @@
   "src": "guide"
  },
  {
-  "id": "k024",
+  "id": "k027",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -408,7 +459,7 @@
   "src": "guide"
  },
  {
-  "id": "k025",
+  "id": "k028",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -425,7 +476,7 @@
   "src": "guide"
  },
  {
-  "id": "k026",
+  "id": "k029",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -442,7 +493,7 @@
   "src": "guide"
  },
  {
-  "id": "k027",
+  "id": "k030",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -459,7 +510,7 @@
   "src": "guide"
  },
  {
-  "id": "k028",
+  "id": "k031",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -476,7 +527,7 @@
   "src": "guide"
  },
  {
-  "id": "k029",
+  "id": "k032",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -493,7 +544,7 @@
   "src": "guide"
  },
  {
-  "id": "k030",
+  "id": "k033",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -510,7 +561,7 @@
   "src": "guide"
  },
  {
-  "id": "k031",
+  "id": "k034",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -527,7 +578,7 @@
   "src": "guide"
  },
  {
-  "id": "k032",
+  "id": "k035",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -544,7 +595,7 @@
   "src": "guide"
  },
  {
-  "id": "k033",
+  "id": "k036",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -561,7 +612,7 @@
   "src": "guide"
  },
  {
-  "id": "k034",
+  "id": "k037",
   "kind": "check",
   "level": 2,
   "area": "text",
@@ -578,7 +629,7 @@
   "src": "guide"
  },
  {
-  "id": "k035",
+  "id": "k038",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -595,7 +646,7 @@
   "src": "guide"
  },
  {
-  "id": "k036",
+  "id": "k039",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -612,7 +663,7 @@
   "src": "guide"
  },
  {
-  "id": "k037",
+  "id": "k040",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -629,7 +680,7 @@
   "src": "guide"
  },
  {
-  "id": "k038",
+  "id": "k041",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -646,7 +697,7 @@
   "src": "guide"
  },
  {
-  "id": "k039",
+  "id": "k042",
   "kind": "check",
   "level": 1,
   "area": "text",
@@ -663,7 +714,7 @@
   "src": "guide"
  },
  {
-  "id": "k040",
+  "id": "k043",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -680,7 +731,7 @@
   "src": "guide"
  },
  {
-  "id": "k041",
+  "id": "k044",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -697,7 +748,7 @@
   "src": "guide"
  },
  {
-  "id": "k042",
+  "id": "k045",
   "kind": "check",
   "level": 1,
   "area": "text",
@@ -714,7 +765,7 @@
   "src": "guide"
  },
  {
-  "id": "k043",
+  "id": "k046",
   "kind": "check",
   "level": 1,
   "area": "text",
@@ -731,7 +782,7 @@
   "src": "guide"
  },
  {
-  "id": "k044",
+  "id": "k047",
   "kind": "check",
   "level": 1,
   "area": "text",
@@ -748,7 +799,7 @@
   "src": "guide"
  },
  {
-  "id": "k045",
+  "id": "k048",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -765,7 +816,7 @@
   "src": "guide"
  },
  {
-  "id": "k046",
+  "id": "k049",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -782,7 +833,7 @@
   "src": "guide"
  },
  {
-  "id": "k047",
+  "id": "k050",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -799,7 +850,7 @@
   "src": "guide"
  },
  {
-  "id": "k048",
+  "id": "k051",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -816,7 +867,7 @@
   "src": "guide"
  },
  {
-  "id": "k049",
+  "id": "k052",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -833,7 +884,7 @@
   "src": "guide"
  },
  {
-  "id": "k050",
+  "id": "k053",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -850,7 +901,7 @@
   "src": "guide"
  },
  {
-  "id": "k051",
+  "id": "k054",
   "kind": "check",
   "level": 1,
   "area": "text",
@@ -867,7 +918,7 @@
   "src": "guide"
  },
  {
-  "id": "k052",
+  "id": "k055",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -884,7 +935,7 @@
   "src": "guide"
  },
  {
-  "id": "k053",
+  "id": "k056",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -901,7 +952,7 @@
   "src": "guide"
  },
  {
-  "id": "k054",
+  "id": "k057",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -918,7 +969,7 @@
   "src": "guide"
  },
  {
-  "id": "k055",
+  "id": "k058",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -935,7 +986,7 @@
   "src": "guide"
  },
  {
-  "id": "k056",
+  "id": "k059",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -952,7 +1003,7 @@
   "src": "guide"
  },
  {
-  "id": "k057",
+  "id": "k060",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -969,7 +1020,7 @@
   "src": "guide"
  },
  {
-  "id": "k058",
+  "id": "k061",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -986,7 +1037,7 @@
   "src": "guide"
  },
  {
-  "id": "k059",
+  "id": "k062",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -1003,7 +1054,7 @@
   "src": "guide"
  },
  {
-  "id": "k060",
+  "id": "k063",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -1020,7 +1071,7 @@
   "src": "guide"
  },
  {
-  "id": "k061",
+  "id": "k064",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -1037,7 +1088,7 @@
   "src": "guide"
  },
  {
-  "id": "k062",
+  "id": "k065",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -1054,7 +1105,7 @@
   "src": "guide"
  },
  {
-  "id": "k063",
+  "id": "k066",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -1071,7 +1122,7 @@
   "src": "guide"
  },
  {
-  "id": "k064",
+  "id": "k067",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -1088,7 +1139,7 @@
   "src": "guide"
  },
  {
-  "id": "k065",
+  "id": "k068",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -1105,7 +1156,7 @@
   "src": "guide"
  },
  {
-  "id": "k066",
+  "id": "k069",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -1122,7 +1173,7 @@
   "src": "guide"
  },
  {
-  "id": "k067",
+  "id": "k070",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -1139,7 +1190,7 @@
   "src": "guide"
  },
  {
-  "id": "k068",
+  "id": "k071",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -1156,7 +1207,7 @@
   "src": "guide"
  },
  {
-  "id": "k069",
+  "id": "k072",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -1173,7 +1224,7 @@
   "src": "guide"
  },
  {
-  "id": "k070",
+  "id": "k073",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -1190,7 +1241,7 @@
   "src": "guide"
  },
  {
-  "id": "k071",
+  "id": "k074",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -1207,7 +1258,7 @@
   "src": "guide"
  },
  {
-  "id": "k072",
+  "id": "k075",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -1224,7 +1275,7 @@
   "src": "guide"
  },
  {
-  "id": "k073",
+  "id": "k076",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -1241,7 +1292,7 @@
   "src": "guide"
  },
  {
-  "id": "k074",
+  "id": "k077",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -1258,7 +1309,7 @@
   "src": "guide"
  },
  {
-  "id": "k075",
+  "id": "k078",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -1275,7 +1326,7 @@
   "src": "guide"
  },
  {
-  "id": "k076",
+  "id": "k079",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -1292,7 +1343,7 @@
   "src": "guide"
  },
  {
-  "id": "k077",
+  "id": "k080",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -1309,7 +1360,7 @@
   "src": "guide"
  },
  {
-  "id": "k078",
+  "id": "k081",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -1326,7 +1377,7 @@
   "src": "guide"
  },
  {
-  "id": "k079",
+  "id": "k082",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -1343,7 +1394,7 @@
   "src": "guide"
  },
  {
-  "id": "k080",
+  "id": "k083",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -1360,7 +1411,7 @@
   "src": "guide"
  },
  {
-  "id": "k081",
+  "id": "k084",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -1377,7 +1428,7 @@
   "src": "guide"
  },
  {
-  "id": "k082",
+  "id": "k085",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -1394,7 +1445,7 @@
   "src": "guide"
  },
  {
-  "id": "k083",
+  "id": "k086",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -1411,7 +1462,7 @@
   "src": "guide"
  },
  {
-  "id": "k084",
+  "id": "k087",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -1428,7 +1479,7 @@
   "src": "guide"
  },
  {
-  "id": "k085",
+  "id": "k088",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -1445,7 +1496,7 @@
   "src": "guide"
  },
  {
-  "id": "k086",
+  "id": "k089",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -1462,7 +1513,7 @@
   "src": "guide"
  },
  {
-  "id": "k087",
+  "id": "k090",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -1479,12 +1530,12 @@
   "src": "guide"
  },
  {
-  "id": "k088",
+  "id": "k091",
   "kind": "check",
   "level": 2,
   "area": "all",
   "ji": 0,
-  "re": "提供(?=する|し|され)",
+  "re": "提供(?=する|し|され|を始)",
   "to": null,
   "label": "提供（する）→用意（する）／販売（する）",
   "why": "本部は「用意」「販売」に置き換えることが多い",
@@ -1496,7 +1547,7 @@
   "src": "guide"
  },
  {
-  "id": "k089",
+  "id": "k092",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -1513,7 +1564,7 @@
   "src": "guide"
  },
  {
-  "id": "k090",
+  "id": "k093",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -1530,7 +1581,7 @@
   "src": "guide"
  },
  {
-  "id": "k091",
+  "id": "k094",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -1547,7 +1598,7 @@
   "src": "guide"
  },
  {
-  "id": "k092",
+  "id": "k095",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -1564,7 +1615,7 @@
   "src": "guide"
  },
  {
-  "id": "k093",
+  "id": "k096",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -1581,7 +1632,7 @@
   "src": "guide"
  },
  {
-  "id": "k094",
+  "id": "k097",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -1598,7 +1649,7 @@
   "src": "guide"
  },
  {
-  "id": "k095",
+  "id": "k098",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -1615,7 +1666,7 @@
   "src": "guide"
  },
  {
-  "id": "k096",
+  "id": "k099",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -1632,7 +1683,7 @@
   "src": "guide"
  },
  {
-  "id": "k097",
+  "id": "k100",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -1649,7 +1700,7 @@
   "src": "guide"
  },
  {
-  "id": "k098",
+  "id": "k101",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -1666,7 +1717,7 @@
   "src": "guide"
  },
  {
-  "id": "k099",
+  "id": "k102",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -1683,7 +1734,7 @@
   "src": "guide"
  },
  {
-  "id": "k100",
+  "id": "k103",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -1700,7 +1751,7 @@
   "src": "guide"
  },
  {
-  "id": "k101",
+  "id": "k104",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -1717,7 +1768,7 @@
   "src": "guide"
  },
  {
-  "id": "k102",
+  "id": "k105",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -1734,7 +1785,7 @@
   "src": "guide"
  },
  {
-  "id": "k103",
+  "id": "k106",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -1751,7 +1802,7 @@
   "src": "guide"
  },
  {
-  "id": "k104",
+  "id": "k107",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -1768,7 +1819,7 @@
   "src": "guide"
  },
  {
-  "id": "k105",
+  "id": "k108",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -1785,7 +1836,7 @@
   "src": "guide"
  },
  {
-  "id": "k106",
+  "id": "k109",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -1802,7 +1853,7 @@
   "src": "guide"
  },
  {
-  "id": "k107",
+  "id": "k110",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -1819,7 +1870,7 @@
   "src": "guide"
  },
  {
-  "id": "k108",
+  "id": "k111",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -1836,7 +1887,7 @@
   "src": "guide"
  },
  {
-  "id": "k109",
+  "id": "k112",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -1853,7 +1904,7 @@
   "src": "guide"
  },
  {
-  "id": "k110",
+  "id": "k113",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -1870,7 +1921,7 @@
   "src": "guide"
  },
  {
-  "id": "k111",
+  "id": "k114",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -1887,7 +1938,7 @@
   "src": "guide"
  },
  {
-  "id": "k112",
+  "id": "k115",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -1904,7 +1955,7 @@
   "src": "guide"
  },
  {
-  "id": "k113",
+  "id": "k116",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -1921,7 +1972,7 @@
   "src": "guide"
  },
  {
-  "id": "k114",
+  "id": "k117",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -1938,7 +1989,7 @@
   "src": "guide"
  },
  {
-  "id": "k115",
+  "id": "k118",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -1955,7 +2006,7 @@
   "src": "guide"
  },
  {
-  "id": "k116",
+  "id": "k119",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -1972,7 +2023,7 @@
   "src": "guide"
  },
  {
-  "id": "k117",
+  "id": "k120",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -1989,7 +2040,7 @@
   "src": "guide"
  },
  {
-  "id": "k118",
+  "id": "k121",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2006,7 +2057,7 @@
   "src": "guide"
  },
  {
-  "id": "k119",
+  "id": "k122",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2023,12 +2074,12 @@
   "src": "guide"
  },
  {
-  "id": "k120",
+  "id": "k123",
   "kind": "fix",
   "level": 1,
   "area": "all",
   "ji": 0,
-  "re": "(?<=[私僕君者員生徒手もら供])達(?![成人])",
+  "re": "(?<=[私僕君者員生徒手もら供人])達(?![成人])",
   "to": "たち",
   "label": "達→たち",
   "why": "複数を表す「たち」はひらがな",
@@ -2040,7 +2091,7 @@
   "src": "guide"
  },
  {
-  "id": "k121",
+  "id": "k124",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2057,7 +2108,7 @@
   "src": "guide"
  },
  {
-  "id": "k122",
+  "id": "k125",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2074,12 +2125,12 @@
   "src": "guide"
  },
  {
-  "id": "k123",
+  "id": "k126",
   "kind": "check",
   "level": 2,
   "area": "all",
   "ji": 0,
-  "re": "留め(?=[るたてなず])",
+  "re": "留め(?=[るたてなず、])",
   "to": null,
   "label": "留める→とどめる",
   "why": "「とどめる」の意味ならひらがな",
@@ -2091,7 +2142,7 @@
   "src": "guide"
  },
  {
-  "id": "k124",
+  "id": "k127",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2108,7 +2159,7 @@
   "src": "guide"
  },
  {
-  "id": "k125",
+  "id": "k128",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2125,7 +2176,7 @@
   "src": "guide"
  },
  {
-  "id": "k126",
+  "id": "k129",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2142,7 +2193,7 @@
   "src": "guide"
  },
  {
-  "id": "k127",
+  "id": "k130",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2159,7 +2210,7 @@
   "src": "guide"
  },
  {
-  "id": "k128",
+  "id": "k131",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2176,7 +2227,7 @@
   "src": "guide"
  },
  {
-  "id": "k129",
+  "id": "k132",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2193,7 +2244,7 @@
   "src": "guide"
  },
  {
-  "id": "k130",
+  "id": "k133",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2210,7 +2261,7 @@
   "src": "guide"
  },
  {
-  "id": "k131",
+  "id": "k134",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2227,7 +2278,7 @@
   "src": "guide"
  },
  {
-  "id": "k132",
+  "id": "k135",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2244,7 +2295,7 @@
   "src": "guide"
  },
  {
-  "id": "k133",
+  "id": "k136",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -2261,7 +2312,7 @@
   "src": "guide"
  },
  {
-  "id": "k134",
+  "id": "k137",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2278,7 +2329,7 @@
   "src": "guide"
  },
  {
-  "id": "k135",
+  "id": "k138",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2295,7 +2346,7 @@
   "src": "guide"
  },
  {
-  "id": "k136",
+  "id": "k139",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -2312,7 +2363,7 @@
   "src": "guide"
  },
  {
-  "id": "k137",
+  "id": "k140",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2329,7 +2380,7 @@
   "src": "guide"
  },
  {
-  "id": "k138",
+  "id": "k141",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2346,7 +2397,7 @@
   "src": "guide"
  },
  {
-  "id": "k139",
+  "id": "k142",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2363,7 +2414,7 @@
   "src": "guide"
  },
  {
-  "id": "k140",
+  "id": "k143",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2380,7 +2431,7 @@
   "src": "guide"
  },
  {
-  "id": "k141",
+  "id": "k144",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2397,7 +2448,7 @@
   "src": "guide"
  },
  {
-  "id": "k142",
+  "id": "k145",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2414,7 +2465,7 @@
   "src": "guide"
  },
  {
-  "id": "k143",
+  "id": "k146",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2431,7 +2482,7 @@
   "src": "guide"
  },
  {
-  "id": "k144",
+  "id": "k147",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2448,7 +2499,7 @@
   "src": "guide"
  },
  {
-  "id": "k145",
+  "id": "k148",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -2465,7 +2516,7 @@
   "src": "guide"
  },
  {
-  "id": "k146",
+  "id": "k149",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -2482,7 +2533,7 @@
   "src": "guide"
  },
  {
-  "id": "k147",
+  "id": "k150",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -2499,7 +2550,7 @@
   "src": "guide"
  },
  {
-  "id": "k148",
+  "id": "k151",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2516,24 +2567,7 @@
   "src": "guide"
  },
  {
-  "id": "k149",
-  "kind": "check",
-  "level": 2,
-  "area": "all",
-  "ji": 0,
-  "re": "(?<![商店繁市])街(?![道灯])|まち(?=づくり|おこし|の魅力)",
-  "to": null,
-  "label": "まち／街→町",
-  "why": "「町おこし」「町の魅力」は「町」。「街」も「町」に",
-  "ch": 8,
-  "sec": "8-1 ひらがな・漢字の使い分け（用字）",
-  "r": "R27",
-  "stat": "",
-  "n": 0,
-  "src": "guide"
- },
- {
-  "id": "k150",
+  "id": "k152",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2550,12 +2584,12 @@
   "src": "guide"
  },
  {
-  "id": "k151",
+  "id": "k153",
   "kind": "check",
   "level": 2,
   "area": "all",
   "ji": 0,
-  "re": "づくり",
+  "re": "(?<!さと|まち|わい)づくり(?!に)",
   "to": null,
   "label": "○○づくり→○○作り",
   "why": "記者ハンは「作り」。本部が「つくり」に直した例もあり要確認",
@@ -2567,7 +2601,7 @@
   "src": "guide"
  },
  {
-  "id": "k152",
+  "id": "k154",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2584,12 +2618,12 @@
   "src": "guide"
  },
  {
-  "id": "k153",
+  "id": "k155",
   "kind": "check",
   "level": 2,
   "area": "all",
   "ji": 0,
-  "re": "(?<![ぁ-ゖ])よ(?=かっ|く[、なしてもの])",
+  "re": "(?<![ぁ-ゖ])よ(?=かっ|く[、なしてもの])|(?<=[てで])よ(?=かった)",
   "to": null,
   "label": "よく／よかった→良く／良かった",
   "why": "「良い」の意味なら漢字（「良かった」）。頻度の「よく」はひらがな",
@@ -2601,7 +2635,7 @@
   "src": "guide"
  },
  {
-  "id": "k154",
+  "id": "k156",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -2618,12 +2652,12 @@
   "src": "guide"
  },
  {
-  "id": "k155",
+  "id": "k157",
   "kind": "fix",
   "level": 1,
   "area": "all",
   "ji": 0,
-  "re": "(?<=協力|指導|監修|管理|主導|支援|方針|テーマ|名)のもと",
+  "re": "(?<=協力|指導|監修|管理|主導|支援|方針|テーマ|名)のもと|(?<=さん)のもと(?=で)",
   "to": "の下",
   "label": "のもと→の下",
   "why": "「指導のもと」「監修のもと」など（協力・指導・監修・管理・主導・支援・方針・テーマ・名の後）。「親の元」などは別",
@@ -2635,7 +2669,7 @@
   "src": "guide"
  },
  {
-  "id": "k156",
+  "id": "k158",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2652,7 +2686,7 @@
   "src": "guide"
  },
  {
-  "id": "k157",
+  "id": "k159",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2669,7 +2703,7 @@
   "src": "guide"
  },
  {
-  "id": "k158",
+  "id": "k160",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2686,7 +2720,7 @@
   "src": "guide"
  },
  {
-  "id": "k159",
+  "id": "k161",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2703,7 +2737,7 @@
   "src": "guide"
  },
  {
-  "id": "k160",
+  "id": "k162",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -2720,7 +2754,7 @@
   "src": "guide"
  },
  {
-  "id": "k161",
+  "id": "k163",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -2737,7 +2771,7 @@
   "src": "guide"
  },
  {
-  "id": "k162",
+  "id": "k164",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -2754,7 +2788,7 @@
   "src": "guide"
  },
  {
-  "id": "k163",
+  "id": "k165",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2771,7 +2805,7 @@
   "src": "guide"
  },
  {
-  "id": "k164",
+  "id": "k166",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2788,7 +2822,7 @@
   "src": "guide"
  },
  {
-  "id": "k165",
+  "id": "k167",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -2805,7 +2839,7 @@
   "src": "guide"
  },
  {
-  "id": "k166",
+  "id": "k168",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2822,7 +2856,7 @@
   "src": "guide"
  },
  {
-  "id": "k167",
+  "id": "k169",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2839,7 +2873,7 @@
   "src": "guide"
  },
  {
-  "id": "k168",
+  "id": "k170",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2856,7 +2890,7 @@
   "src": "guide"
  },
  {
-  "id": "k169",
+  "id": "k171",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2873,7 +2907,7 @@
   "src": "guide"
  },
  {
-  "id": "k170",
+  "id": "k172",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2890,7 +2924,7 @@
   "src": "guide"
  },
  {
-  "id": "k171",
+  "id": "k173",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -2907,7 +2941,7 @@
   "src": "guide"
  },
  {
-  "id": "k172",
+  "id": "k174",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2924,7 +2958,7 @@
   "src": "guide"
  },
  {
-  "id": "k173",
+  "id": "k175",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2941,7 +2975,7 @@
   "src": "guide"
  },
  {
-  "id": "k174",
+  "id": "k176",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -2958,7 +2992,7 @@
   "src": "guide"
  },
  {
-  "id": "k175",
+  "id": "k177",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2975,7 +3009,7 @@
   "src": "guide"
  },
  {
-  "id": "k176",
+  "id": "k178",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -2992,7 +3026,7 @@
   "src": "guide"
  },
  {
-  "id": "k177",
+  "id": "k179",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -3009,7 +3043,7 @@
   "src": "guide"
  },
  {
-  "id": "k178",
+  "id": "k180",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3026,24 +3060,7 @@
   "src": "guide"
  },
  {
-  "id": "k179",
-  "kind": "check",
-  "level": 2,
-  "area": "all",
-  "ji": 0,
-  "re": "(?<![一-龯ァ-ヺ])(?!小中学校|中高一貫)(?:(?!立)[一-龯ァ-ヺ]){1,6}(?:小学校|中学校|高等学校|高校)",
-  "to": null,
-  "label": "城山中学校→宗像市立城山中学校",
-  "why": "学校名は設置者を含む正式名（例：宗像市立城山中学校）",
-  "ch": 8,
-  "sec": "8-1 ひらがな・漢字の使い分け（用字）",
-  "r": "R41",
-  "stat": "",
-  "n": 0,
-  "src": "guide"
- },
- {
-  "id": "k180",
+  "id": "k181",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -3060,7 +3077,7 @@
   "src": "guide"
  },
  {
-  "id": "k181",
+  "id": "k182",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -3077,10 +3094,10 @@
   "src": "guide"
  },
  {
-  "id": "k182",
+  "id": "k183",
   "kind": "check",
   "level": 1,
-  "area": "all",
+  "area": "text",
   "ji": 0,
   "re": "製作|制作|作成",
   "to": null,
@@ -3094,7 +3111,7 @@
   "src": "guide"
  },
  {
-  "id": "k183",
+  "id": "k184",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -3111,7 +3128,7 @@
   "src": "guide"
  },
  {
-  "id": "k184",
+  "id": "k185",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3128,7 +3145,7 @@
   "src": "guide"
  },
  {
-  "id": "k185",
+  "id": "k186",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3145,7 +3162,7 @@
   "src": "guide"
  },
  {
-  "id": "k186",
+  "id": "k187",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3162,7 +3179,7 @@
   "src": "guide"
  },
  {
-  "id": "k187",
+  "id": "k188",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3179,7 +3196,7 @@
   "src": "guide"
  },
  {
-  "id": "k188",
+  "id": "k189",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3196,7 +3213,7 @@
   "src": "guide"
  },
  {
-  "id": "k189",
+  "id": "k190",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3213,7 +3230,7 @@
   "src": "guide"
  },
  {
-  "id": "k190",
+  "id": "k191",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3230,7 +3247,7 @@
   "src": "guide"
  },
  {
-  "id": "k191",
+  "id": "k192",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3247,7 +3264,7 @@
   "src": "guide"
  },
  {
-  "id": "k192",
+  "id": "k193",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3264,7 +3281,7 @@
   "src": "guide"
  },
  {
-  "id": "k193",
+  "id": "k194",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3281,7 +3298,7 @@
   "src": "guide"
  },
  {
-  "id": "k194",
+  "id": "k195",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3298,7 +3315,7 @@
   "src": "guide"
  },
  {
-  "id": "k195",
+  "id": "k196",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3315,7 +3332,7 @@
   "src": "guide"
  },
  {
-  "id": "k196",
+  "id": "k197",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3332,7 +3349,7 @@
   "src": "guide"
  },
  {
-  "id": "k197",
+  "id": "k198",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3349,7 +3366,7 @@
   "src": "guide"
  },
  {
-  "id": "k198",
+  "id": "k199",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3366,7 +3383,7 @@
   "src": "guide"
  },
  {
-  "id": "k199",
+  "id": "k200",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3383,7 +3400,7 @@
   "src": "guide"
  },
  {
-  "id": "k200",
+  "id": "k201",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3400,7 +3417,7 @@
   "src": "guide"
  },
  {
-  "id": "k201",
+  "id": "k202",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3417,7 +3434,7 @@
   "src": "guide"
  },
  {
-  "id": "k202",
+  "id": "k203",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3434,7 +3451,7 @@
   "src": "guide"
  },
  {
-  "id": "k203",
+  "id": "k204",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3451,7 +3468,7 @@
   "src": "guide"
  },
  {
-  "id": "k204",
+  "id": "k205",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3468,7 +3485,7 @@
   "src": "guide"
  },
  {
-  "id": "k205",
+  "id": "k206",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3485,7 +3502,7 @@
   "src": "guide"
  },
  {
-  "id": "k206",
+  "id": "k207",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3502,7 +3519,7 @@
   "src": "guide"
  },
  {
-  "id": "k207",
+  "id": "k208",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -3519,7 +3536,7 @@
   "src": "guide"
  },
  {
-  "id": "k208",
+  "id": "k209",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -3528,23 +3545,6 @@
   "to": null,
   "label": "アクサンテギュなどの付いた欧文字→付けない",
   "why": "欧文字の記号（アクセント）は付けない",
-  "ch": 8,
-  "sec": "8-5 その他の表記ルール",
-  "r": "",
-  "stat": "",
-  "n": 0,
-  "src": "guide"
- },
- {
-  "id": "k209",
-  "kind": "check",
-  "level": 2,
-  "area": "all",
-  "ji": 0,
-  "re": "～",
-  "to": null,
-  "label": "～（全角チルダ U+FF5E）→〜（波ダッシュ U+301C）か「から・まで」",
-  "why": "旧基準では機種依存文字。字種（〜／～）は本部に要確認",
   "ch": 8,
   "sec": "8-5 その他の表記ルール",
   "r": "",
@@ -4119,7 +4119,7 @@
   "level": 1,
   "area": "all",
   "ji": 0,
-  "re": "(?<=[一-龯])ヶ(?=[一-龯])(?![月所国])",
+  "re": "(?<=[一-龯])(?<!六)ヶ(?=[一-龯])(?![月所国])",
   "to": null,
   "label": "地名の「ヶ」→「ケ」",
   "why": "地名の小書き「ヶ」は使わず「ケ」。学校名など正式名に「ヶ」を使う例があり、本部もそのままにすることが多い",
@@ -4816,7 +4816,7 @@
   "level": 1,
   "area": "all",
   "ji": 0,
-  "re": "(?<![ぁ-ゖ一-龯])頂(?=[くきけいこ])",
+  "re": "(?<![一-龯])頂(?=[くきけいこ])",
   "to": "いただ",
   "label": "頂く→いただく",
   "why": "ひらがなで書く",
@@ -5101,6 +5101,74 @@
  },
  {
   "id": "k301",
+  "kind": "fix",
+  "level": 1,
+  "area": "all",
+  "ji": 0,
+  "re": "呼び掛(?=[けか])",
+  "to": "呼びか",
+  "label": "呼び掛け→呼びかけ",
+  "why": "ひらがなで書く（本部の返却版1年分で4/4）",
+  "ch": 8,
+  "sec": "8-1 ひらがな・漢字の使い分け（用字）",
+  "r": "",
+  "stat": "本部修正4本",
+  "n": 4,
+  "src": "autopilot"
+ },
+ {
+  "id": "k302",
+  "kind": "fix",
+  "level": 1,
+  "area": "all",
+  "ji": 1,
+  "re": "(?<=学校|高校|大学|学園|幼稚園|保育園|小|中)の(?=[0-9０-９一二三四五六七八九][年]生)",
+  "to": "",
+  "label": "学校の○年生→学校○年生",
+  "why": "「の」を入れない（本部の返却版1年分で2/2）",
+  "ch": 8,
+  "sec": "8-5 その他の表記ルール",
+  "r": "",
+  "stat": "本部修正2本",
+  "n": 2,
+  "src": "autopilot"
+ },
+ {
+  "id": "k303",
+  "kind": "check",
+  "level": 1,
+  "area": "all",
+  "ji": 0,
+  "re": "(?<![0-9０-９,，.．])[1１](?=年を通|杯で|杯の|日の[流ス])",
+  "to": null,
+  "label": "1年を通して・1杯・1日の→漢数字",
+  "why": "慣用句や数量でない使い方は漢数字（本部の返却版1年分で4/5）",
+  "ch": 6,
+  "sec": "6-4 漢数字と洋数字の使い分け",
+  "r": "",
+  "stat": "本部修正4本",
+  "n": 4,
+  "src": "autopilot"
+ },
+ {
+  "id": "k304",
+  "kind": "check",
+  "level": 2,
+  "area": "text",
+  "ji": 1,
+  "re": "または",
+  "to": null,
+  "label": "または→と／か",
+  "why": "「と」「か」で言い換える（本部の返却版1年分で5/8）",
+  "ch": 7,
+  "sec": "7-14 その他の注意表現",
+  "r": "",
+  "stat": "本部修正5本",
+  "n": 5,
+  "src": "autopilot"
+ },
+ {
+  "id": "k305",
   "kind": "form",
   "level": 1,
   "area": "title",
@@ -5118,7 +5186,7 @@
   "builtin": "title_len"
  },
  {
-  "id": "k302",
+  "id": "k306",
   "kind": "check",
   "level": 1,
   "area": "title",
@@ -5136,7 +5204,7 @@
   "builtin": "title_space"
  },
  {
-  "id": "k303",
+  "id": "k307",
   "kind": "form",
   "level": 1,
   "area": "lead",
@@ -5154,7 +5222,7 @@
   "builtin": "lead_len"
  },
  {
-  "id": "k304",
+  "id": "k308",
   "kind": "form",
   "level": 1,
   "area": "text",
@@ -5172,7 +5240,7 @@
   "builtin": "body_len"
  },
  {
-  "id": "k305",
+  "id": "k309",
   "kind": "form",
   "level": 1,
   "area": "text",
@@ -5190,7 +5258,7 @@
   "builtin": "indent"
  },
  {
-  "id": "k306",
+  "id": "k310",
   "kind": "form",
   "level": 2,
   "area": "all",
@@ -5208,7 +5276,7 @@
   "builtin": "blank_space"
  },
  {
-  "id": "k307",
+  "id": "k311",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -5226,7 +5294,7 @@
   "builtin": "nested_quote"
  },
  {
-  "id": "k308",
+  "id": "k312",
   "kind": "form",
   "level": 1,
   "area": "title",
@@ -5244,7 +5312,7 @@
   "builtin": "title_halfspace"
  },
  {
-  "id": "k309",
+  "id": "k313",
   "kind": "form",
   "level": 1,
   "area": "all",

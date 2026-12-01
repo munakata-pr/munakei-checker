@@ -231,6 +231,7 @@
         const line = text.slice(p.start, p.end);
         const ws = /^[ \t　]*/.exec(line)[0];
         if (ws === '　') continue;
+        if (/^[■●◆◇※＊*【]|^[0-9０-９]+[.．）)]/.test(line.slice(ws.length))) continue; // 箇条書き・番号の行は字下げを求めない
         if (ws === '') {
           const ch = String.fromCodePoint(line.codePointAt(0));
           add({ start: p.start, end: p.start + ch.length, text: ch, to: '　' + ch, info: '段落の先頭に全角スペースがない',
