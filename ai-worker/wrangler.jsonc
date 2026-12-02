@@ -1,0 +1,25 @@
+{
+  // 表記チェッカーの AI 中継。鍵（ANTHROPIC_API_KEY）と合言葉（PASSPHRASE）は wrangler secret put で入れる（このファイルには書かない）
+  "name": "munakei-checker-ai",
+  "main": "index.js",
+  "compatibility_date": "2026-10-01",
+  "account_id": "e274c413c9301f66ef34b30f187c705f",
+  "workers_dev": true,
+  "preview_urls": false,
+  "limits": { "cpu_ms": 2000 },
+  "observability": { "enabled": true },
+  "vars": {
+    "ALLOWED_ORIGINS": "https://munakata-pr.github.io",
+    "DAILY_LIMIT": "10",
+    "MONTH_LIMIT_USD": "4",
+    "EFFORT": "low"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "munakei-checker-ai",
+      // wrangler d1 create のあとに出る ID に置き換える（手元の wrangler dev はこの仮の ID のままで動く）
+      "database_id": "e12c4ce2-71dc-4092-8dec-bd15fd5cd22e"
+    }
+  ]
+}

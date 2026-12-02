@@ -245,5 +245,110 @@ for (const f of reals) {
   }
 }
 
+// (5) AI の提案を原稿の位置に置いてふるう（locateAI）
+console.log('(5) AI の提案の位置とふるい');
+{
+  const { locateAI } = require(join(HERE, 'engine.js'));
+  const T = [
+    '▽タイトル', '宗像で花火大会を開く',
+    '▽写真キャプション', '花火を見上げる人たち',
+    '▽本文',
+    '　宗像市の海岸で７月２０日、花火大会が開催される。',
+    '　主催者は「たくさんの人に見てほしい」と話す。「宗像花火」という名前で開く。',
+    '　出店するという店も多い。',
+    '▽関連画像', '会場の様子', '',
+  ].join('\n');
+  let n = 0;
+  const one = (sg, findings = []) => locateAI(T, [sg], findings);
+  const expectDrop = (label, sg, why, findings) => {
+    n++;
+    const r = one(sg, findings);
+    if (r.items.length || !r.dropped[why]) fail(`AI：${label} が ${why} で落ちない（${JSON.stringify(r.dropped)}・${r.items.length}件）`);
+  };
+  const expectKeep = (label, sg, check, findings) => {
+    n++;
+    const r = one(sg, findings);
+    if (r.items.length !== 1 || !check(r.items[0])) fail(`AI：${label}（${JSON.stringify(r.items[0] || r.dropped)}）`);
+  };
+  expectDrop('原稿に無い before', { before: 'ありえない文字列', after: 'x' }, 'notFound');
+  expectDrop('2か所ある before', { before: '花火', after: 'はなび' }, 'notUnique');
+  expectDrop('after が空（丸ごと削除）', { before: '出店するという店も多い。', after: '' }, 'empty');
+  expectDrop('after が空（丸ごと削除）2', { before: '出店するという店も多い。', after: '　' }, 'empty');
+  expectDrop('発言の中', { before: 'たくさんの人に見て', after: 'たくさんの人に見に来て' }, 'quote');
+  expectDrop('発言の中への読点の挿入', { before: '見てほしい', after: '見て、ほしい' }, 'quote');
+  expectDrop('名前のかっこの中', { before: '宗像花火', after: '宗像はなび' }, 'quote');
+  expectDrop('写真キャプション', { before: '花火を見上げる人たち', after: '花火を見上げる人' }, 'caption');
+  expectDrop('関連画像', { before: '会場の様子', after: '会場' }, 'caption');
+  expectDrop('題名を体言止めに', { before: '花火大会を開く', after: '花火大会の開催' }, 'titleNoun');
+  expectDrop('改行をまたぐ', { before: 'を開く\n▽写', after: 'を開く ▽写' }, 'newline');
+  const pos = T.indexOf('開催');
+  expectDrop('規則の［直す］と重なる', { before: '花火大会が開催される。', after: '花火大会が開かれる。' }, 'rule',
+    [{ start: pos, end: pos + 2, edits: [{ start: pos, end: pos + 2, to: '開' }], rule: { kind: 'fix' } }]);
+  expectKeep('規則が「確かめる」なら重なっても出す', { before: '花火大会が開催される。', after: '花火大会が開かれる。' }, (it) => it.text === '催さ' && it.to === 'か',
+    [{ start: pos, end: pos + 2, edits: null, rule: { kind: 'check' } }]);
+  expectKeep('縮める：直す範囲だけにする', { before: '花火大会が開催される。', after: '花火大会が開かれる。' }, (it) => it.text === '催さ' && it.to === 'か' && it.start === pos + 1 && it.area === 'lead'); // ▽リードの印が無いので本文の最初の「。」までがリード
+  expectKeep('部分の削除（「という」）は出す', { before: '出店するという店', after: '出店する店' }, (it) => it.text === 'という' && it.to === '');
+  expectKeep('題名の述語の言い換えは出す', { before: '花火大会を開く', after: '花火大会を開きます' }, (it) => it.area === 'title');
+  expectKeep('見せる語は変わる所の前後4字まで', { before: '宗像市の海岸で７月２０日、花火大会が開催される。', after: '宗像市の海岸で７月２０日、花火大会を開く。' },
+    (it) => it.shownBefore.startsWith('…') && it.shownBefore.length < 15 && it.shownAfter.startsWith('…'));
+  n++;
+  const dup = locateAI(T, [{ before: '出店するという店', after: '出店する店' }, { before: '出店するという店', after: '出店する店' }], []);
+  if (dup.items.length !== 1 || dup.dropped.same !== 1) fail('AI：同じ提案が2件出る');
+  n++;
+  const keys = locateAI(T, [{ before: '出店するという店', after: '出店する店' }], []).items.map((x) => x.key);
+  if (!/^ai-[0-9a-z]+$/.test(keys[0] || '')) fail('AI：key の形が違う ' + keys[0]);
+  console.log(`  ${n}項目`);
+}
+
+// (6) AI の添削：長い before・直しどうしの重なり・根拠・全文の組み立て（compose）
+console.log('(6) AI の添削の対照表と全文');
+{
+  const { locateAI } = require(join(HERE, 'engine.js'));
+  let n = 0;
+  const T = [
+    '▽タイトル', '宗像で朝市を開く',
+    '▽本文',
+    '　宗像市の漁港で１１月３日、朝市が開催された。地元の漁師が育てたカキやサザエ、ワカメなどの海産物を販売するという催しで、市内外から約３００人が訪れ、会場はとてもにぎわっていた。',
+    '　会場には漁師が育てたカキやサザエを焼いて味わえる屋台が並び、家族連れが列を作っていて、子ども向けの釣り体験のコーナーにも多くの人が集まっていた。',
+    '　主催者は「来年も開きたい」と話す。',
+    '',
+  ].join('\n');
+  const res = eng.check(T, { level: 1 });
+  const longB = '会場には漁師が育てたカキやサザエを焼いて味わえる屋台が並び、家族連れが列を作っていて、子ども向けの釣り体験のコーナーにも多くの人が集まっていた。';
+  n++;
+  const r1 = locateAI(T, [{ before: longB, after: '会場には漁師が育てたカキ、サザエを焼いて味わえる屋台が並び、家族連れが列を作った。子ども向けの釣り体験のコーナーにも多くの人が集まった。', basis: '7-4 並列の「や」', reason: '並列の「や」を読点に、長い文を分ける' }], res.findings);
+  if (r1.items.length !== 1 || r1.items[0].basis !== '7-4 並列の「や」' || r1.items[0].end - r1.items[0].start < 40) fail('AI：長い before（' + Array.from(longB).length + '字）が置けない ' + JSON.stringify(r1.dropped));
+  n++;
+  const r2 = locateAI(T, [
+    { before: 'カキやサザエ、', after: 'カキ、サザエ、', basis: '', reason: '' },
+    { before: 'カキやサザエ、ワカメなど', after: 'カキ・サザエ・ワカメなど', basis: '', reason: '' },
+    { before: 'とてもにぎわっていた', after: 'にぎわった', basis: '', reason: '' },
+  ], res.findings);
+  if (r2.items.length !== 2 || r2.dropped.overlap !== 1) fail('AI：重なる直しの2件目が落ちない ' + JSON.stringify(r2.dropped) + ' ' + r2.items.length);
+  // 全文：規則の［直す］・置き換えられる「形」＋AI の直し。「確かめる」と渡さなかった（×で消した）ものは当てない
+  const ai = r2.items.map((it) => ({ key: it.key, start: it.start, end: it.end, edits: [{ start: it.start, end: it.end, to: it.to }], rule: { kind: 'ai' } }));
+  const all = res.findings.concat(ai);
+  n++;
+  const full = eng.compose(T, all);
+  if (full.indexOf('カキ、サザエ') < 0 || full.indexOf('にぎわった。') < 0) fail('全文：AI の直しが入らない');
+  if (full.indexOf('１１月') >= 0 || full.indexOf('11月') < 0) fail('全文：規則の［直す］（全角数字）が入らない');
+  if (full.indexOf('「来年も開きたい」') < 0) fail('全文：発言が変わった');
+  n++;
+  const minusAI = eng.compose(T, res.findings.concat(ai.filter((f) => f.key !== r2.items[1].key))); // 「とてもにぎわっていた」を×で消した
+  if (minusAI.indexOf('とてもにぎわっていた') < 0 || minusAI.indexOf('カキ、サザエ') < 0) fail('全文：×で消した AI の直しが外れない');
+  n++;
+  const fixKey = res.findings.find((f) => f.rule.kind === 'fix' && f.edits);
+  if (fixKey) {
+    const minusRule = eng.compose(T, all.filter((f) => f !== fixKey));
+    if (minusRule === full) fail('全文：×で消した規則の直しが外れない');
+  }
+  n++;
+  const checkOnly = res.findings.filter((f) => f.rule.kind === 'check');
+  if (checkOnly.length && eng.compose(T, checkOnly) !== T) fail('全文：「確かめる」を当てている');
+  n++;
+  if (eng.compose(T, []) !== T) fail('全文：直しが無いのに原稿が変わる');
+  console.log(`  ${n}項目`);
+}
+
 console.log(failures ? `失敗 ${failures}件` : '失敗 0件');
 process.exit(failures ? 1 : 0);

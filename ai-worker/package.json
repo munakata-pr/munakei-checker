@@ -1,0 +1,14 @@
+{
+  "name": "munakei-checker-ai",
+  "private": true,
+  "type": "module",
+  "description": "宗像経済新聞 表記チェッカーの AI 中継（Cloudflare Workers → Claude Sonnet 5.5・添削一式）",
+  "scripts": {
+    "test": "node test.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.3.0"
+  }
+}

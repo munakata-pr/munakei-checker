@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://munakei-checker-ai.comunion.workers.dev; form-action 'none'; base-uri 'none'">
 <link rel="icon" href="data:,">
 <title>宗像経済新聞 表記チェッカー</title>
 <style>
@@ -14,6 +14,7 @@
   --fix: #c0262d; --fix-bg: rgba(214, 48, 49, .22);
   --check: #9a6700; --check-bg: rgba(242, 190, 20, .42);
   --form: #1d5bd6; --form-bg: rgba(48, 110, 230, .2);
+  --ai: #6f3cc4; --ai-bg: rgba(111, 60, 196, .16);
   --act: #111;
   --font: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "YuGothic", "Meiryo", sans-serif;
 }
@@ -24,6 +25,7 @@
     --fix: #ff7b7b; --fix-bg: rgba(255, 90, 90, .3);
     --check: #f0c34a; --check-bg: rgba(240, 195, 74, .3);
     --form: #7fb0ff; --form-bg: rgba(110, 160, 255, .28);
+    --ai: #c4a4ff; --ai-bg: rgba(196, 164, 255, .26);
     --act: #fff;
   }
 }
@@ -33,6 +35,7 @@
   --fix: #ff7b7b; --fix-bg: rgba(255, 90, 90, .3);
   --check: #f0c34a; --check-bg: rgba(240, 195, 74, .3);
   --form: #7fb0ff; --form-bg: rgba(110, 160, 255, .28);
+  --ai: #c4a4ff; --ai-bg: rgba(196, 164, 255, .26);
   --act: #fff;
 }
 * { box-sizing: border-box; }
@@ -76,6 +79,7 @@ main { display: grid; grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); ga
 .hl .m-fix { background: var(--fix-bg); }
 .hl .m-check { background: var(--check-bg); }
 .hl .m-form { background: var(--form-bg); }
+.hl .m-ai { background: var(--ai-bg); text-decoration: underline dotted var(--ai); text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-skip-ink: none; }
 .hl .u-form { text-decoration: underline wavy var(--form); text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-skip-ink: none; }
 .hl .u-check { text-decoration: underline wavy var(--check); text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-skip-ink: none; }
 .hl .u-fix { text-decoration: underline wavy var(--fix); text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-skip-ink: none; }
@@ -93,6 +97,7 @@ main { display: grid; grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); ga
 .chip.fix i { background: var(--fix-bg); outline: 1px solid var(--fix); }
 .chip.check i { background: var(--check-bg); outline: 1px solid var(--check); }
 .chip.form i { background: var(--form-bg); outline: 1px solid var(--form); }
+.chip.ai i { background: var(--ai-bg); outline: 1px solid var(--ai); }
 .chip b { font-variant-numeric: tabular-nums; }
 .controls { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 10px; font-size: 13px; }
 .controls label { display: inline-flex; align-items: center; gap: 4px; }
@@ -102,6 +107,7 @@ ul.items { list-style: none; margin: 0; padding: 0; }
 .item.k-fix { border-left-color: var(--fix); }
 .item.k-check { border-left-color: var(--check); }
 .item.k-form { border-left-color: var(--form); }
+.item.k-ai { border-left-color: var(--ai); border-left-style: dashed; }
 .item.act { box-shadow: 0 0 0 2px var(--accent); }
 .item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .item.group > .row1 .word { font-weight: 600; }
@@ -114,7 +120,7 @@ ul.sub .item { margin-bottom: 6px; background: var(--bg); }
 .dismissed[hidden] { display: none; }
 .row1 { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .badge { font-size: 11px; padding: 1px 6px; border-radius: 4px; color: var(--paper); font-weight: 600; white-space: nowrap; }
-.b-fix { background: var(--fix); } .b-check { background: var(--check); } .b-form { background: var(--form); }
+.b-fix { background: var(--fix); } .b-check { background: var(--check); } .b-form { background: var(--form); } .b-ai { background: var(--ai); }
 .word { font-size: 15px; }
 .arrow { color: var(--muted); }
 .to { font-size: 15px; font-weight: 600; }
@@ -122,6 +128,33 @@ ul.sub .item { margin-bottom: 6px; background: var(--bg); }
 .mini { border: 1px solid var(--line); background: var(--paper); border-radius: 5px; padding: 1px 8px; font-size: 12px; }
 .mini.apply { border-color: var(--fix); color: var(--fix); }
 .mini.x { color: var(--muted); }
+.item.k-ai .mini.apply { border-color: var(--ai); color: var(--ai); }
+.ai-box { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: 0 0 8px; font-size: 12px; }
+.ai-box .note { margin: 0; flex: 1 1 200px; }
+.ai-box .note.err { color: var(--fix); }
+.ai-pass { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; width: 100%; }
+.ai-pass[hidden] { display: none; }
+.ai-pass input[type=password] { padding: 3px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--text); width: 12em; max-width: 100%; }
+.ai-pass label { display: inline-flex; align-items: center; gap: 4px; }
+.ai-panel { border: 1px solid var(--ai); border-radius: 8px; margin: 0 0 10px; background: var(--paper); }
+.ai-panel[hidden] { display: none; }
+.ai-panel > summary { cursor: pointer; padding: 6px 10px; font-weight: 600; color: var(--ai); font-size: 14px; }
+.ai-sec { padding: 2px 12px 10px; border-top: 1px solid var(--line); }
+.ai-sec[hidden] { display: none; }
+.ai-sec h3 { font-size: 13px; margin: 8px 0 4px; color: var(--muted); font-weight: 600; }
+.ai-sec p { margin: 0; font-size: 13.5px; line-height: 1.7; overflow-wrap: anywhere; }
+.ai-sec ul { list-style: none; margin: 0; padding: 0; }
+.ai-sec li { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; padding: 5px 0; border-bottom: 1px dashed var(--line); font-size: 13.5px; line-height: 1.6; }
+.ai-sec li:last-child { border-bottom: 0; }
+.ai-sec .t { flex: 1 1 12em; min-width: 0; overflow-wrap: anywhere; }
+.ai-sec .n { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ai-sec .n.over { color: var(--fix); font-weight: 600; }
+.ai-sec .none { color: var(--muted); font-size: 13px; }
+.ai-full { max-height: 16em; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.75; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; margin: 2px 0 6px; }
+.ai-full ins { background: var(--ai-bg); text-decoration: underline dotted var(--ai); text-underline-offset: 3px; }
+.ai-full .del { display: inline-block; width: 2px; height: 1em; vertical-align: -2px; background: var(--ai); margin: 0 1px; }
+.ai-acts { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.ai-panel .mini.apply { border-color: var(--ai); color: var(--ai); }
 .why { font-size: 13px; margin-top: 4px; }
 .src { font-size: 12px; color: var(--muted); margin-top: 2px; }
 .empty { color: var(--muted); padding: 24px 4px; }
@@ -159,7 +192,7 @@ header .scope > summary::before { content: "ⓘ "; }
 <body>
 <header>
   <h1>宗像経済新聞 表記チェッカー（試作）</h1>
-  <p class="lede">原稿を貼ると、記者ガイドの表記ルールに当たる語が光ります。原稿はこの画面の外に送りません。</p>
+  <p class="lede">原稿を貼ると、記者ガイドの表記ルールに当たる語が光ります。原稿を外に送るのは［AI に添削してもらう］を押したときだけです。</p>
   <span class="meta" id="meta"></span>
   <details class="scope" id="scope">
     <summary>このチェッカーでできること・できないこと</summary>
@@ -170,19 +203,19 @@ header .scope > summary::before { content: "ⓘ "; }
           <li>記者ガイドの表記ルール（313件）に当たる語に色をつけます。直す（赤）・確かめる（黄）・形（青）の3種類です。</li>
           <li>答えが一つに決まる語（「様々」→「さまざま」など）は［直す］で置き換えられます。</li>
           <li>タイトル35字・リード90字・本文の字数の目安、段落の先頭の全角スペース、全角数字、電話番号などの形を点検します。</li>
-          <li>原稿はこの画面の外に送らず、保存もしません。</li>
+          <li>表の点検は、原稿をこの画面の外に送らず、保存もしません。</li>
+          <li>［AI に添削してもらう］（合言葉が要ります・1日10回まで）を押すと、AI（Claude Sonnet 5.5）が、読点・助詞・言い回し・文の書き直しの提案、講評、確かめてほしい点、タイトル案3つ、写真の説明を返します。直しを当てた全文も作れます。AI の答えは正しいとは限らないので、1件ずつ確かめてください。</li>
         </ul>
       </div>
       <div>
         <h2>できないこと</h2>
         <ul>
-          <li>文の書き直し（受け身を「〜した」の形に直す、語順や重なりを整える、タイトルやリードを組み立て直す）。</li>
-          <li>読点・助詞・言い回しの直し。本部の直しの多くはここです。</li>
-          <li>事実の確認（日付・名前の読み・価格・施設名などの裏取り）。</li>
-          <li>写真の説明文（フォトフラ）づくりや、写真ファイルの縮小・名前付け。</li>
+          <li>事実の確認（日付・名前の読み・価格・施設名などの裏取り）。AI も確かめられないので、怪しい所は「確かめてほしい点」に挙げるだけです。</li>
+          <li>写真ファイルの縮小・名前付け。AI は写真を見ないので、写真の説明は原稿の文から作ります。</li>
+          <li>本部の直しをすべて先回りすること。AI の直しにも誤りや、本部と好みの違う直しがあります。</li>
         </ul>
       </div>
-      <p class="scope-foot">本部が直した所のうち、この画面で見つかるのは2割弱です（本部の返却版1年分・243本で測定）。光らない所が正しいとは限りません。光った指摘も6割ほどは本部が直していないので、記者ガイドと文脈で判断してください。ここで見つからない部分は、デスクが確認して仕上げます。</p>
+      <p class="scope-foot">本部が直した所のうち、表の点検で見つかるのは2割弱です（本部の返却版1年分・243本で測定）。光らない所が正しいとは限りません。光った指摘も6割ほどは本部が直していないので、記者ガイドと文脈で判断してください。AI の添削は、過去の原稿14本で試したところ、箇所ごとの直しの約1割に誤り（主語や意味が変わる、原稿に無いことを足すなど）がありました。1件ずつ確かめてから反映してください。最後はデスクが確認して仕上げます。</p>
     </div>
   </details>
 </header>
@@ -216,7 +249,29 @@ header .scope > summary::before { content: "ⓘ "; }
         <span class="chip fix"><i></i>直す <b id="c-fix">0</b></span>
         <span class="chip check"><i></i>確かめる <b id="c-check">0</b></span>
         <span class="chip form"><i></i>形 <b id="c-form">0</b></span>
+        <span class="chip ai" id="chip-ai" hidden><i></i>AI <b id="c-ai">0</b></span>
       </div>
+      <div class="ai-box">
+        <button class="btn" id="ai-run" type="button">AI に添削してもらう</button>
+        <p class="note" id="ai-note" aria-live="polite">押すと原稿（3,000字まで）を Anthropic の Claude（Sonnet 5.5）に送ります。1日10回まで。答えが届くまで1〜2分かかります。</p>
+        <form class="ai-pass" id="ai-pass-form" hidden>
+          <label>合言葉 <input type="password" id="ai-pass" autocomplete="off" spellcheck="false"></label>
+          <label><input type="checkbox" id="ai-remember" checked> この端末で覚える</label>
+          <button class="btn primary" type="submit">送る</button>
+        </form>
+      </div>
+      <details class="ai-panel" id="ai-panel" open hidden>
+        <summary>AI の添削（Claude Sonnet 5.5・正しいとは限りません）</summary>
+        <div class="ai-sec"><h3>講評</h3><p id="ai-review"></p></div>
+        <div class="ai-sec"><h3>確かめてほしい点</h3><ul id="ai-confirm"></ul></div>
+        <div class="ai-sec"><h3>タイトル案</h3><ul id="ai-titles"></ul></div>
+        <div class="ai-sec"><h3>写真の説明</h3><ul id="ai-captions"></ul></div>
+        <div class="ai-sec"><h3>直しを当てた全文 <span class="n" id="ai-full-n"></span></h3>
+          <div class="ai-full" id="ai-full"></div>
+          <div class="ai-acts"><button class="mini" id="ai-full-copy" type="button">全文をコピー</button><button class="mini apply" id="ai-full-apply" type="button">全文を反映</button></div>
+          <p class="note">下の一覧に出ている［直す］と AI の直しを、原稿に当てた文です（紫が直した所）。×で消した指摘と「確かめる」は入りません。［全文を反映］は ⌘＋Z（Ctrl＋Z）1回で戻せます。</p>
+        </div>
+      </details>
       <div class="controls">
         <label><input type="checkbox" id="desk"> 細かい点も表示（デスク向け）</label>
         <label>並び <select id="sort"><option value="pos" selected>原稿の順</option><option value="n">本部に直された回数の順</option></select></label>
@@ -240,7 +295,7 @@ header .scope > summary::before { content: "ⓘ "; }
 
     <div class="panel help" id="p-help" role="tabpanel" hidden>
       <h2>何をする道具か</h2>
-      <p>宗像経済新聞の記者ガイド（正本）にある表記の表を、原稿に機械で当てる道具です。AI は使いません。本部に直された回数が多い規則ほど上に並びます。</p>
+      <p>宗像経済新聞の記者ガイド（正本）にある表記の表を、原稿に機械で当てる道具です。表の点検には AI を使いません。本部に直された回数が多い規則ほど上に並びます。［AI に添削してもらう］を押したときだけ、AI（Claude Sonnet 5.5）が原稿を添削します。</p>
       <h2>3種類の指摘</h2>
       <ul>
         <li><b>直す</b>（赤）：答えが一つに決まる語。［直す］で置き換えられます。</li>
@@ -253,13 +308,14 @@ header .scope > summary::before { content: "ⓘ "; }
         <li>指摘をクリックすると、原稿の該当箇所が選ばれます。［×］でその指摘を消せます。</li>
         <li>［置き換えを全部反映］で「直す」と置き換えられる「形」をまとめて直します。直したあとは［原稿をコピー］で Word に戻してください。Ctrl＋Z（⌘＋Z）で元に戻せます。</li>
         <li>「細かい点も表示（デスク向け）」をオンにすると、本部の言い回しの好みなど、判断の要る指摘も出します。</li>
+        <li>［AI に添削してもらう］を押すと、1〜2分で「AI の添削」の欄（講評・確かめてほしい点・タイトル案・写真の説明・直しを当てた全文）が開き、一覧に紫の点線で「AI の直し」が並びます。正しいとは限りません。理由と根拠（記者ガイドの章・節）を読んで、1件ずつ［直す］か［×］を選んでください。AI の直しは［置き換えを全部反映］には入りません。［全文を反映］は、表示中の直しを全部当てます。合言葉はデスクに聞いてください。</li>
         <li>「地の文だけ」の規則は、かぎかっこ「」の中（発言の引用）では光りません。言い換えの規則は、かっこの中では［直す］を出さず「確かめる」に下げます。</li>
         <li>同じ規則の指摘が3件以上あるときは1枚にまとめます。押すと1件ずつ開き、［まとめて直す］［まとめて消す］が使えます。［×］で消した指摘は、一覧の下の［元に戻す］で戻せます。</li>
       </ul>
-      <h2>原稿はどこにも送りません</h2>
-      <p>このページは外部と通信しない設定（Content-Security-Policy で通信先を0件に指定）になっています。原稿も保存しません。覚えるのは「細かい点も表示」のオン・オフだけです。</p>
+      <h2>原稿を送るのは［AI に添削してもらう］を押したときだけ</h2>
+      <p>このページの通信先は、AI の中継1か所だけです（Content-Security-Policy で指定）。［AI に添削してもらう］を押したときだけ、原稿（3,000字まで）を中継から Anthropic 社の Claude に送ります。送った原稿は AI の学習には使われません（Anthropic の商用規約）。このページと中継は原稿を保存しません。このページが覚えるのは「細かい点も表示」のオン・オフと、選んだときの合言葉だけです。</p>
       <h2>機械では見つけられない規則</h2>
-      <p>読点の打ち方、助詞の「も」、中黒と読点の使い分け、主語と述語のねじれなどは、機械では見つけられません。［ルール辞典］から「表記ルール.md」をダウンロードし、自分が使っている AI に原稿と一緒に渡して確かめてください。最終的な判断は記者ガイドとデスクに従ってください。</p>
+      <p>読点の打ち方、助詞の「も」、中黒と読点の使い分け、主語と述語のねじれなどは、表では見つけられません。［AI に添削してもらう］で AI の直しを見るか、［ルール辞典］から「表記ルール.md」をダウンロードして自分が使っている AI に原稿と一緒に渡して確かめてください。最終的な判断は記者ガイドとデスクに従ってください。</p>
     </div>
   </section>
 </main>
@@ -626,6 +682,90 @@ const META = {"built": "2026-12-02", "count": 313};
   function overlaps(a, b) {
     return a.start < b.end && b.start < a.end;
   }
+  // 2つの置き換えが同時に当てられないか（範囲が重なる・挿入が相手の範囲の内側・同じ位置への挿入どうし）
+  function clash(a, b) {
+    const ea = a.end === a.start;
+    const eb = b.end === b.start;
+    if (ea && eb) return a.start === b.start;
+    if (ea) return b.start < a.start && a.start < b.end;
+    if (eb) return a.start < b.start && b.start < a.end;
+    return overlaps(a, b);
+  }
+
+  // ---- AI の添削の対照表（Claude Sonnet の {before, after, basis, reason}）を原稿の位置に置いてふるう ----
+  // ページと試験で同じ関数を使う。findings は規則の指摘（［直す］のあるものと重なる直しは出さない＝規則の答えを優先）。
+  // AI の直しどうしが重なるときは先の1件だけ出す（全文の組み立てで食い違わないように）。
+  // 返り値 { items: [{key, i（suggestions の何番目か）, start, end, to, text, shownBefore, shownAfter, reason, basis, area}], dropped: {理由: 件数} }
+  const AI_MAX = 60;
+  const KANA_END = /[ぁ-ゖ]$/;
+  function locateAI(text, suggestions, findings, sec) {
+    sec = sec || parseSections(text);
+    const items = [];
+    const dropped = {};
+    const drop = (k) => { dropped[k] = (dropped[k] || 0) + 1; };
+    const ruleRanges = [];
+    for (const f of findings || []) {
+      if (!f.edits || !f.rule || f.rule.kind === 'check') continue;
+      if (f.end > f.start) ruleRanges.push([f.start, f.end]);
+    }
+    const hitsRule = (s, e) => ruleRanges.some(([a, b]) => (e > s ? s < b && a < e : a < s && s < b));
+    const seen = new Set();
+    const sgs = Array.isArray(suggestions) ? suggestions : [];
+    for (let si = 0; si < sgs.length; si++) {
+      const sg = sgs[si];
+      if (items.length >= AI_MAX) { drop('over'); continue; }
+      const before = sg && typeof sg.before === 'string' ? sg.before : null;
+      const after = sg && typeof sg.after === 'string' ? sg.after : null;
+      if (before === null || after === null || !before) { drop('bad'); continue; }
+      if (!after.trim()) { drop('empty'); continue; } // 丸ごと消す提案は出さない
+      if (before === after) { drop('same'); continue; }
+      const idx = text.indexOf(before);
+      if (idx < 0) { drop('notFound'); continue; }
+      if (text.indexOf(before, idx + 1) >= 0) { drop('notUnique'); continue; } // どこを直すか決まらない
+      // 頭と尻の同じ文字を落として、直す範囲だけにする（コードポイント単位）
+      const B = Array.from(before);
+      const A = Array.from(after);
+      let p = 0;
+      while (p < B.length && p < A.length && B[p] === A[p]) p++;
+      let q = 0;
+      while (q < B.length - p && q < A.length - p && B[B.length - 1 - q] === A[A.length - 1 - q]) q++;
+      const start = idx + B.slice(0, p).join('').length;
+      const end = idx + before.length - B.slice(B.length - q).join('').length;
+      const to = A.slice(p, A.length - q).join('');
+      if (text.slice(start, end).indexOf('\n') >= 0 || to.indexOf('\n') >= 0) { drop('newline'); continue; }
+      // 欄：タイトル・リード・本文だけ（キャプション・関連画像・リンク・見出し行は直さない）
+      const k = sec.paraIdx[end > start ? start : (start > 0 && sec.paraIdx[start] < 0 ? start - 1 : start)];
+      let sameP = k >= 0;
+      for (let i = start; sameP && i < end; i++) if (sec.paraIdx[i] !== k) sameP = false;
+      if (!sameP) { drop('skipArea'); continue; }
+      const para = sec.paras[k];
+      if (para.area === 'caption') { drop('caption'); continue; }
+      if (para.area !== 'title' && para.area !== 'lead' && para.area !== 'body') { drop('skipArea'); continue; }
+      // かぎかっこの中（発言・名前）は直さない。かっこ自体を含む範囲も同じ
+      let quoted = false;
+      if (end > start) {
+        for (let i = start; i < end && !quoted; i++) if (sec.inQuote[i]) quoted = true;
+      } else quoted = start > 0 && sec.inQuote[start] !== 0 && sec.inQuote[start - 1] !== 0;
+      if (quoted) { drop('quote'); continue; }
+      // タイトルを体言止めに変える提案は出さない（述語＝ひらがなで終わっていたのに、直すと名詞で終わる）
+      if (para.area === 'title') {
+        const oldT = text.slice(para.start, para.end).replace(/[\s　]+$/, '');
+        const newT = (text.slice(para.start, start) + to + text.slice(end, para.end)).replace(/[\s　]+$/, '');
+        if (KANA_END.test(oldT) && !KANA_END.test(newT)) { drop('titleNoun'); continue; }
+      }
+      if (hitsRule(start, end)) { drop('rule'); continue; }
+      const key = 'ai-' + hash36(before + '\u0000' + after);
+      if (seen.has(key)) { drop('same'); continue; }
+      seen.add(key);
+      if (items.some((it) => clash({ start, end }, it))) { drop('overlap'); continue; }
+      // 画面に出す語：変わる所の前後4字まで
+      const cut = (X) => (p > 4 ? '…' : '') + X.slice(Math.max(0, p - 4), X.length - Math.max(0, q - 4)).join('') + (q > 4 ? '…' : '');
+      const reason = typeof sg.reason === 'string' ? sg.reason.trim() : '';
+      const basis = typeof sg.basis === 'string' ? sg.basis.trim() : '';
+      items.push({ key, i: si, start, end, to, text: text.slice(start, end), shownBefore: cut(B), shownAfter: cut(A), reason, basis, area: para.area });
+    }
+    return { items, dropped };
+  }
 
   function createEngine(rules) {
     const compiled = [];
@@ -785,11 +925,20 @@ const META = {"built": "2026-12-02", "count": 313};
     function applyOne(text, f) {
       return f.edits ? applyEdits(text, f.edits.slice()) : text;
     }
+    // AI の添削の「全文」：原稿に、表示中の直し（規則の［直す］・置き換えられる「形」・AI の対照表）を1回だけ当てる。
+    // 「確かめる」と×で消した指摘（渡さない）は当てない。再点検はしない（全文に出る直しは画面のカードと同じ）
+    function compose(text, findings) {
+      const edits = [];
+      for (const f of findings) {
+        if (f.edits && (f.rule.kind === 'fix' || f.rule.kind === 'form' || f.rule.kind === 'ai')) edits.push(...f.edits);
+      }
+      return applyEdits(text, edits.map((e) => ({ start: e.start, end: e.end, to: e.to })));
+    }
 
-    return { check, applyAll, applyOne, applyEdits, parseSections, rules };
+    return { check, applyAll, applyOne, applyEdits, compose, parseSections, rules };
   }
 
-  return { createEngine, parseSections, LIMIT, FUNCS, yenText };
+  return { createEngine, parseSections, locateAI, LIMIT, FUNCS, yenText };
 });
 
 </script>
@@ -802,8 +951,8 @@ const META = {"built": "2026-12-02", "count": 313};
   const ta = $('#src');
   const hl = $('#hl');
   const list = $('#list');
-  const KIND = { fix: '直す', check: '確かめる', form: '形' };
-  const PRI = { fix: 0, form: 1, check: 2 };
+  const KIND = { fix: '直す', check: '確かめる', form: '形', ai: 'AI の直し' };
+  const PRI = { fix: 0, form: 1, check: 2, ai: 3 };
   const AREA = { title: 'タイトル', lead: 'リード', body: '本文', caption: 'キャプション' };
   let level = 1;
   try { if (localStorage.getItem('munakei-checker-desk') === '1') level = 2; } catch (e) { /* 使えなくても動く */ }
@@ -812,12 +961,18 @@ const META = {"built": "2026-12-02", "count": 313};
   let findings = [];
   let activeKey = null;
   let timer = null;
+  let aiSugs = []; // 最後に AI が返した対照表 {before, after, basis, reason}。毎回 before で原稿の位置を引き直す
+  let aiRes = null; // 最後に AI が返した講評・要確認・タイトル案・写真説明
+  let aiUsed = false;
+  let aiBusy = false;
+  let aiPassMem = '';
 
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const WS = { '　': '□', ' ': '␣', '\t': '⇥' };
   const vis = (s) => esc(s).replace(/[　 \t]/g, (c) => '<span class="ws">' + WS[c] + '</span>');
   const chLabel = (ch) => (ch ? '第' + ch + '章' : '付録');
   function srcLine(r) {
+    if (r.kind === 'ai') return (r.basis ? '根拠：' + r.basis + '・' : '') + 'Claude Sonnet 5.5 の添削・正しいとは限りません。直すかどうかは自分で決めてください';
     const parts = [chLabel(r.ch) + (r.sec ? ' ' + r.sec : '')];
     if (r.r) parts.push(r.r);
     if (r.stat) parts.push(r.stat);
@@ -845,11 +1000,15 @@ const META = {"built": "2026-12-02", "count": 313};
     pending = false;
     if (!ta.value.trim() && dismissed.size) dismissed = new Set(); // 原稿が空なら消した記録も空に
     const res = eng.check(ta.value, { level });
-    dismissedN = res.findings.filter((f) => dismissed.has(f.key)).length;
-    findings = res.findings.filter((f) => !dismissed.has(f.key));
+    if (aiRes && !ta.value.trim()) aiReset(); // 原稿を消したら、前の原稿の AI の添削も消す
+    // ×で消した規則の直しは、AI の直しを隠す理由にしない
+    const all = res.findings.concat(aiFindings(res.findings.filter((f) => !dismissed.has(f.key))));
+    dismissedN = all.filter((f) => dismissed.has(f.key)).length;
+    findings = all.filter((f) => !dismissed.has(f.key));
     renderBar(res.stats);
     renderHL();
     renderList();
+    if (aiRes) renderAIFull();
   }
   function schedule() {
     clearTimeout(timer);
@@ -932,14 +1091,16 @@ const META = {"built": "2026-12-02", "count": 313};
     const by = $('#sort').value;
     return findings.slice().sort((a, b) => (by === 'n' ? (b.rule.n - a.rule.n) || (PRI[a.rule.kind] - PRI[b.rule.kind]) : 0) || a.start - b.start);
   }
-  const gidOf = (f) => f.rule.id + '|' + f.rule.kind;
+  const gidOf = (f) => (f.rule.kind === 'ai' ? f.key : f.rule.id + '|' + f.rule.kind); // AI の提案は1件ずつ（まとめない）
   const canFix = (f) => !!f.edits && f.rule.kind !== 'check';
+  const canAll = (f) => canFix(f) && f.rule.kind !== 'ai'; // ［置き換えを全部反映］に AI の提案は入れない
 
   function itemHTML(f) {
     const r = f.rule;
     let word;
     if (f.info) word = '<span class="word">' + esc(f.info) + '</span>';
     else word = '<span class="word">「' + vis(f.text) + '」</span>';
+    if (r.kind === 'ai') word = '<span class="word">「' + vis(f.ai.shownBefore) + '」</span>';
     let to = '';
     if (canFix(f)) {
       let label;
@@ -949,6 +1110,8 @@ const META = {"built": "2026-12-02", "count": 313};
           : f.text.indexOf('\t') >= 0 ? 'タブを全角スペース1つに'
           : /^　+$/.test(f.text) ? '全角スペースを1つに'
           : /^ +$/.test(f.text) ? '半角スペースを全角スペース1つに' : '空白を全角スペース1つに';
+      } else if (r.kind === 'ai') {
+        label = '「' + vis(f.ai.shownAfter) + '」';
       } else {
         label = f.to === '' ? '（削除）' : '「' + vis(f.to) + '」';
       }
@@ -960,7 +1123,7 @@ const META = {"built": "2026-12-02", "count": 313};
       '<div class="row1"><span class="badge b-' + r.kind + '">' + KIND[r.kind] + '</span>' + word + to + tag + area + '<span class="sp"></span>' +
       (canFix(f) ? '<button class="mini apply" type="button" data-act="apply">直す</button>' : '') +
       '<button class="mini x" type="button" data-act="x" title="この指摘を消す" aria-label="この指摘を消す">×</button></div>' +
-      '<div class="why">' + esc(r.label) + '：' + esc(r.why) + '</div>' +
+      '<div class="why">' + (r.kind === 'ai' ? '' : esc(r.label) + '：') + esc(r.why) + '</div>' +
       '<div class="src">' + esc(srcLine(r)) + '</div></li>';
   }
   function groupHTML(gid, fs) {
@@ -980,12 +1143,14 @@ const META = {"built": "2026-12-02", "count": 313};
   function renderList() {
     const panel = $('#p-find');
     const keep = panel.scrollTop;
-    const c = { fix: 0, check: 0, form: 0 };
+    const c = { fix: 0, check: 0, form: 0, ai: 0 };
     for (const f of findings) c[f.rule.kind]++;
     $('#c-fix').textContent = c.fix;
     $('#c-check').textContent = c.check;
     $('#c-form').textContent = c.form;
-    const n = findings.filter(canFix).length;
+    $('#c-ai').textContent = c.ai;
+    $('#chip-ai').hidden = !aiUsed;
+    const n = findings.filter(canAll).length;
     const btn = $('#apply-all');
     btn.textContent = '置き換えを全部反映（' + n + '件）';
     btn.disabled = n === 0;
@@ -1025,17 +1190,30 @@ const META = {"built": "2026-12-02", "count": 313};
   // Safari（WebKit）は、直前のキー入力と次の insertText を1回の取り消しにまとめる（⌘Z で打った文字まで消える）。
   // 置き換えの前に undo→redo を挟んで入力のまとまりを切る。文字列が変わってしまったら元の文字列に戻してから進む
   const SPLIT_UNDO = /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg|OPR/.test(navigator.userAgent);
+  // 合言葉・辞典の検索欄に打った直後は、undo→redo がそちらの欄に効いてフォーカスが移る（WebKit で置き換えが原稿に届かなかった 11/11）。
+  // 区切りは省かない（省くと、その欄の入力や貼り付けまで1回の ⌘Z で戻る）。区切りのあと原稿の欄にフォーカスを戻す
   function replaceRange(s, e, to) {
     ta.focus({ preventScroll: true });
     if (SPLIT_UNDO) {
       const before = ta.value;
+      const pass = $('#ai-pass');
+      const passBefore = pass.value;
       try { document.execCommand('undo'); document.execCommand('redo'); } catch (err) { /* そのまま進む */ }
       if (ta.value !== before) ta.value = before;
+      if (pass.value !== passBefore) pass.value = passBefore;
+      ta.focus({ preventScroll: true });
     }
     ta.setSelectionRange(s, e);
-    let ok = false;
-    try { ok = to === '' ? document.execCommand('delete') : document.execCommand('insertText', false, to); } catch (err) { ok = false; }
-    if (!ok) ta.setRangeText(to, s, e, 'end');
+    const orig = ta.value;
+    const want = orig.slice(0, s) + to + orig.slice(e);
+    if (document.activeElement === ta) {
+      try { if (to === '') document.execCommand('delete'); else document.execCommand('insertText', false, to); } catch (err) { /* 下で直す */ }
+    }
+    // 入力として置き換えられなかったとき（フォーカスが無い・ブラウザが受け付けない）は、文字列を直接置き換える（この1回は ⌘Z で戻せない）
+    if (ta.value !== want) {
+      if (ta.value === orig) ta.setRangeText(to, s, e, 'end');
+      else { ta.value = want; ta.setSelectionRange(s + to.length, s + to.length); }
+    }
   }
   // 新しい全文に、前後の同じ部分を除いた真ん中だけを入れ替える（⌘＋Z 1回で戻る・スクロールとキャレットを保つ）
   // caret を渡すとキャレットをその位置（新しい文字列の位置）に置く。渡さなければ mapPos（元の位置→新しい位置）で、
@@ -1114,7 +1292,7 @@ const META = {"built": "2026-12-02", "count": 313};
   }
   function applyAll() {
     flush();
-    const target = findings.filter(canFix);
+    const target = findings.filter(canAll);
     if (!target.length) return;
     const old = ta.value;
     const out = eng.applyAll(old, target, { level });
@@ -1230,6 +1408,7 @@ const META = {"built": "2026-12-02", "count": 313};
     if (ta.value.trim() && !confirm('いまの原稿をサンプル原稿に置き換えます。よろしいですか？')) return;
     dismissed = new Set();
     openGroups.clear();
+    aiReset();
     replaceRange(0, ta.value.length, SAMPLE);
     ta.setSelectionRange(0, 0);
     ta.scrollTop = 0;
@@ -1242,6 +1421,284 @@ const META = {"built": "2026-12-02", "count": 313};
     } else { ta.select(); document.execCommand('copy'); done(); }
   });
   window.addEventListener('resize', renderHL);
+
+  // ---- AI の添削（［AI に添削してもらう］を押したときだけ中継に送る） ----
+  // 中継は NDJSON で返す：数秒ごとに {"p":答えの字数}、最後に結果1行（{"ok":…}）。呼ぶ前の失敗は JSON 1行
+  const AI_URL = 'https://munakei-checker-ai.comunion.workers.dev/check';
+  const AI_MAX_CHARS = 3000;
+  const AI_WAIT_MS = 180000;
+  const AI_PASS_KEY = 'munakei-checker-ai-pass';
+  const AI_NOTE = $('#ai-note').textContent;
+  const AI_RUN_LABEL = $('#ai-run').textContent;
+  const AI_ERR = {
+    limit: '今日の AI の添削は上限（10回）に達しました。明日また使えます。',
+    month: '今月の AI の添削は上限額に達しました。デスクに連絡してください。',
+    too_long: '原稿が長すぎます（AI に送れるのは3,000字まで）。',
+    refusal: 'AI が答えを返しませんでした。原稿を少し変えて試すか、デスクに相談してください。',
+    spend: '今月の AI の上限額に達しました。デスクに連絡してください。',
+    busy: 'AI が混み合っているか、途中で接続が切れました。少し待ってから、もう一度押してください。',
+    config: 'AI の中継の設定に問題があります。デスクに連絡してください。',
+    upstream: 'AI の答えを読めませんでした。もう一度押してください。',
+    timeout: '3分待っても答えが届きませんでした。もう一度押してください。',
+    network: 'AI の中継につながりませんでした。ネットの接続を確かめてください。',
+    bad: '送り方に問題がありました。ページを読み込み直してください。',
+  };
+  function aiFindings(ruleFindings) {
+    if (!aiSugs.length) return [];
+    return MunakeiEngine.locateAI(ta.value, aiSugs, ruleFindings).items.map((it) => ({
+      key: it.key, start: it.start, end: it.end, text: it.text, to: it.to, area: it.area, ai: it,
+      edits: [{ start: it.start, end: it.end, to: it.to }],
+      rule: { id: 'ai', kind: 'ai', label: 'AI の直し', why: it.reason || '（理由なし）', basis: it.basis || '', n: 0, level: 1 },
+    }));
+  }
+  // 前の原稿への AI の添削を消す（サンプル原稿・原稿を消した・原稿を丸ごと貼り替えたとき）
+  function aiReset() {
+    aiSugs = [];
+    aiRes = null;
+    $('#ai-panel').hidden = true;
+    if (!aiBusy) aiNote(AI_NOTE);
+  }
+  ta.addEventListener('paste', () => {
+    if (aiRes && ta.value.length && ta.selectionStart === 0 && ta.selectionEnd === ta.value.length) aiReset();
+  });
+  function copyText(str, msg) {
+    const done = () => toast(msg || 'コピーしました');
+    const fallback = () => {
+      const t = document.createElement('textarea');
+      t.value = str;
+      t.setAttribute('readonly', '');
+      t.style.position = 'fixed';
+      t.style.opacity = '0';
+      document.body.appendChild(t);
+      t.select();
+      try { document.execCommand('copy'); } catch (e) { /* そのまま */ }
+      t.remove();
+      done();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(str).then(done, fallback);
+    else fallback();
+  }
+  const cpCount = (x) => Array.from(x).length;
+  // 講評・要確認・タイトル案・写真説明（答えが届いたときに1回描く）
+  function renderAIPanel() {
+    const r = aiRes;
+    $('#ai-review').textContent = r.review || '（講評はありません）';
+    const none = '<li class="none">ありません</li>';
+    $('#ai-confirm').innerHTML = r.confirm.length ? r.confirm.map((c, i) =>
+      '<li><span class="t">' + (c.where ? '「' + vis(c.where) + '」：' : '') + esc(c.what) + '</span>' +
+      (c.where && ta.value.indexOf(c.where) >= 0 ? '<button class="mini" type="button" data-ai="where" data-i="' + i + '">原稿で見る</button>' : '') + '</li>').join('') : none;
+    $('#ai-titles').innerHTML = r.titles.length ? r.titles.map((t, i) => {
+      const n = cpCount(t);
+      return '<li><span class="t">' + vis(t) + '</span><span class="n' + (n > LIMIT.title ? ' over' : '') + '">' + n + '字</span>' +
+        '<button class="mini apply" type="button" data-ai="title-in" data-i="' + i + '">タイトルに入れる</button>' +
+        '<button class="mini" type="button" data-ai="title-copy" data-i="' + i + '">コピー</button></li>';
+    }).join('') : none;
+    $('#ai-captions').innerHTML = r.captions.length ? r.captions.map((c, i) =>
+      '<li><span class="t">' + (c.target ? '<span class="n">' + esc(c.target) + '</span><br>' : '') + esc(c.text) + '</span>' +
+      '<span class="n">' + cpCount(c.text) + '字</span>' +
+      '<button class="mini" type="button" data-ai="cap-copy" data-i="' + i + '">コピー</button></li>').join('') : none;
+    renderAIFull();
+  }
+  // 直しを当てた全文：applyEdits と同じ順（後ろから・重なりは飛ばす）で当て、直した所に印を付ける
+  function aiFullEdits() {
+    const edits = [];
+    for (const f of findings) {
+      if (f.edits && (f.rule.kind === 'fix' || f.rule.kind === 'form' || f.rule.kind === 'ai')) for (const e of f.edits) edits.push({ start: e.start, end: e.end, to: e.to });
+    }
+    edits.sort((a, b) => b.start - a.start || b.end - a.end);
+    const kept = [];
+    let floor = Infinity;
+    for (const e of edits) {
+      if (e.end > floor) continue;
+      kept.push(e);
+      floor = e.start;
+    }
+    return kept.reverse();
+  }
+  function renderAIFull() {
+    const text = ta.value;
+    const kept = aiFullEdits();
+    let html = '';
+    let at = 0;
+    for (const e of kept) {
+      html += esc(text.slice(at, e.start)) + (e.to ? '<ins>' + esc(e.to) + '</ins>' : '<span class="del" title="削除"></span>');
+      at = e.end;
+    }
+    html += esc(text.slice(at));
+    $('#ai-full').innerHTML = html;
+    $('#ai-full-n').textContent = kept.length ? '（直し ' + kept.length + 'か所）' : '（直しはありません）';
+    $('#ai-full-apply').disabled = kept.length === 0;
+  }
+  function aiFullText() {
+    return eng.compose(ta.value, findings);
+  }
+  function titleIn(t) {
+    flush();
+    const sec = eng.parseSections(ta.value);
+    const p = sec.paras.find((x) => x.area === 'title');
+    if (!p) { toast('タイトルの欄が見つかりません'); return; }
+    const old = ta.value;
+    commit(old.slice(0, p.start) + t + old.slice(p.end), p.start + t.length);
+    run();
+    keepVisible(p.start);
+    toast('タイトルを入れ替えました（⌘＋Z／Ctrl＋Z で戻せます）');
+  }
+  $('#ai-panel').addEventListener('click', (ev) => {
+    const b = ev.target.closest('button[data-ai]');
+    if (!b || !aiRes) return;
+    const i = Number(b.dataset.i);
+    const act = b.dataset.ai;
+    if (act === 'where') {
+      flush();
+      const w = aiRes.confirm[i] && aiRes.confirm[i].where;
+      const at = w ? ta.value.indexOf(w) : -1;
+      if (at < 0) { toast('原稿の中に見つかりませんでした'); return; }
+      ta.focus();
+      ta.setSelectionRange(at, at + w.length);
+      ta.scrollTop = Math.max(0, posTop(at) - ta.clientHeight / 3);
+      hl.scrollTop = ta.scrollTop;
+    } else if (act === 'title-in') titleIn(aiRes.titles[i]);
+    else if (act === 'title-copy') copyText(aiRes.titles[i], 'タイトル案をコピーしました');
+    else if (act === 'cap-copy') copyText(aiRes.captions[i].text, '写真の説明をコピーしました');
+  });
+  $('#ai-full-copy').addEventListener('click', () => { flush(); copyText(aiFullText(), '直しを当てた全文をコピーしました'); });
+  $('#ai-full-apply').addEventListener('click', () => {
+    flush();
+    const full = aiFullText();
+    if (full === ta.value) return;
+    commit(full);
+    run();
+    toast('直しを当てた全文にしました（⌘＋Z／Ctrl＋Z 1回で戻せます）');
+  });
+  function aiStoredPass() {
+    try { return localStorage.getItem(AI_PASS_KEY) || aiPassMem; } catch (e) { return aiPassMem; }
+  }
+  function aiForgetPass() {
+    aiPassMem = '';
+    try { localStorage.removeItem(AI_PASS_KEY); } catch (e) { /* 使えなくても動く */ }
+  }
+  function aiNote(msg, err) {
+    const el = $('#ai-note');
+    el.textContent = msg;
+    el.classList.toggle('err', !!err);
+  }
+  function aiAskPass(msg) {
+    const form = $('#ai-pass-form');
+    form.hidden = false;
+    if (msg) aiNote(msg, true);
+    $('#ai-pass').focus();
+  }
+  // NDJSON を1行ずつ読む。{"p":n} は進み具合、"ok" を持つ行が結果
+  async function aiFetch(pass, send, onProgress, signal) {
+    const res = await fetch(AI_URL, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pass, text: send }),
+      signal, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer',
+    });
+    let result = null;
+    const take = (line) => {
+      line = line.trim();
+      if (!line) return;
+      let o;
+      try { o = JSON.parse(line); } catch (e) { return; }
+      if (o && typeof o === 'object' && 'ok' in o) result = o;
+      else if (o && typeof o.p === 'number') onProgress(o.p);
+    };
+    if (res.body && res.body.getReader) {
+      const reader = res.body.getReader();
+      const dec = new TextDecoder();
+      let buf = '';
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buf += dec.decode(value, { stream: true });
+        let k;
+        while ((k = buf.indexOf('\n')) >= 0) { take(buf.slice(0, k)); buf = buf.slice(k + 1); }
+      }
+      take(buf + dec.decode());
+    } else {
+      (await res.text()).split('\n').forEach(take);
+    }
+    return result || { ok: false, error: res.status === 429 ? 'limit' : 'upstream' };
+  }
+  async function aiRun(pass) {
+    flush();
+    const text = ta.value;
+    if (!text.trim()) { aiNote('原稿を貼ってから押してください。', true); return; }
+    if (aiBusy) return;
+    const cps = Array.from(text);
+    const cut = cps.length > AI_MAX_CHARS;
+    const send = cut ? cps.slice(0, AI_MAX_CHARS).join('') : text;
+    aiBusy = true;
+    const btn = $('#ai-run');
+    btn.disabled = true;
+    btn.textContent = 'AI が添削しています…';
+    const t0 = Date.now();
+    let chars = 0;
+    const tick = () => {
+      const sec = Math.round((Date.now() - t0) / 1000);
+      aiNote('AI が添削しています（' + sec + '秒・' + (chars ? '答えを書いています ' + chars.toLocaleString() + '字' : '原稿を読んでいます') + '）。1〜2分かかります。待っている間も原稿は直せます。');
+    };
+    tick();
+    const iv = setInterval(tick, 1000);
+    const ctl = new AbortController();
+    const stop = setTimeout(() => ctl.abort(), AI_WAIT_MS);
+    let j;
+    try {
+      j = await aiFetch(pass, send, (p) => { chars = p; }, ctl.signal);
+    } catch (e) {
+      j = { ok: false, error: e && e.name === 'AbortError' ? 'timeout' : 'network' };
+    }
+    clearTimeout(stop);
+    clearInterval(iv);
+    aiBusy = false;
+    btn.disabled = false;
+    btn.textContent = AI_RUN_LABEL;
+    if (j && j.ok) {
+      aiSugs = Array.isArray(j.edits) ? j.edits : [];
+      const arr = (v) => (Array.isArray(v) ? v : []);
+      aiRes = { review: typeof j.review === 'string' ? j.review : '', confirm: arr(j.confirm), titles: arr(j.titles), captions: arr(j.captions) };
+      aiUsed = true;
+      run();
+      renderAIPanel();
+      const panel = $('#ai-panel');
+      panel.hidden = false;
+      panel.open = true;
+      const shown = findings.filter((f) => f.rule.kind === 'ai').length;
+      const hidden = aiSugs.length - shown;
+      aiNote('AI の添削が届きました。直し ' + shown + '件' +
+        (hidden > 0 ? '（ほかの' + hidden + '件は、規則の指摘と重なる・発言やキャプションの中などのため出していません）' : '') +
+        '・確かめてほしい点 ' + aiRes.confirm.length + '件' +
+        (typeof j.left === 'number' ? '。今日の残り ' + j.left + '回' : '') +
+        (cut ? '。3,000字を超えた分は送っていません' : '') +
+        (j.truncated ? '。答えが長く途中で切れたため、後ろの直しが欠けています' : '') + '。');
+      return;
+    }
+    const err = (j && j.error) || 'upstream';
+    if (err === 'pass') {
+      aiForgetPass();
+      $('#ai-pass').value = '';
+      aiAskPass('合言葉が違います。デスクに確かめてください。');
+      return;
+    }
+    aiNote(AI_ERR[err] || AI_ERR.upstream, true);
+  }
+  $('#ai-run').addEventListener('click', () => {
+    const pass = aiStoredPass();
+    if (!pass) { aiAskPass('合言葉を入れて［送る］を押してください。'); return; }
+    aiRun(pass);
+  });
+  $('#ai-pass-form').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const pass = $('#ai-pass').value.trim();
+    if (!pass) { aiAskPass('合言葉を入れてください。'); return; }
+    if ($('#ai-remember').checked) {
+      try { localStorage.setItem(AI_PASS_KEY, pass); } catch (e) { aiPassMem = pass; }
+    } else aiPassMem = pass;
+    $('#ai-pass-form').hidden = true;
+    $('#ai-pass').value = '';
+    aiNote(AI_NOTE);
+    aiRun(pass);
+  });
 
   // ---- タブ ----
   for (const b of document.querySelectorAll('.tab')) {

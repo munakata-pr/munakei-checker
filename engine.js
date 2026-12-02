@@ -352,6 +352,90 @@
   function overlaps(a, b) {
     return a.start < b.end && b.start < a.end;
   }
+  // 2つの置き換えが同時に当てられないか（範囲が重なる・挿入が相手の範囲の内側・同じ位置への挿入どうし）
+  function clash(a, b) {
+    const ea = a.end === a.start;
+    const eb = b.end === b.start;
+    if (ea && eb) return a.start === b.start;
+    if (ea) return b.start < a.start && a.start < b.end;
+    if (eb) return a.start < b.start && b.start < a.end;
+    return overlaps(a, b);
+  }
+
+  // ---- AI の添削の対照表（Claude Sonnet の {before, after, basis, reason}）を原稿の位置に置いてふるう ----
+  // ページと試験で同じ関数を使う。findings は規則の指摘（［直す］のあるものと重なる直しは出さない＝規則の答えを優先）。
+  // AI の直しどうしが重なるときは先の1件だけ出す（全文の組み立てで食い違わないように）。
+  // 返り値 { items: [{key, i（suggestions の何番目か）, start, end, to, text, shownBefore, shownAfter, reason, basis, area}], dropped: {理由: 件数} }
+  const AI_MAX = 60;
+  const KANA_END = /[ぁ-ゖ]$/;
+  function locateAI(text, suggestions, findings, sec) {
+    sec = sec || parseSections(text);
+    const items = [];
+    const dropped = {};
+    const drop = (k) => { dropped[k] = (dropped[k] || 0) + 1; };
+    const ruleRanges = [];
+    for (const f of findings || []) {
+      if (!f.edits || !f.rule || f.rule.kind === 'check') continue;
+      if (f.end > f.start) ruleRanges.push([f.start, f.end]);
+    }
+    const hitsRule = (s, e) => ruleRanges.some(([a, b]) => (e > s ? s < b && a < e : a < s && s < b));
+    const seen = new Set();
+    const sgs = Array.isArray(suggestions) ? suggestions : [];
+    for (let si = 0; si < sgs.length; si++) {
+      const sg = sgs[si];
+      if (items.length >= AI_MAX) { drop('over'); continue; }
+      const before = sg && typeof sg.before === 'string' ? sg.before : null;
+      const after = sg && typeof sg.after === 'string' ? sg.after : null;
+      if (before === null || after === null || !before) { drop('bad'); continue; }
+      if (!after.trim()) { drop('empty'); continue; } // 丸ごと消す提案は出さない
+      if (before === after) { drop('same'); continue; }
+      const idx = text.indexOf(before);
+      if (idx < 0) { drop('notFound'); continue; }
+      if (text.indexOf(before, idx + 1) >= 0) { drop('notUnique'); continue; } // どこを直すか決まらない
+      // 頭と尻の同じ文字を落として、直す範囲だけにする（コードポイント単位）
+      const B = Array.from(before);
+      const A = Array.from(after);
+      let p = 0;
+      while (p < B.length && p < A.length && B[p] === A[p]) p++;
+      let q = 0;
+      while (q < B.length - p && q < A.length - p && B[B.length - 1 - q] === A[A.length - 1 - q]) q++;
+      const start = idx + B.slice(0, p).join('').length;
+      const end = idx + before.length - B.slice(B.length - q).join('').length;
+      const to = A.slice(p, A.length - q).join('');
+      if (text.slice(start, end).indexOf('\n') >= 0 || to.indexOf('\n') >= 0) { drop('newline'); continue; }
+      // 欄：タイトル・リード・本文だけ（キャプション・関連画像・リンク・見出し行は直さない）
+      const k = sec.paraIdx[end > start ? start : (start > 0 && sec.paraIdx[start] < 0 ? start - 1 : start)];
+      let sameP = k >= 0;
+      for (let i = start; sameP && i < end; i++) if (sec.paraIdx[i] !== k) sameP = false;
+      if (!sameP) { drop('skipArea'); continue; }
+      const para = sec.paras[k];
+      if (para.area === 'caption') { drop('caption'); continue; }
+      if (para.area !== 'title' && para.area !== 'lead' && para.area !== 'body') { drop('skipArea'); continue; }
+      // かぎかっこの中（発言・名前）は直さない。かっこ自体を含む範囲も同じ
+      let quoted = false;
+      if (end > start) {
+        for (let i = start; i < end && !quoted; i++) if (sec.inQuote[i]) quoted = true;
+      } else quoted = start > 0 && sec.inQuote[start] !== 0 && sec.inQuote[start - 1] !== 0;
+      if (quoted) { drop('quote'); continue; }
+      // タイトルを体言止めに変える提案は出さない（述語＝ひらがなで終わっていたのに、直すと名詞で終わる）
+      if (para.area === 'title') {
+        const oldT = text.slice(para.start, para.end).replace(/[\s　]+$/, '');
+        const newT = (text.slice(para.start, start) + to + text.slice(end, para.end)).replace(/[\s　]+$/, '');
+        if (KANA_END.test(oldT) && !KANA_END.test(newT)) { drop('titleNoun'); continue; }
+      }
+      if (hitsRule(start, end)) { drop('rule'); continue; }
+      const key = 'ai-' + hash36(before + '\u0000' + after);
+      if (seen.has(key)) { drop('same'); continue; }
+      seen.add(key);
+      if (items.some((it) => clash({ start, end }, it))) { drop('overlap'); continue; }
+      // 画面に出す語：変わる所の前後4字まで
+      const cut = (X) => (p > 4 ? '…' : '') + X.slice(Math.max(0, p - 4), X.length - Math.max(0, q - 4)).join('') + (q > 4 ? '…' : '');
+      const reason = typeof sg.reason === 'string' ? sg.reason.trim() : '';
+      const basis = typeof sg.basis === 'string' ? sg.basis.trim() : '';
+      items.push({ key, i: si, start, end, to, text: text.slice(start, end), shownBefore: cut(B), shownAfter: cut(A), reason, basis, area: para.area });
+    }
+    return { items, dropped };
+  }
 
   function createEngine(rules) {
     const compiled = [];
@@ -511,9 +595,18 @@
     function applyOne(text, f) {
       return f.edits ? applyEdits(text, f.edits.slice()) : text;
     }
+    // AI の添削の「全文」：原稿に、表示中の直し（規則の［直す］・置き換えられる「形」・AI の対照表）を1回だけ当てる。
+    // 「確かめる」と×で消した指摘（渡さない）は当てない。再点検はしない（全文に出る直しは画面のカードと同じ）
+    function compose(text, findings) {
+      const edits = [];
+      for (const f of findings) {
+        if (f.edits && (f.rule.kind === 'fix' || f.rule.kind === 'form' || f.rule.kind === 'ai')) edits.push(...f.edits);
+      }
+      return applyEdits(text, edits.map((e) => ({ start: e.start, end: e.end, to: e.to })));
+    }
 
-    return { check, applyAll, applyOne, applyEdits, parseSections, rules };
+    return { check, applyAll, applyOne, applyEdits, compose, parseSections, rules };
   }
 
-  return { createEngine, parseSections, LIMIT, FUNCS, yenText };
+  return { createEngine, parseSections, locateAI, LIMIT, FUNCS, yenText };
 });
