@@ -447,6 +447,26 @@ function sseEvents(text, nDeltas, usage = USAGE) {
   r = await handle(req({ kind: 'その他', body: 'ok' }, { path: '/feedback', origin: 'https://evil.example' }), e);
   ok('feedback：許可外のOriginは403', r.status === 403, r.status);
   ok('feedback：ログに要望本文が出ない', logs.join('\n').indexOf(FB_SECRET) < 0);
+
+  // Slack通知テスト
+  const slackSent = [];
+  const eSlack = env({ SLACK_WEBHOOK_URL: 'https://hooks.slack.com/services/T00/B00/XXX' });
+  const rSlack = await handle(
+    req({ kind: '不具合の報告', body: 'ボタンが押しにくいです', name: 'テスト' }, { path: '/feedback' }),
+    eSlack,
+    undefined,
+    null,
+    async (url, payload) => { slackSent.push({ url, payload }); return { ok: true, status: 200 }; },
+  );
+  ok('feedback：Slack通知付きで200 ok', rSlack.status === 200 && slackSent.length === 1 && slackSent[0].payload.text.includes('ボタンが押しにくいです') && slackSent[0].payload.text.includes('テスト'));
+  const rSlackErr = await handle(
+    req({ kind: 'その他', body: '通知失敗テスト' }, { path: '/feedback' }),
+    eSlack,
+    undefined,
+    null,
+    async () => { throw new Error('network'); },
+  );
+  ok('feedback：Slack通知が失敗してもD1保存済みなら200 ok', rSlackErr.status === 200 && (await last(rSlackErr)).ok === true);
 }
 
 // ---- 原稿・合言葉・答えを console に出していない ----

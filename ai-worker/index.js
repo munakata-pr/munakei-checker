@@ -27,6 +27,14 @@ function defaultClient(env) {
   return new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 1, timeout: 170000 });
 }
 
+function defaultSlack(url, payload) {
+  return fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+}
+
 function log(obj) {
   console.log(JSON.stringify(obj)); // 原稿・合言葉・答えの中身は渡さないこと
 }
@@ -37,7 +45,7 @@ export async function monthSpent(db, day) {
   return costUSD({ in: r.tin, out: r.tout, cacheWrite: r.tcw, cacheRead: r.tcr });
 }
 
-export async function handle(request, env, makeClient = defaultClient, ctx = null) {
+export async function handle(request, env, makeClient = defaultClient, ctx = null, notifySlack = defaultSlack) {
   const origin = request.headers.get('Origin');
   const allowed = allowedOrigins(env);
   // ブラウザからの呼び出しは、決めた出どころ（GitHub Pages）だけ。Origin の無い呼び出し（試験の node）は合言葉で守る
@@ -79,6 +87,22 @@ export async function handle(request, env, makeClient = defaultClient, ctx = nul
     const nowJst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 19) + '+09:00';
     await env.DB.prepare(SQL_FB_INS).bind(nowJst, kind, textBody, name).run();
     log({ ev: 'feedback', kind });
+    if (env.SLACK_WEBHOOK_URL) {
+      const msg = [
+        '📩 *表記チェッカーに要望が届きました*',
+        '*種類*: ' + kind,
+        '*お名前*: ' + (name || '匿名'),
+        '*日時*: ' + nowJst,
+        '*内容*:',
+        textBody,
+      ].join('\n');
+      const p = Promise.resolve()
+        .then(() => notifySlack(env.SLACK_WEBHOOK_URL, { text: msg }))
+        .then((r) => { if (r && r.ok === false) log({ ev: 'slack_err', status: r.status || null }); })
+        .catch(() => log({ ev: 'slack_err' }));
+      if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(p);
+      else await p;
+    }
     return json({ ok: true });
   }
 
@@ -336,6 +360,6 @@ async function streamGemini(env, text, onChars) {
 
 export default {
   fetch(request, env, ctx) {
-    return handle(request, env, defaultClient, ctx);
+    return handle(request, env, defaultClient, ctx, defaultSlack);
   },
 };
