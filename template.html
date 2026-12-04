@@ -215,6 +215,82 @@ ul.sub .item { margin-bottom: 6px; background: var(--bg); box-shadow: none; }
 #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--text); color: var(--paper); padding: 8px 16px; border-radius: 8px; font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 50; box-shadow: var(--shadow-md); max-width: calc(100vw - 32px); text-align: center; }
 #toast.show { opacity: .94; }
 
+/* 採点カード＆朱肉スタンプ＆記者ランク＆お祝い演出 */
+.btn-rank { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border: 1px solid #d99b26; border-radius: 999px; background: linear-gradient(180deg, rgba(245, 197, 66, .18), rgba(217, 155, 38, .08)); color: var(--text); font-size: 12.5px; font-weight: 600; white-space: nowrap; transition: transform .15s, border-color .15s; }
+.btn-rank:hover { border-color: #b45309; transform: translateY(-1px); }
+.btn-rank .lv-num { color: #b45309; font-variant-numeric: tabular-nums; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-rank .lv-num { color: #f0c34a; } }
+:root[data-theme="dark"] .btn-rank .lv-num { color: #f0c34a; }
+
+.score-card { border: 1px solid var(--line); border-radius: 10px; background: var(--paper); padding: 9px 12px; margin-bottom: 10px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 7px; }
+.score-card[hidden] { display: none; }
+.score-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.stamp { width: 46px; height: 46px; border-radius: 50%; border: 2.5px solid var(--muted); display: inline-flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; line-height: 1; flex: none; user-select: none; position: relative; }
+.stamp .st-r { font-size: 20px; letter-spacing: -.02em; }
+.stamp .st-sub { font-size: 8.5px; font-weight: 700; margin-top: 1px; }
+.stamp.r-S { border-color: #c0262d; color: #c0262d; background: radial-gradient(circle, rgba(255, 240, 240, .9), rgba(192, 38, 45, .1)); box-shadow: 0 0 0 2px rgba(192, 38, 45, .18); }
+.stamp.r-A { border-color: var(--form); color: var(--form); background: var(--form-soft); }
+.stamp.r-B { border-color: var(--check); color: var(--check); background: var(--check-soft); }
+.stamp.r-C { border-color: var(--muted); color: var(--muted); background: var(--bg); }
+.stamp.pop { animation: stamp-pop .45s cubic-bezier(.22, 1.4, .36, 1); }
+@keyframes stamp-pop { 0% { transform: scale(1.75) rotate(-18deg); opacity: .2; } 70% { transform: scale(.92) rotate(4deg); opacity: 1; } 100% { transform: scale(1) rotate(-4deg); } }
+.stamp.r-S { transform: rotate(-4deg); }
+.score-main { flex: 1; min-width: 140px; }
+.score-nums { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.score-pt { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.score-pt small { font-size: 12px; font-weight: 500; color: var(--muted); margin-left: 1px; }
+.score-tag { font-size: 12px; font-weight: 700; }
+.score-delta { font-size: 11.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: rgba(21, 128, 61, .14); color: #15803d; font-variant-numeric: tabular-nums; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .score-delta { color: #4ade80; background: rgba(74, 222, 128, .18); } }
+:root[data-theme="dark"] .score-delta { color: #4ade80; background: rgba(74, 222, 128, .18); }
+.score-delta[hidden] { display: none; }
+.score-msg { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+.score-axes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.axis { display: flex; flex-direction: column; gap: 2px; }
+.axis-lbl { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.axis-bar { height: 5px; border-radius: 999px; background: var(--bg); overflow: hidden; border: 1px solid var(--line-soft); }
+.axis-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width .35s ease, background-color .25s; }
+.axis-fill.ok { background: #15803d; }
+.axis-fill.warn { background: #d97706; }
+.axis-fill.ng { background: var(--fix); }
+
+/* 祝福バナー＆紙吹雪キャンバス */
+#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 90; }
+.cheer-bar { position: fixed; top: 14px; left: 50%; transform: translateX(-50%) translateY(-20px); background: linear-gradient(135deg, #1f4e79, #3b2d7a); color: #fff; padding: 10px 16px; border-radius: 12px; box-shadow: var(--shadow-md); z-index: 95; display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 24px); opacity: 0; pointer-events: none; transition: opacity .25s, transform .3s cubic-bezier(.22, 1.2, .36, 1); }
+.cheer-bar.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+.cheer-ico { font-size: 22px; line-height: 1; }
+.cheer-txt { font-size: 13px; line-height: 1.45; }
+.cheer-txt b { font-size: 14px; display: block; }
+.cheer-act { border: 1px solid rgba(255, 255, 255, .45); background: rgba(255, 255, 255, .15); color: #fff; border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.cheer-act:hover { background: rgba(255, 255, 255, .28); }
+.cheer-x { border: 0; background: none; color: rgba(255, 255, 255, .75); font-size: 16px; padding: 2px 4px; }
+
+/* 記者マイページ（ランク＆実績モーダル） */
+.rank-hero { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 10px; background: linear-gradient(135deg, var(--accent-soft), rgba(245, 197, 66, .14)); border: 1px solid var(--line-soft); margin-bottom: 14px; }
+.rank-emblem { width: 56px; height: 56px; border-radius: 50%; background: var(--paper); border: 2px solid #d99b26; display: flex; align-items: center; justify-content: center; font-size: 26px; flex: none; box-shadow: var(--shadow-sm); }
+.rank-info { flex: 1; min-width: 0; }
+.rank-name { font-size: 17px; font-weight: 800; }
+.rank-next { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.xp-bar { height: 8px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); overflow: hidden; margin-top: 6px; }
+.xp-fill { height: 100%; background: linear-gradient(90deg, #1f4e79, #d99b26); border-radius: 999px; transition: width .4s ease; }
+.stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+.stat-box { background: var(--bg); border: 1px solid var(--line-soft); border-radius: 8px; padding: 8px 10px; text-align: center; }
+.stat-box b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; color: var(--accent); }
+.stat-box span { font-size: 11.5px; color: var(--muted); }
+.badge-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ach { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line-soft); background: var(--bg); }
+.ach.got { background: var(--paper); border-color: #d99b26; box-shadow: var(--shadow-sm); }
+.ach.lock { opacity: .55; filter: grayscale(.7); }
+.ach-ico { font-size: 20px; line-height: 1.2; flex: none; }
+.ach-t { font-size: 13px; font-weight: 700; }
+.ach-d { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+.fx-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); cursor: pointer; margin-right: auto; }
+@media (max-width: 900px) {
+  .score-axes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .badge-grid { grid-template-columns: minmax(0, 1fr); }
+  .btn-rank { min-height: 36px; }
+}
+
 /* できること・できないこと モーダル */
 dialog.scope-dialog { width: min(760px, calc(100vw - 24px)); max-height: calc(100vh - 32px); border: 1px solid var(--line); border-radius: 12px; padding: 0; background: var(--paper); color: var(--text); box-shadow: var(--shadow-md); overflow: hidden; }
 dialog.scope-dialog::backdrop { background: rgba(15, 20, 28, .48); backdrop-filter: blur(2px); }
@@ -269,9 +345,39 @@ dialog.scope-dialog::backdrop { background: rgba(15, 20, 28, .48); backdrop-filt
   </div>
   <div class="header-right">
     <span class="meta" id="meta"></span>
+    <button class="btn-rank" id="rank-open" type="button" title="あなたの記者ランク・実績バッジを見る"><span id="rank-pill-ico">🔰</span><span class="lv-num" id="rank-pill-lv">Lv.1</span><span id="rank-pill-name">見習い記者</span></button>
     <button class="btn-scope" id="scope-open" type="button">できること・できないこと</button>
   </div>
 </header>
+
+<dialog class="scope-dialog" id="rank-dialog" aria-labelledby="rank-title">
+  <div class="dialog-head">
+    <h2 id="rank-title">🏅 宗像経済新聞 記者ランク＆実績</h2>
+    <button class="dialog-close" id="rank-close" type="button" aria-label="閉じる">×</button>
+  </div>
+  <div class="dialog-body">
+    <div class="rank-hero">
+      <div class="rank-emblem" id="rk-emblem">🔰</div>
+      <div class="rank-info">
+        <div class="rank-name" id="rk-name">Lv.1 見習い記者</div>
+        <div class="rank-next" id="rk-next"></div>
+        <div class="xp-bar"><div class="xp-fill" id="rk-xp" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-box"><b id="st-articles">0</b><span>仕上げた原稿</span></div>
+      <div class="stat-box"><b id="st-fixes">0</b><span>累計の修正数</span></div>
+      <div class="stat-box"><b id="st-s">0</b><span>Sランク達成</span></div>
+    </div>
+    <h3 style="font-size:13.5px;margin:0 0 8px">実績バッジ</h3>
+    <div class="badge-grid" id="badge-grid"></div>
+    <p class="scope-foot">※ ランクと実績はこのブラウザ内（端末）だけに保存され、外部には送信されません。</p>
+  </div>
+  <div class="dialog-foot">
+    <label class="fx-toggle"><input type="checkbox" id="fx-on" checked> 紙吹雪・お祝い演出をON</label>
+    <button class="btn primary" id="rank-ok" type="button">閉じる</button>
+  </div>
+</dialog>
 
 <dialog class="scope-dialog" id="scope-dialog" aria-labelledby="scope-title">
   <div class="dialog-head">
@@ -340,6 +446,21 @@ dialog.scope-dialog::backdrop { background: rgba(15, 20, 28, .48); backdrop-filt
     </div>
 
     <div class="panel" id="p-find" role="tabpanel">
+      <div class="score-card" id="score-card" hidden>
+        <div class="score-top">
+          <div class="stamp r-B" id="score-stamp" aria-label="入稿スコアランク"><span class="st-r" id="score-rank">B</span><span class="st-sub" id="score-sub">磨き中</span></div>
+          <div class="score-main">
+            <div class="score-nums">
+              <span class="score-pt"><span id="score-pt">0</span><small>/ 100点</small></span>
+              <span class="score-tag" id="score-label"></span>
+              <span class="score-delta" id="score-delta" hidden></span>
+            </div>
+            <div class="score-msg" id="score-msg"></div>
+          </div>
+        </div>
+        <div class="score-axes" id="score-axes"></div>
+      </div>
+
       <div class="find-head">
         <div class="summary-row" aria-live="polite">
           <div class="chips" role="group" aria-label="指摘の種類で絞り込み">
@@ -442,6 +563,13 @@ dialog.scope-dialog::backdrop { background: rgba(15, 20, 28, .48); backdrop-filt
   </section>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="cheer-bar" id="cheer-bar" role="status" aria-live="polite">
+  <span class="cheer-ico" id="cheer-ico">🎉</span>
+  <div class="cheer-txt"><b id="cheer-title"></b><span id="cheer-body"></span></div>
+  <button class="cheer-act" id="cheer-cert" type="button" hidden>クリア証をコピー</button>
+  <button class="cheer-x" id="cheer-x" type="button" aria-label="閉じる">×</button>
+</div>
 
 <script>
 const RULES = /*RULES_JSON*/null;
@@ -472,6 +600,268 @@ const META = /*META*/{};
   let activeKey = null;
   let filterKind = ''; // ''=すべて / 'fix' / 'check' / 'form' / 'ai'
   let timer = null;
+  let baseScore = null; // 今の原稿を貼った直後の初回スコア
+  let lastRank = '';
+  let lastScoreObj = null;
+  let sCelebrated = false;
+
+  // ---- 記者ランク・実績・採点・お祝い演出 ----
+  const STATS_KEY = 'munakei-checker-stats-v1';
+  const RANKS = [
+    { lv: 1, min: 0, name: '見習い記者', ico: '🔰' },
+    { lv: 2, min: 3, name: '赤間エリア担当', ico: '🖊️' },
+    { lv: 3, min: 8, name: '鐘崎・大島特派員', ico: '🌊' },
+    { lv: 4, min: 16, name: '宗像エース記者', ico: '📰' },
+    { lv: 5, min: 30, name: 'みんけいマスター', ico: '🏆' },
+    { lv: 6, min: 50, name: '伝説の編集長級', ico: '👑' },
+  ];
+  const BADGES = [
+    { id: 'first_check', ico: '🔰', t: 'はじめの一歩', d: '初めて原稿を点検した' },
+    { id: 'first_s', ico: '🥇', t: '初Sランク', d: '入稿スコア95点以上を達成' },
+    { id: 'perfect_start', ico: '✨', t: '一発ノーミス', d: '貼った瞬間から「直す 0件」' },
+    { id: 'size_sniper', ico: '📏', t: '字数スナイパー', d: 'タイトル・リード・本文の目安を同時達成' },
+    { id: 'fix_30', ico: '🔧', t: '磨き職人', d: '累計30か所の表記を修正' },
+    { id: 'fix_100', ico: '💎', t: '校閲マスター', d: '累計100か所の表記を修正' },
+    { id: 'copy_5', ico: '📰', t: '記事量産中', d: '5本の原稿を仕上げてコピー' },
+  ];
+  function loadStats() {
+    const def = { articles: 0, fixes: 0, sCount: 0, badges: [], fx: true, copiedHashes: [] };
+    try {
+      const raw = localStorage.getItem(STATS_KEY);
+      if (!raw) return def;
+      const o = JSON.parse(raw);
+      return Object.assign(def, o, {
+        badges: Array.isArray(o.badges) ? o.badges : [],
+        copiedHashes: Array.isArray(o.copiedHashes) ? o.copiedHashes.slice(-30) : [],
+      });
+    } catch (e) { return def; }
+  }
+  let stats = loadStats();
+  function saveStats() { try { localStorage.setItem(STATS_KEY, JSON.stringify(stats)); } catch (e) { /* 保存不可でも動く */ } }
+  function rankOf(n) {
+    let cur = RANKS[0];
+    for (const r of RANKS) if (n >= r.min) cur = r;
+    const idx = RANKS.indexOf(cur);
+    return { cur, next: RANKS[idx + 1] || null };
+  }
+  function renderRankUI() {
+    const { cur, next } = rankOf(stats.articles);
+    $('#rank-pill-ico').textContent = cur.ico;
+    $('#rank-pill-lv').textContent = 'Lv.' + cur.lv;
+    $('#rank-pill-name').textContent = cur.name;
+    $('#rk-emblem').textContent = cur.ico;
+    $('#rk-name').textContent = 'Lv.' + cur.lv + ' ' + cur.name;
+    if (next) {
+      const span = next.min - cur.min;
+      const pct = Math.min(100, Math.round(((stats.articles - cur.min) / span) * 100));
+      $('#rk-next').textContent = '次のランク「' + next.name + '」まであと ' + Math.max(1, next.min - stats.articles) + ' 本（原稿を仕上げてコピーで加算）';
+      $('#rk-xp').style.width = pct + '%';
+    } else {
+      $('#rk-next').textContent = '最高ランク達成！宗像経済新聞を支える達人です';
+      $('#rk-xp').style.width = '100%';
+    }
+    $('#st-articles').textContent = stats.articles;
+    $('#st-fixes').textContent = stats.fixes;
+    $('#st-s').textContent = stats.sCount;
+    $('#fx-on').checked = stats.fx !== false;
+    $('#badge-grid').innerHTML = BADGES.map((b) => {
+      const got = stats.badges.includes(b.id);
+      return '<div class="ach ' + (got ? 'got' : 'lock') + '"><span class="ach-ico">' + b.ico + '</span><div><div class="ach-t">' + esc(b.t) + '</div><div class="ach-d">' + esc(b.d) + '</div></div></div>';
+    }).join('');
+  }
+  function fxEnabled() {
+    if (stats.fx === false) return false;
+    try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false; } catch (e) { /* 無視 */ }
+    return true;
+  }
+  let confettiRaf = null;
+  function burstConfetti(count = 75) {
+    if (!fxEnabled()) return;
+    const cv = $('#confetti');
+    if (!cv || !cv.getContext) return;
+    const ctx = cv.getContext('2d');
+    const w = cv.width = window.innerWidth;
+    const h = cv.height = window.innerHeight;
+    const colors = ['#c0262d', '#f0c34a', '#1d5bd6', '#15803d', '#6f3cc4', '#f97316'];
+    const ps = Array.from({ length: count }, () => ({
+      x: w * (0.2 + Math.random() * 0.6),
+      y: -10 - Math.random() * 60,
+      vx: (Math.random() - 0.5) * 7,
+      vy: 3 + Math.random() * 5,
+      sz: 6 + Math.random() * 6,
+      rot: Math.random() * Math.PI * 2,
+      vr: (Math.random() - 0.5) * 0.25,
+      col: colors[Math.floor(Math.random() * colors.length)],
+      life: 0,
+    }));
+    if (confettiRaf) cancelAnimationFrame(confettiRaf);
+    const step = () => {
+      ctx.clearRect(0, 0, w, h);
+      let alive = 0;
+      for (const p of ps) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.12;
+        p.rot += p.vr;
+        p.life++;
+        if (p.y < h + 20 && p.life < 130) {
+          alive++;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.globalAlpha = Math.max(0, 1 - p.life / 130);
+          ctx.fillStyle = p.col;
+          ctx.fillRect(-p.sz / 2, -p.sz / 3, p.sz, p.sz * 0.65);
+          ctx.restore();
+        }
+      }
+      if (alive > 0) confettiRaf = requestAnimationFrame(step);
+      else { ctx.clearRect(0, 0, w, h); confettiRaf = null; }
+    };
+    confettiRaf = requestAnimationFrame(step);
+  }
+  let cheerTimer = null;
+  function showCheer(ico, title, body, opts = {}) {
+    $('#cheer-ico').textContent = ico;
+    $('#cheer-title').textContent = title;
+    $('#cheer-body').textContent = body;
+    $('#cheer-cert').hidden = !opts.cert;
+    const bar = $('#cheer-bar');
+    bar.classList.add('show');
+    clearTimeout(cheerTimer);
+    cheerTimer = setTimeout(() => bar.classList.remove('show'), opts.ms || 5000);
+    if (opts.confetti) burstConfetti(opts.confetti === 'big' ? 110 : 70);
+  }
+  function unlockBadge(id) {
+    if (stats.badges.includes(id)) return false;
+    stats.badges.push(id);
+    saveStats();
+    renderRankUI();
+    const b = BADGES.find((x) => x.id === id);
+    if (b) showCheer(b.ico, '実績バッジ獲得！「' + b.t + '」', b.d, { confetti: 'normal' });
+    return true;
+  }
+  function calcScore(st, fs) {
+    const fixN = fs.filter((f) => f.rule.kind === 'fix').length;
+    const formFixN = fs.filter((f) => f.rule.kind === 'form' && f.edits).length;
+    const sFix = Math.max(0, 30 - fixN * 5);
+    const sForm = Math.max(0, 25 - formFixN * 4);
+    const t = st.title[0];
+    const sTitle = t === undefined ? 6 : t <= LIMIT.title ? 15 : t <= LIMIT.title + 5 ? 10 : 5;
+    const l = st.lead;
+    const sLead = l === null ? 6 : l <= LIMIT.lead ? 15 : l <= LIMIT.lead + 15 ? 10 : 5;
+    const b = st.body;
+    const sBody = !b ? 0 : (b >= LIMIT.bodyMin && b <= LIMIT.bodyMax) ? 15 : (b >= 400 && b <= 1200) ? 10 : 6;
+    const total = sFix + sForm + sTitle + sLead + sBody;
+    const rank = total >= 95 ? 'S' : total >= 85 ? 'A' : total >= 70 ? 'B' : 'C';
+    const sub = { S: '入稿OK', A: 'あと少し', B: '磨き中', C: '伸びしろ' }[rank];
+    const label = { S: '特選・入稿準備OK！', A: '完成まであと一歩', B: '表記を整えましょう', C: 'まずは一括反映から！' }[rank];
+    const msg = rank === 'S'
+      ? '素晴らしい仕上がりです！あとは目視で固有名詞・事実を確認して入稿しましょう。'
+      : fixN + formFixN > 0
+        ? '［置き換えを全部反映］で一気にスコアアップできます（残り ' + (fixN + formFixN) + '件）。'
+        : '表記の自動修正は完了！タイトルや本文の字数バランスを整えると Sランクに届きます。';
+    const axes = [
+      { name: '表記', v: sFix, max: 30 },
+      { name: '書式', v: sForm, max: 25 },
+      { name: '題名', v: sTitle, max: 15 },
+      { name: 'リード', v: sLead, max: 15 },
+      { name: '本文量', v: sBody, max: 15 },
+    ];
+    return { total, rank, sub, label, msg, axes, fixN, formFixN, sizeOk: t !== undefined && t <= LIMIT.title && l !== null && l <= LIMIT.lead && b >= LIMIT.bodyMin && b <= LIMIT.bodyMax };
+  }
+  function renderScore(st) {
+    const card = $('#score-card');
+    if (!ta.value.trim()) {
+      card.hidden = true;
+      baseScore = null;
+      lastRank = '';
+      lastScoreObj = null;
+      sCelebrated = false;
+      return;
+    }
+    const sc = calcScore(st, findings);
+    lastScoreObj = sc;
+    const isFresh = baseScore === null;
+    if (isFresh) {
+      baseScore = sc.total;
+      if (stats.badges.indexOf('first_check') < 0) unlockBadge('first_check');
+      if (sc.fixN === 0 && sc.formFixN === 0 && ta.value.trim().length >= 80) unlockBadge('perfect_start');
+    }
+    card.hidden = false;
+    const stEl = $('#score-stamp');
+    const changed = lastRank && lastRank !== sc.rank;
+    stEl.className = 'stamp r-' + sc.rank + (changed ? ' pop' : '');
+    $('#score-rank').textContent = sc.rank;
+    $('#score-sub').textContent = sc.sub;
+    $('#score-pt').textContent = sc.total;
+    $('#score-label').textContent = sc.label;
+    $('#score-msg').textContent = sc.msg;
+    const diff = sc.total - baseScore;
+    const dEl = $('#score-delta');
+    if (diff > 0) {
+      dEl.hidden = false;
+      dEl.textContent = baseScore + ' → ' + sc.total + '（+' + diff + 'pt UP!）';
+    } else {
+      dEl.hidden = true;
+    }
+    $('#score-axes').innerHTML = sc.axes.map((a) => {
+      const pct = Math.round((a.v / a.max) * 100);
+      const cls = pct >= 90 ? 'ok' : pct >= 60 ? 'warn' : 'ng';
+      return '<div class="axis"><div class="axis-lbl"><span>' + a.name + '</span><span>' + a.v + '/' + a.max + '</span></div><div class="axis-bar"><div class="axis-fill ' + cls + '" style="width:' + pct + '%"></div></div></div>';
+    }).join('');
+    if (sc.sizeOk) unlockBadge('size_sniper');
+    if (sc.rank === 'S' && !sCelebrated) {
+      sCelebrated = true;
+      if (!isFresh) {
+        stats.sCount++;
+        saveStats();
+        renderRankUI();
+        if (!unlockBadge('first_s')) {
+          showCheer('💮', 'Sランク達成！（' + sc.total + '点）', diff > 0 ? baseScore + '点から +' + diff + 'pt アップしました！入稿準備バッチリです。' : 'とても整った原稿です！入稿準備バッチリです。', { confetti: 'normal' });
+        }
+      }
+    }
+    lastRank = sc.rank;
+  }
+  function addFixCount(n) {
+    if (!n || n <= 0) return;
+    stats.fixes += n;
+    saveStats();
+    renderRankUI();
+    if (stats.fixes >= 100) unlockBadge('fix_100');
+    else if (stats.fixes >= 30) unlockBadge('fix_30');
+  }
+  function hashShort(s) {
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return h.toString(36);
+  }
+  function recordFinishedCopy() {
+    const txt = ta.value.trim();
+    if (txt.length < 40 || !lastScoreObj) return;
+    const h = hashShort(txt.slice(0, 200));
+    const prevLv = rankOf(stats.articles).cur.lv;
+    if (!stats.copiedHashes.includes(h)) {
+      stats.copiedHashes.push(h);
+      if (stats.copiedHashes.length > 30) stats.copiedHashes.shift();
+      stats.articles++;
+      saveStats();
+      renderRankUI();
+    }
+    const afterRank = rankOf(stats.articles).cur;
+    if (afterRank.lv > prevLv) {
+      showCheer(afterRank.ico, 'LEVEL UP! Lv.' + afterRank.lv + ' ' + afterRank.name + ' になりました！', '累計 ' + stats.articles + ' 本目の原稿仕上げ、お疲れさまです！', { confetti: 'big', cert: true, ms: 7000 });
+    } else if (stats.articles >= 5 && !stats.badges.includes('copy_5')) {
+      unlockBadge('copy_5');
+    } else if (lastScoreObj.fixN === 0) {
+      const diff = baseScore !== null ? lastScoreObj.total - baseScore : 0;
+      const body = diff > 0
+        ? '仕上げ結果：' + baseScore + '点 → ' + lastScoreObj.total + '点（' + lastScoreObj.rank + 'ランク・+' + diff + 'pt UP）'
+        : '仕上げ結果：' + lastScoreObj.total + '点（' + lastScoreObj.rank + 'ランク・直す 0件）';
+      showCheer('🎉', '原稿をコピーしました！お疲れさまです', body, { confetti: 'normal', cert: true, ms: 6000 });
+    }
+  }
   let aiSugs = []; // 最後に AI が返した対照表 {before, after, basis, reason}。毎回 before で原稿の位置を引き直す
   let aiRes = null; // 最後に AI が返した講評・要確認・タイトル案・写真説明
   let aiUsed = false;
@@ -517,6 +907,7 @@ const META = /*META*/{};
     dismissedN = all.filter((f) => dismissed.has(f.key)).length;
     findings = all.filter((f) => !dismissed.has(f.key));
     renderBar(res.stats);
+    renderScore(res.stats);
     renderHL();
     renderList();
     if (aiRes) renderAIFull();
@@ -816,6 +1207,7 @@ const META = /*META*/{};
   }
   function applyFinding(f) {
     applyEditsKeepingCaret(f.edits);
+    addFixCount(1);
   }
   function applyGroup(gid) {
     const fs = findings.filter((f) => gidOf(f) === gid && canFix(f));
@@ -823,6 +1215,7 @@ const META = /*META*/{};
     const edits = [];
     for (const f of fs) edits.push(...f.edits);
     applyEditsKeepingCaret(edits, true);
+    addFixCount(fs.length);
     toast(fs.length + '件を置き換えました（⌘＋Z／Ctrl＋Z で戻せます）');
   }
   function applyAll() {
@@ -844,6 +1237,7 @@ const META = /*META*/{};
     const ne = s0 === e0 ? ns : mapped(e0);
     commit(out, undefined, ns >= 0 && ne >= 0 ? (p) => (p === s0 ? ns : ne) : undefined);
     run();
+    addFixCount(n);
     toast(n + '件を置き換えました（⌘＋Z／Ctrl＋Z で戻せます）');
   }
   function markAct(key) {
@@ -944,6 +1338,8 @@ const META = /*META*/{};
     dismissed = new Set();
     openGroups.clear();
     filterKind = '';
+    baseScore = null;
+    sCelebrated = false;
     aiReset();
     replaceRange(0, ta.value.length, SAMPLE);
     ta.setSelectionRange(0, 0);
@@ -955,6 +1351,8 @@ const META = /*META*/{};
     dismissed = new Set();
     openGroups.clear();
     filterKind = '';
+    baseScore = null;
+    sCelebrated = false;
     aiReset();
     replaceRange(0, ta.value.length, '');
     ta.setSelectionRange(0, 0);
@@ -964,11 +1362,24 @@ const META = /*META*/{};
   });
   $('#copy').addEventListener('click', () => {
     if (!ta.value.trim()) return;
-    const done = () => toast('原稿をコピーしました');
+    const done = () => { toast('原稿をコピーしました'); recordFinishedCopy(); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(ta.value).then(done, () => { ta.select(); document.execCommand('copy'); done(); });
     } else { ta.select(); document.execCommand('copy'); done(); }
   });
+  $('#cheer-x').addEventListener('click', () => $('#cheer-bar').classList.remove('show'));
+  $('#cheer-cert').addEventListener('click', () => {
+    if (!lastScoreObj) return;
+    copyText('※表記チェッカー確認済（' + lastScoreObj.rank + 'ランク・' + lastScoreObj.total + '点・直す' + lastScoreObj.fixN + '件）', '校閲クリア証をコピーしました');
+  });
+  const rankDlg = $('#rank-dialog');
+  $('#rank-open').addEventListener('click', () => { renderRankUI(); if (rankDlg.showModal) rankDlg.showModal(); else rankDlg.setAttribute('open', ''); });
+  const closeRank = () => { if (rankDlg.close) rankDlg.close(); else rankDlg.removeAttribute('open'); };
+  $('#rank-close').addEventListener('click', closeRank);
+  $('#rank-ok').addEventListener('click', closeRank);
+  rankDlg.addEventListener('click', (ev) => { if (ev.target === rankDlg) closeRank(); });
+  $('#fx-on').addEventListener('change', (e) => { stats.fx = !!e.target.checked; saveStats(); });
+  renderRankUI();
   for (const ch of document.querySelectorAll('.chip[data-filter]')) {
     ch.addEventListener('click', () => {
       const k = ch.dataset.filter;
