@@ -930,11 +930,18 @@ const META = {"built": "2026-12-02", "count": 313};
             if (to === null || to === m[0]) continue;
             edits = [{ start: s, end: e, to }];
           }
-          // 直す規則：ji=0（表記）は名前のかっこの中だけ、ji=2（言い換え）はかっこの中ならどちらでも「確かめる」に下げる
+          // 名前のかっこの中（q === 2）は、直す（fix）だけでなく置換できる形（form）も「確かめる」に下げる
+          // 発言の中（q === 1）は ji=2（言い換え）の直すだけ「確かめる」に下げる
+          // 固有名詞・商品名・人名・施設名の一部とみられる箇所も「確かめる」に下げ、自動置換しない
           let rule = r;
           let down = null;
-          if (r.kind === 'fix' && q && (q === 2 || r.ji === 2)) {
+          if (q && ((r.kind === 'fix' && (q === 2 || r.ji === 2)) || (q === 2 && r.kind === 'form' && !r.builtin && r.to !== null && r.to !== undefined))) {
             down = q === 2 ? 'name' : 'utter';
+            rule = downRule(r, down);
+            to = null;
+            edits = null;
+          } else if (r.kind === 'fix' && isProperContext(text, s, e)) {
+            down = 'proper';
             rule = downRule(r, down);
             to = null;
             edits = null;
@@ -971,12 +978,30 @@ const META = {"built": "2026-12-02", "count": 313};
       return { findings, stats: sec.stats, paras: sec.paras };
     }
 
+    // 固有名詞（人名・施設名・団体名・店名・商品名）の一部とみられる前後関係
+    const PROPER_HON = /^(?:さん|氏|君|ちゃん|様(?![々子相貌式])|先生|社長|店長|店主|代表|住職|宮司|市長|知事)/;
+    const PROPER_ORG = /^(?:寺|神社|大社|教会|協会|振興会|実行委員会|株式会社|有限会社|合同会社|会(?![い議話場計社員])|店|屋|堂|館|園|ホール|センター|プラザ|広場|公園|小学校|中学校|高校|高等学校|大学|幼稚園|保育園|こども園|病院|クリニック|薬局|駅|港|橋|通り|商店街)/;
+    const PROPER_KANA_ASCII = /[ァ-ヶーA-Za-z]/;
+    const WORD_CHAR = /[一-龠ぁ-んァ-ヶーA-Za-z]/;
+    function isProperContext(text, s, e) {
+      if (!WORD_CHAR.test(text.slice(s, e))) return false;
+      const prev = s > 0 ? text[s - 1] : '';
+      const next = text.slice(e, e + 8);
+      if (PROPER_HON.test(next) || PROPER_ORG.test(next)) return true;
+      if (PROPER_KANA_ASCII.test(prev) || (next.length && PROPER_KANA_ASCII.test(next[0]))) return true;
+      return false;
+    }
+
     // 「確かめる」に下げた写し（元の規則オブジェクトは書き換えない）。規則ごと・種類ごとに1つだけ作る
     const downCache = new Map();
     function downRule(r, down) {
       const k = r.id + ':' + down;
       if (!downCache.has(k)) {
-        const head = down === 'name' ? '店名・商品名などのかっこの中です。' : '発言の中です。';
+        const head = down === 'name'
+          ? '店名・商品名などのかっこの中です。'
+          : down === 'proper'
+            ? '人名・施設名・商品名などの固有名詞の一部の可能性があります（自動変更しません）。'
+            : '発言の中です。';
         downCache.set(k, Object.assign({}, r, { kind: 'check', to: null, why: head + (r.why || '') }));
       }
       return downCache.get(k);
@@ -1244,7 +1269,7 @@ const META = {"built": "2026-12-02", "count": 313};
       }
       to = '<span class="arrow">→</span><span class="to">' + label + '</span>';
     }
-    const tag = f.down === 'name' ? '<span class="tag">かっこの中</span>' : f.down === 'utter' ? '<span class="tag">発言の中</span>' : '';
+    const tag = f.down === 'name' ? '<span class="tag">かっこの中</span>' : f.down === 'utter' ? '<span class="tag">発言の中</span>' : f.down === 'proper' ? '<span class="tag">固有名詞かも</span>' : '';
     const area = AREA[f.area] ? '<span class="src">' + AREA[f.area] + '</span>' : '';
     return '<li class="item k-' + r.kind + (f.key === activeKey ? ' act' : '') + '" data-k="' + esc(f.key) + '" tabindex="0">' +
       '<div class="row1"><div class="row1-main"><span class="badge b-' + r.kind + '">' + KIND[r.kind] + '</span>' + word + to + tag + area + '</div>' +

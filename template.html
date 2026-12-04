@@ -632,7 +632,7 @@ const META = /*META*/{};
       }
       to = '<span class="arrow">→</span><span class="to">' + label + '</span>';
     }
-    const tag = f.down === 'name' ? '<span class="tag">かっこの中</span>' : f.down === 'utter' ? '<span class="tag">発言の中</span>' : '';
+    const tag = f.down === 'name' ? '<span class="tag">かっこの中</span>' : f.down === 'utter' ? '<span class="tag">発言の中</span>' : f.down === 'proper' ? '<span class="tag">固有名詞かも</span>' : '';
     const area = AREA[f.area] ? '<span class="src">' + AREA[f.area] + '</span>' : '';
     return '<li class="item k-' + r.kind + (f.key === activeKey ? ' act' : '') + '" data-k="' + esc(f.key) + '" tabindex="0">' +
       '<div class="row1"><div class="row1-main"><span class="badge b-' + r.kind + '">' + KIND[r.kind] + '</span>' + word + to + tag + area + '</div>' +

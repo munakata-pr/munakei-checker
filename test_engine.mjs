@@ -143,6 +143,17 @@ console.log('(1b) 決まった例文');
   const lp = '▽本文\n　会場で販売する\n　。同店で販売する 。\n。次の行も販売する。\n';
   const lpOut = eng.applyAll(lp, fs(lp), { level: 1 });
   ok(lpOut.includes('販売する。\n') && !fs(lpOut).filter(canFix).length, `全部反映：行頭が句点の行で置き換えが往復する: ${JSON.stringify(lpOut)}`);
+  // 固有名詞保護：名前のかっこの中の「形」（全角数字等）や、かっこ外の商品名・施設名・人名に隣接する語は「確かめる」に下げて自動変更しない
+  const prp = fs(body('店では「１００円ショップ」を営む。明太フランスや桜神社、子供会や見本さんの話。'));
+  const prpForm = prp.find((f) => f.text === '１００');
+  const prpMentai = prp.find((f) => f.text === '明太');
+  const prpKodomo = prp.find((f) => f.text === '子供');
+  ok(prpForm && prpForm.rule.kind === 'check' && !prpForm.edits && prpForm.down === 'name', '固有名詞：名前のかっこの中の「形」が「確かめる」に下がらない');
+  ok(prpMentai && prpMentai.rule.kind === 'check' && !prpMentai.edits && prpMentai.down === 'proper', '固有名詞：明太フランスが「確かめる」に下がらない');
+  ok(prpKodomo && prpKodomo.rule.kind === 'check' && !prpKodomo.edits && prpKodomo.down === 'proper', '固有名詞：子供会が「確かめる」に下がらない');
+  const prpOut = eng.applyAll(body('店では「１００円ショップ」を営む。明太フランスや桜神社、子供会。'), prp, { level: 1 });
+  ok(prpOut.includes('「１００円ショップ」') && prpOut.includes('明太フランス') && prpOut.includes('子供会'), '固有名詞：全部反映で固有名詞・商品名が書き換わる: ' + prpOut);
+
   console.log(`  ${n}項目`);
 }
 
