@@ -59,6 +59,17 @@ header .meta { color: var(--muted); font-size: 12px; white-space: nowrap; }
 .btn-scope { display: inline-flex; align-items: center; gap: 5px; padding: 4px 12px; border: 1px solid var(--accent); border-radius: 999px; background: transparent; color: var(--accent); font-size: 12.5px; font-weight: 600; white-space: nowrap; transition: background-color .15s; }
 .btn-scope:hover { background: var(--accent-soft); }
 .btn-scope::before { content: "ⓘ"; font-weight: 700; }
+.btn-fb { display: inline-flex; align-items: center; gap: 4px; padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--text); font-size: 12.5px; font-weight: 600; white-space: nowrap; transition: border-color .15s, background-color .15s; }
+.btn-fb:hover { border-color: var(--accent); background: var(--accent-soft); }
+.fb-form { display: flex; flex-direction: column; gap: 12px; }
+.fb-field { display: flex; flex-direction: column; gap: 5px; }
+.fb-field label.fb-lbl { font-size: 13px; font-weight: 600; }
+.fb-field select, .fb-field input[type="text"], .fb-field textarea { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--paper); color: var(--text); font-size: 13.5px; line-height: 1.6; }
+.fb-field textarea { min-height: 120px; resize: vertical; }
+.fb-field select:focus-visible, .fb-field input[type="text"]:focus-visible, .fb-field textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; }
+.fb-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.fb-err { color: var(--fix); font-size: 12.5px; font-weight: 600; margin: 0; }
+.fb-err[hidden] { display: none; }
 main { display: grid; grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); gap: 16px; padding: 12px 20px 14px; flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
 .pane { display: flex; flex-direction: column; min-height: 0; }
 
@@ -288,7 +299,7 @@ ul.sub .item { margin-bottom: 6px; background: var(--bg); box-shadow: none; }
 @media (max-width: 900px) {
   .score-axes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .badge-grid { grid-template-columns: minmax(0, 1fr); }
-  .btn-rank { min-height: 36px; }
+  .btn-rank, .btn-fb { min-height: 36px; }
 }
 
 /* できること・できないこと モーダル */
@@ -346,9 +357,45 @@ dialog.scope-dialog::backdrop { background: rgba(15, 20, 28, .48); backdrop-filt
   <div class="header-right">
     <span class="meta" id="meta"></span>
     <button class="btn-rank" id="rank-open" type="button" title="あなたの記者ランク・実績バッジを見る"><span id="rank-pill-ico">🔰</span><span class="lv-num" id="rank-pill-lv">Lv.1</span><span id="rank-pill-name">見習い記者</span></button>
+    <button class="btn-fb" id="fb-open" type="button">💬 要望を送る</button>
     <button class="btn-scope" id="scope-open" type="button">できること・できないこと</button>
   </div>
 </header>
+
+<dialog class="scope-dialog" id="fb-dialog" aria-labelledby="fb-title">
+  <div class="dialog-head">
+    <h2 id="fb-title">💬 使いやすさ・改善要望を送る</h2>
+    <button class="dialog-close" id="fb-close" type="button" aria-label="閉じる">×</button>
+  </div>
+  <form class="fb-form" id="fb-form">
+    <div class="dialog-body" style="display:flex;flex-direction:column;gap:12px">
+      <p class="dialog-lede" style="margin:0">「ここが使いにくい」「こんな機能がほしい」「この表記ルールを追加・見直してほしい」など、どんなことでもお送りください。</p>
+      <div class="fb-field">
+        <label class="fb-lbl" for="fb-kind">種類</label>
+        <select id="fb-kind">
+          <option value="使いやすさ・機能要望">使いやすさ・機能要望</option>
+          <option value="表記ルールの追加・修正">表記ルールの追加・修正</option>
+          <option value="不具合の報告">不具合の報告</option>
+          <option value="その他">その他</option>
+        </select>
+      </div>
+      <div class="fb-field">
+        <label class="fb-lbl" for="fb-body">内容（必須）</label>
+        <textarea id="fb-body" maxlength="1000" required placeholder="例：〇〇の表記が「直す」になってしまいます／スマホで△△が押しにくいです など"></textarea>
+        <div class="fb-meta"><span>※ 入力中の原稿テキストは送信されません</span><span id="fb-len">0 / 1000字</span></div>
+      </div>
+      <div class="fb-field">
+        <label class="fb-lbl" for="fb-name">お名前（任意）</label>
+        <input type="text" id="fb-name" maxlength="40" placeholder="未入力のまま匿名でも送れます">
+      </div>
+      <p class="fb-err" id="fb-err" hidden></p>
+    </div>
+    <div class="dialog-foot" style="gap:8px">
+      <button class="btn" id="fb-cancel" type="button">キャンセル</button>
+      <button class="btn primary" id="fb-submit" type="submit">送信する</button>
+    </div>
+  </form>
+</dialog>
 
 <dialog class="scope-dialog" id="rank-dialog" aria-labelledby="rank-title">
   <div class="dialog-head">
@@ -2017,6 +2064,58 @@ const META = {"built": "2026-12-02", "count": 313};
   rankDlg.addEventListener('click', (ev) => { if (ev.target === rankDlg) closeRank(); });
   $('#fx-on').addEventListener('change', (e) => { stats.fx = !!e.target.checked; saveStats(); });
   renderRankUI();
+
+  // ---- 要望・改善フォーム（/feedback） ----
+  const FB_URL = 'https://munakei-checker-ai.comunion.workers.dev/feedback';
+  const fbDlg = $('#fb-dialog');
+  const closeFb = () => { if (fbDlg.close) fbDlg.close(); else fbDlg.removeAttribute('open'); };
+  $('#fb-open').addEventListener('click', () => {
+    $('#fb-err').hidden = true;
+    if (fbDlg.showModal) fbDlg.showModal(); else fbDlg.setAttribute('open', '');
+    $('#fb-body').focus();
+  });
+  $('#fb-close').addEventListener('click', closeFb);
+  $('#fb-cancel').addEventListener('click', closeFb);
+  fbDlg.addEventListener('click', (ev) => { if (ev.target === fbDlg) closeFb(); });
+  $('#fb-body').addEventListener('input', () => {
+    $('#fb-len').textContent = cpCount($('#fb-body').value) + ' / 1000字';
+  });
+  $('#fb-form').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const bodyText = $('#fb-body').value.trim();
+    const errEl = $('#fb-err');
+    if (!bodyText) { errEl.textContent = '内容を入力してください。'; errEl.hidden = false; return; }
+    errEl.hidden = true;
+    const btn = $('#fb-submit');
+    btn.disabled = true;
+    btn.textContent = '送信中…';
+    try {
+      const res = await fetch(FB_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ kind: $('#fb-kind').value, body: bodyText, name: $('#fb-name').value.trim() }),
+        cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer',
+      });
+      const j = await res.json().catch(() => ({}));
+      if (res.ok && j.ok) {
+        $('#fb-body').value = '';
+        $('#fb-len').textContent = '0 / 1000字';
+        closeFb();
+        toast('ご要望を送信しました！ありがとうございます');
+      } else {
+        errEl.textContent = j.error === 'limit'
+          ? '本日の受付上限に達しました。時間をおいてお試しください。'
+          : '送信に失敗しました。時間をおいてもう一度お試しください。';
+        errEl.hidden = false;
+      }
+    } catch (e) {
+      errEl.textContent = '通信に失敗しました。ネット接続を確認してお試しください。';
+      errEl.hidden = false;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '送信する';
+    }
+  });
   for (const ch of document.querySelectorAll('.chip[data-filter]')) {
     ch.addEventListener('click', () => {
       const k = ch.dataset.filter;

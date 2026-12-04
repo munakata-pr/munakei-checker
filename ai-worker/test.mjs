@@ -393,6 +393,62 @@ function sseEvents(text, nDeltas, usage = USAGE) {
   vals.cpuMs = cpuMs;
 }
 
+// ---- Gemini プロバイダ（SSE 流し受け・store:false・エラー時の枠返却） ----
+{
+  const gemSent = [];
+  const gemText = JSON.stringify(answer());
+  const gemSse = () => {
+    const enc = new TextEncoder();
+    const events = [
+      { event_type: 'interaction.created', interaction: { id: 'int_1', status: 'in_progress' } },
+      { event_type: 'step.delta', delta: { type: 'text', text: gemText.slice(0, 40) } },
+      { event_type: 'step.delta', delta: { type: 'text', text: gemText.slice(40) } },
+      { event_type: 'interaction.completed', interaction: { id: 'int_1', status: 'completed', usage: { total_input_tokens: 900, total_output_tokens: 450, total_cached_tokens: 100 } } },
+    ];
+    return new ReadableStream({
+      start(c) {
+        for (const ev of events) c.enqueue(enc.encode('data: ' + JSON.stringify(ev) + '\n\n'));
+        c.close();
+      },
+    });
+  };
+  const gemFetch = async (url, init) => {
+    gemSent.push({ url: String(url), headers: new Headers(init.headers), body: JSON.parse(init.body) });
+    return new Response(gemSse(), { status: 200, headers: { 'content-type': 'text/event-stream' } });
+  };
+  const e = env({ AI_PROVIDER: 'gemini', ANTHROPIC_API_KEY: '', GEMINI_API_KEY: 'gm-test-secret', GEMINI_FETCH: gemFetch });
+  const r = await handle(req({ text: TEXT, pass: PASS }), e);
+  const j = await last(r);
+  const gs = gemSent[0] || { headers: new Headers(), body: {} };
+  ok('Gemini：/v1/interactions に x-goog-api-key で送る', /\/v1\/interactions$/.test(gs.url) && gs.headers.get('x-goog-api-key') === 'gm-test-secret', gs.url);
+  ok('Gemini：store:false・stream:true・response_format', gs.body.store === false && gs.body.stream === true && gs.body.model === 'gemini-4-neon' && gs.body.response_format && gs.body.response_format.type === 'object');
+  ok('Gemini：添削結果を返す', j.ok && j.edits.length === 1 && j.titles.length === 3, JSON.stringify(j).slice(0, 120));
+  ok('Gemini：usage を記録', row(e).tin === 900 && row(e).tout === 450 && row(e).tcr === 100, JSON.stringify(row(e)));
+
+  const errFetch = async () => new Response('unauthorized', { status: 401 });
+  const eErr = env({ AI_PROVIDER: 'gemini', ANTHROPIC_API_KEY: '', GEMINI_API_KEY: 'gm-bad', GEMINI_FETCH: errFetch });
+  const rErr = await handle(req({ text: TEXT, pass: PASS }), eErr);
+  const jErr = await last(rErr);
+  ok('Gemini：401 なら error:config で枠を返す', !jErr.ok && jErr.error === 'config' && row(eErr).n === 0, JSON.stringify(jErr));
+}
+
+// ---- 要望フォーム（/feedback） ----
+{
+  const e = env();
+  const FB_SECRET = '要望テスト秘密文字列XYZ';
+  let r = await handle(req({ kind: '使いやすさ・機能要望', body: FB_SECRET, name: 'テスト記者' }, { path: '/feedback' }), e);
+  ok('feedback：正常保存で200 ok', r.status === 200 && (await last(r)).ok === true, r.status);
+  const saved = e.DB.db.prepare('SELECT kind, body, name FROM feedbacks').get();
+  ok('feedback：D1に正しく保存される', saved && saved.kind === '使いやすさ・機能要望' && saved.body === FB_SECRET && saved.name === 'テスト記者');
+  r = await handle(req({ kind: 'その他', body: '   ' }, { path: '/feedback' }), e);
+  ok('feedback：空の内容は400', r.status === 400, r.status);
+  r = await handle(req({ kind: 'その他', body: 'あ'.repeat(1001) }, { path: '/feedback' }), e);
+  ok('feedback：1,001字は413', r.status === 413, r.status);
+  r = await handle(req({ kind: 'その他', body: 'ok' }, { path: '/feedback', origin: 'https://evil.example' }), e);
+  ok('feedback：許可外のOriginは403', r.status === 403, r.status);
+  ok('feedback：ログに要望本文が出ない', logs.join('\n').indexOf(FB_SECRET) < 0);
+}
+
 // ---- 原稿・合言葉・答えを console に出していない ----
 console.log = origLog;
 const joined = logs.join('\n');

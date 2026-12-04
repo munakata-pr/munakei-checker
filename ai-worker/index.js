@@ -17,6 +17,10 @@ const SQL_GIVE_BACK = 'UPDATE uses SET n = n - 1 WHERE day = ? AND n > 0';
 // トークンは差分で足す（呼ぶ前に最大の見込みを仮に積み、終わったら実際との差を足す＝途中で止まっても多めに残る）
 const SQL_TOKENS = 'UPDATE uses SET tin = tin + ?, tcw = tcw + ?, tcr = tcr + ?, tout = tout + ? WHERE day = ?';
 const SQL_MONTH = 'SELECT COALESCE(SUM(tin),0) AS tin, COALESCE(SUM(tcw),0) AS tcw, COALESCE(SUM(tcr),0) AS tcr, COALESCE(SUM(tout),0) AS tout FROM uses WHERE day >= ? AND day <= ?';
+const SQL_FB_COUNT = 'SELECT COUNT(*) AS c FROM feedbacks WHERE substr(created_at, 1, 10) = ?';
+const SQL_FB_INS = 'INSERT INTO feedbacks (created_at, kind, body, name) VALUES (?, ?, ?, ?)';
+const FB_KINDS = ['使いやすさ・機能要望', '表記ルールの追加・修正', '不具合の報告', 'その他'];
+const FB_DAILY_LIMIT = 50;
 
 function defaultClient(env) {
   // 流して受けるので時間切れは長め（ページは180秒で打ち切る）。再試行は接続の失敗・混雑の時だけ SDK が1回
@@ -45,9 +49,38 @@ export async function handle(request, env, makeClient = defaultClient, ctx = nul
   });
 
   const url = new URL(request.url);
-  if (url.pathname !== '/check') return json({ ok: false, error: 'not_found' }, 404);
+  if (url.pathname !== '/check' && url.pathname !== '/feedback') return json({ ok: false, error: 'not_found' }, 404);
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
   if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
+
+  if (url.pathname === '/feedback') {
+    const len = Number(request.headers.get('Content-Length') || 0);
+    if (len > 8000) return json({ ok: false, error: 'too_long' }, 413);
+    let fb;
+    try {
+      const raw = await request.text();
+      if (raw.length > 8000) return json({ ok: false, error: 'too_long' }, 413);
+      fb = JSON.parse(raw);
+    } catch (e) {
+      return json({ ok: false, error: 'bad' }, 400);
+    }
+    const kind = fb && typeof fb.kind === 'string' && FB_KINDS.includes(fb.kind) ? fb.kind : 'その他';
+    const textBody = fb && typeof fb.body === 'string' ? fb.body.trim() : '';
+    const name = fb && typeof fb.name === 'string' ? fb.name.trim() : '';
+    if (!textBody) return json({ ok: false, error: 'bad' }, 400);
+    if (cpLen(textBody) > 1000 || cpLen(name) > 40) return json({ ok: false, error: 'too_long' }, 413);
+    if (!env.DB) return json({ ok: false, error: 'config' }, 500);
+    const day = jstDay();
+    const row = (await env.DB.prepare(SQL_FB_COUNT).bind(day).first()) || { c: 0 };
+    if ((row.c || 0) >= FB_DAILY_LIMIT) {
+      log({ ev: 'feedback_limit', day });
+      return json({ ok: false, error: 'limit' }, 429);
+    }
+    const nowJst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 19) + '+09:00';
+    await env.DB.prepare(SQL_FB_INS).bind(nowJst, kind, textBody, name).run();
+    log({ ev: 'feedback', kind });
+    return json({ ok: true });
+  }
 
   const len = Number(request.headers.get('Content-Length') || 0);
   if (len > MAX_BODY_BYTES) return json({ ok: false, error: 'too_long' }, 413);
@@ -63,8 +96,12 @@ export async function handle(request, env, makeClient = defaultClient, ctx = nul
   const pass = body && typeof body.pass === 'string' ? body.pass : null;
   if (text === null || pass === null) return json({ ok: false, error: 'bad' }, 400);
 
-  if (!env.PASSPHRASE || !env.ANTHROPIC_API_KEY || !env.DB) {
-    log({ ev: 'config_missing' });
+  const provider = env.AI_PROVIDER === 'gemini' || (!env.AI_PROVIDER && !env.ANTHROPIC_API_KEY && env.GEMINI_API_KEY)
+    ? 'gemini'
+    : 'anthropic';
+  const apiKey = provider === 'gemini' ? env.GEMINI_API_KEY : env.ANTHROPIC_API_KEY;
+  if (!env.PASSPHRASE || !apiKey || !env.DB) {
+    log({ ev: 'config_missing', provider });
     return json({ ok: false, error: 'config' }, 500);
   }
   if (!(await sameSecret(pass, env.PASSPHRASE))) return json({ ok: false, error: 'pass' }, 401);
@@ -113,28 +150,20 @@ export async function handle(request, env, makeClient = defaultClient, ctx = nul
   const work = (async () => {
     const t0 = Date.now();
     let chars = 0;
-    let lastUsage = null;
     let timer = null;
     try {
-      let msg;
+      let result;
       try {
-        const stream = makeClient(env).beta.messages.stream({
-          model: MODEL,
-          max_tokens: MAX_TOKENS,
-          betas: [FALLBACK_BETA],
-          fallbacks: [{ model: FALLBACK_MODEL }],
-          system: [{ type: 'text', text: PROMPT, cache_control: { type: 'ephemeral' } }],
-          messages: [{ role: 'user', content: '# 原稿\n' + text }],
-          output_config: { effort, format: { type: 'json_schema', schema: SCHEMA } },
-        });
-        stream.on('text', (delta) => { chars += delta.length; });
-        stream.on('streamEvent', (ev, snap) => { if (snap && snap.usage) lastUsage = snap.usage; });
         timer = setInterval(() => { send({ p: chars }); }, tick);
         await send({ p: 0 });
-        msg = await stream.finalMessage();
+        if (provider === 'gemini') {
+          result = await streamGemini(env, text, (n) => { chars += n; });
+        } else {
+          result = await streamAnthropic(env, makeClient, text, effort, (n) => { chars += n; });
+        }
       } catch (err) {
         const kind = classifyError(err);
-        const used = usageOf(lastUsage);
+        const used = result ? result.usage : (err && err.billedUsage ? err.billedUsage : { in: 0, out: 0, cacheWrite: 0, cacheRead: 0 });
         const billed = used.in + used.cacheWrite + used.cacheRead + used.out > 0;
         if (billed) {
           // 途中で切れた：受け取った分は課金されている＝枠は返さない。出力の数は最後の message_delta でしか届かず
@@ -145,40 +174,33 @@ export async function handle(request, env, makeClient = defaultClient, ctx = nul
           await env.DB.prepare(SQL_GIVE_BACK).bind(day).run(); // 失敗した呼び出しは課金されない＝枠と仮の額を返す
           await settle({ in: 0, out: 0, cacheWrite: 0, cacheRead: 0 });
         }
-        log({ ev: 'upstream_error', status: err && typeof err.status === 'number' ? err.status : null, kind, billed, ms: Date.now() - t0 });
+        log({ ev: 'upstream_error', provider, status: err && typeof err.status === 'number' ? err.status : null, kind, billed, ms: Date.now() - t0 });
         await send({ ok: false, error: kind, left: billed ? left : left + 1 });
         return;
       }
       clearInterval(timer);
       timer = null;
 
-      const usage = usageOf(msg.usage);
+      const { usage, modelName, fallback, refusal, refusalCategory, maxTokensHit, raw } = result;
       await settle(usage);
       const ms = Date.now() - t0;
-      const its = (msg.usage && Array.isArray(msg.usage.iterations)) ? msg.usage.iterations : [];
-      const fallback = its.some((x) => x && x.type === 'fallback_message') || (msg.content || []).some((b) => b.type === 'fallback');
       const usd = Math.round(costUSD(usage) * 10000) / 10000;
 
-      if (msg.stop_reason === 'refusal') {
-        log({ ev: 'refusal', category: (msg.stop_details && msg.stop_details.category) || null, fallback, ms, ...usage });
+      if (refusal) {
+        log({ ev: 'refusal', provider, category: refusalCategory || null, fallback, ms, ...usage });
         await send({ ok: false, error: 'refusal', left });
         return;
       }
-      // fallback のときは、断ったモデルの途中の答えのあとに fallback ブロックがあり、その後ろが続きの答え
-      const blocks = msg.content || [];
-      let from = 0;
-      blocks.forEach((b, i) => { if (b.type === 'fallback') from = i + 1; });
-      const raw = blocks.slice(from).filter((b) => b.type === 'text').map((b) => b.text).join('');
       const parsed = parseResult(raw);
       if (!parsed) {
-        log({ ev: 'bad_output', stop: msg.stop_reason, ms, ...usage });
+        log({ ev: 'bad_output', provider, stop: maxTokensHit ? 'max_tokens' : 'other', ms, ...usage });
         await send({ ok: false, error: 'upstream', left });
         return;
       }
       const clean = sanitize(text, parsed.data);
       const rawN = Array.isArray(parsed.data.edits) ? parsed.data.edits.length : 0;
-      const truncated = msg.stop_reason === 'max_tokens' || parsed.partial;
-      log({ ev: 'ok', effort, model: msg.model || null, fallback, raw: rawN, n: clean.edits.length, confirm: clean.confirm.length, titles: clean.titles.length, captions: clean.captions.length, dropped: clean.dropped, stop: msg.stop_reason, ms, usd, ...usage });
+      const truncated = maxTokensHit || parsed.partial;
+      log({ ev: 'ok', provider, effort, model: modelName || null, fallback, raw: rawN, n: clean.edits.length, confirm: clean.confirm.length, titles: clean.titles.length, captions: clean.captions.length, dropped: clean.dropped, stop: maxTokensHit ? 'max_tokens' : 'end_turn', ms, usd, ...usage });
       await send({ ok: true, ...clean, raw: rawN, left, truncated, fallback, usage, usd, ms });
     } finally {
       if (timer) clearInterval(timer);
@@ -191,6 +213,125 @@ export async function handle(request, env, makeClient = defaultClient, ctx = nul
     status: 200,
     headers: { 'Content-Type': 'application/x-ndjson; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...cors },
   });
+}
+
+async function streamAnthropic(env, makeClient, text, effort, onChars) {
+  let lastUsage = null;
+  try {
+    const stream = makeClient(env).beta.messages.stream({
+      model: MODEL,
+      max_tokens: MAX_TOKENS,
+      betas: [FALLBACK_BETA],
+      fallbacks: [{ model: FALLBACK_MODEL }],
+      system: [{ type: 'text', text: PROMPT, cache_control: { type: 'ephemeral' } }],
+      messages: [{ role: 'user', content: '# 原稿\n' + text }],
+      output_config: { effort, format: { type: 'json_schema', schema: SCHEMA } },
+    });
+    stream.on('text', (delta) => { onChars(delta.length); });
+    stream.on('streamEvent', (ev, snap) => { if (snap && snap.usage) lastUsage = snap.usage; });
+    const msg = await stream.finalMessage();
+    const usage = usageOf(msg.usage);
+    const its = (msg.usage && Array.isArray(msg.usage.iterations)) ? msg.usage.iterations : [];
+    const fallback = its.some((x) => x && x.type === 'fallback_message') || (msg.content || []).some((b) => b.type === 'fallback');
+    const blocks = msg.content || [];
+    let from = 0;
+    blocks.forEach((b, i) => { if (b.type === 'fallback') from = i + 1; });
+    const raw = blocks.slice(from).filter((b) => b.type === 'text').map((b) => b.text).join('');
+    return {
+      usage,
+      modelName: msg.model || null,
+      fallback,
+      refusal: msg.stop_reason === 'refusal',
+      refusalCategory: (msg.stop_details && msg.stop_details.category) || null,
+      maxTokensHit: msg.stop_reason === 'max_tokens',
+      raw,
+    };
+  } catch (err) {
+    err.billedUsage = usageOf(lastUsage);
+    throw err;
+  }
+}
+
+async function streamGemini(env, text, onChars) {
+  const modelName = env.GEMINI_MODEL || 'gemini-4-neon';
+  const url = env.GEMINI_API_URL || 'https://generativelanguage.googleapis.com/v1/interactions';
+  const fetchFn = env.GEMINI_FETCH || globalThis.fetch;
+  const res = await fetchFn(url, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'text/event-stream',
+      'x-goog-api-key': env.GEMINI_API_KEY,
+    },
+    body: JSON.stringify({
+      model: modelName,
+      system_instruction: PROMPT,
+      input: '# 原稿\n' + text,
+      response_format: SCHEMA,
+      store: false,
+      stream: true,
+    }),
+  });
+  if (!res.ok) {
+    const err = new Error('gemini_' + res.status);
+    err.status = res.status;
+    try { err.message = await res.text(); } catch (e) { /* ignore */ }
+    throw err;
+  }
+  const reader = res.body.getReader();
+  const dec = new TextDecoder();
+  let buf = '';
+  let raw = '';
+  let usage = { in: 0, out: 0, cacheWrite: 0, cacheRead: 0 };
+  let status = 'completed';
+
+  const handleLine = (line) => {
+    const trimmed = line.trim();
+    if (!trimmed.startsWith('data:')) return;
+    const payload = trimmed.slice(5).trim();
+    if (!payload || payload === '[DONE]') return;
+    let ev;
+    try { ev = JSON.parse(payload); } catch (e) { return; }
+    if (ev.event_type === 'step.delta' && ev.delta && ev.delta.type === 'text' && typeof ev.delta.text === 'string') {
+      raw += ev.delta.text;
+      onChars(ev.delta.text.length);
+    } else if (ev.event_type === 'interaction.completed' && ev.interaction) {
+      const inter = ev.interaction;
+      status = inter.status || status;
+      const u = inter.usage || {};
+      usage = {
+        in: u.total_input_tokens ?? u.input_tokens ?? 0,
+        out: u.total_output_tokens ?? u.output_tokens ?? 0,
+        cacheWrite: 0,
+        cacheRead: u.total_cached_tokens ?? u.cached_tokens ?? 0,
+      };
+      if (!raw && Array.isArray(inter.outputs)) {
+        raw = inter.outputs.filter((o) => o && o.type === 'text' && typeof o.text === 'string').map((o) => o.text).join('');
+      }
+    }
+  };
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let nl;
+    while ((nl = buf.indexOf('\n')) >= 0) {
+      handleLine(buf.slice(0, nl));
+      buf = buf.slice(nl + 1);
+    }
+  }
+  if (buf) handleLine(buf);
+
+  return {
+    usage,
+    modelName,
+    fallback: false,
+    refusal: status === 'failed' && !raw,
+    refusalCategory: null,
+    maxTokensHit: false,
+    raw,
+  };
 }
 
 export default {
