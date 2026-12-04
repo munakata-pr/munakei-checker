@@ -5,76 +5,93 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://munakei-checker-ai.comunion.workers.dev; form-action 'none'; base-uri 'none'">
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4e79'/%3E%3Cpath d='M8 10h16M8 16h10M8 22h7' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M18.5 21.5l3 3 5-6' fill='none' stroke='%23f0c34a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>宗像経済新聞 表記チェッカー</title>
 <style>
 :root {
   color-scheme: light;
-  --bg: #f4f2ee; --paper: #ffffff; --text: #1f2328; --muted: #5d6470; --line: #d9d5cc; --accent: #1f4e79;
-  --fix: #c0262d; --fix-bg: rgba(214, 48, 49, .22);
-  --check: #9a6700; --check-bg: rgba(242, 190, 20, .42);
-  --form: #1d5bd6; --form-bg: rgba(48, 110, 230, .2);
-  --ai: #6f3cc4; --ai-bg: rgba(111, 60, 196, .16);
+  --bg: #f4f2ee; --paper: #ffffff; --surface-hover: #faf8f5; --text: #1f2328; --muted: #5d6470; --line: #d9d5cc; --line-soft: #e8e4dc; --accent: #1f4e79; --accent-hover: #173d60; --accent-soft: rgba(31, 78, 121, .08);
+  --fix: #c0262d; --fix-bg: rgba(214, 48, 49, .22); --fix-soft: rgba(192, 38, 45, .08);
+  --check: #9a6700; --check-bg: rgba(242, 190, 20, .42); --check-soft: rgba(154, 103, 0, .10);
+  --form: #1d5bd6; --form-bg: rgba(48, 110, 230, .2); --form-soft: rgba(29, 91, 214, .08);
+  --ai: #6f3cc4; --ai-bg: rgba(111, 60, 196, .16); --ai-soft: rgba(111, 60, 196, .09);
   --act: #111;
+  --shadow-sm: 0 1px 2px rgba(24, 28, 34, .05);
+  --shadow-md: 0 10px 30px rgba(24, 28, 34, .18);
   --font: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "YuGothic", "Meiryo", sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #17191c; --paper: #202328; --text: #e6e6e3; --muted: #9aa1ab; --line: #3a3f46; --accent: #8cb8e8;
-    --fix: #ff7b7b; --fix-bg: rgba(255, 90, 90, .3);
-    --check: #f0c34a; --check-bg: rgba(240, 195, 74, .3);
-    --form: #7fb0ff; --form-bg: rgba(110, 160, 255, .28);
-    --ai: #c4a4ff; --ai-bg: rgba(196, 164, 255, .26);
+    --bg: #17191c; --paper: #202328; --surface-hover: #272b32; --text: #e6e6e3; --muted: #9aa1ab; --line: #3a3f46; --line-soft: #2e333a; --accent: #8cb8e8; --accent-hover: #a5c9f0; --accent-soft: rgba(140, 184, 232, .14);
+    --fix: #ff7b7b; --fix-bg: rgba(255, 90, 90, .3); --fix-soft: rgba(255, 123, 123, .14);
+    --check: #f0c34a; --check-bg: rgba(240, 195, 74, .3); --check-soft: rgba(240, 195, 74, .14);
+    --form: #7fb0ff; --form-bg: rgba(110, 160, 255, .28); --form-soft: rgba(127, 176, 255, .14);
+    --ai: #c4a4ff; --ai-bg: rgba(196, 164, 255, .26); --ai-soft: rgba(196, 164, 255, .14);
     --act: #fff;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .25);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, .48);
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #17191c; --paper: #202328; --text: #e6e6e3; --muted: #9aa1ab; --line: #3a3f46; --accent: #8cb8e8;
-  --fix: #ff7b7b; --fix-bg: rgba(255, 90, 90, .3);
-  --check: #f0c34a; --check-bg: rgba(240, 195, 74, .3);
-  --form: #7fb0ff; --form-bg: rgba(110, 160, 255, .28);
-  --ai: #c4a4ff; --ai-bg: rgba(196, 164, 255, .26);
+  --bg: #17191c; --paper: #202328; --surface-hover: #272b32; --text: #e6e6e3; --muted: #9aa1ab; --line: #3a3f46; --line-soft: #2e333a; --accent: #8cb8e8; --accent-hover: #a5c9f0; --accent-soft: rgba(140, 184, 232, .14);
+  --fix: #ff7b7b; --fix-bg: rgba(255, 90, 90, .3); --fix-soft: rgba(255, 123, 123, .14);
+  --check: #f0c34a; --check-bg: rgba(240, 195, 74, .3); --check-soft: rgba(240, 195, 74, .14);
+  --form: #7fb0ff; --form-bg: rgba(110, 160, 255, .28); --form-soft: rgba(127, 176, 255, .14);
+  --ai: #c4a4ff; --ai-bg: rgba(196, 164, 255, .26); --ai-soft: rgba(196, 164, 255, .14);
   --act: #fff;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .25);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, .48);
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
-body { display: flex; flex-direction: column; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 14px; line-height: 1.6; }
+body { display: flex; flex-direction: column; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 14px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 button, select, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
-select, input[type="search"] { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; }
-header { flex: none; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 10px 20px; border-bottom: 1px solid var(--line); background: var(--paper); }
-header h1 { font-size: 17px; margin: 0; letter-spacing: .02em; }
-header .lede { color: var(--muted); font-size: 13px; margin: 0; }
-header .meta { margin-left: auto; color: var(--muted); font-size: 12px; }
-main { display: grid; grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); gap: 16px; padding: 14px 20px; flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+select, input[type="search"] { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; }
+header { flex: none; display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; padding: 9px 20px; border-bottom: 1px solid var(--line); background: var(--paper); }
+.brand { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+header h1 { font-size: 16px; margin: 0; letter-spacing: .02em; line-height: 1.3; }
+.badge-proto { font-size: 11px; font-weight: 600; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
+header .meta { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.header-right { margin-left: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.btn-scope { display: inline-flex; align-items: center; gap: 5px; padding: 4px 12px; border: 1px solid var(--accent); border-radius: 999px; background: transparent; color: var(--accent); font-size: 12.5px; font-weight: 600; white-space: nowrap; transition: background-color .15s; }
+.btn-scope:hover { background: var(--accent-soft); }
+.btn-scope::before { content: "ⓘ"; font-weight: 700; }
+main { display: grid; grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); gap: 16px; padding: 12px 20px 14px; flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
 .pane { display: flex; flex-direction: column; min-height: 0; }
 
 /* 左：原稿 */
-.bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 8px; }
-.meter { font-size: 13px; color: var(--muted); }
+.bar { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin-bottom: 8px; min-height: 32px; }
+.meters { display: flex; flex-wrap: wrap; gap: 5px 6px; align-items: center; }
+.meter { display: inline-flex; align-items: baseline; gap: 4px; font-size: 12px; color: var(--muted); background: var(--paper); border: 1px solid var(--line-soft); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
 .meter b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.meter.over { border-color: var(--fix); background: var(--fix-soft); }
 .meter.over b { color: var(--fix); }
-.meter { border-radius: 4px; }
 .meter.flash { animation: flash 1.4s ease-out; }
-@keyframes flash { 0%, 55% { background: var(--check-bg); box-shadow: 0 0 0 3px var(--accent); } 100% { background: transparent; box-shadow: 0 0 0 3px transparent; } }
-.bar .tools { margin-left: auto; display: flex; gap: 6px; }
-.btn { border: 1px solid var(--line); background: var(--paper); border-radius: 6px; padding: 4px 10px; font-size: 13px; }
-.btn:hover { border-color: var(--accent); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--paper); }
-.btn:disabled { opacity: .45; cursor: default; }
-.note { font-size: 12px; color: var(--muted); margin: 0 0 6px; }
-.editor { position: relative; flex: 1; min-height: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); overflow: hidden; }
+@keyframes flash { 0%, 55% { background: var(--check-bg); box-shadow: 0 0 0 3px var(--accent); } 100% { background: var(--paper); box-shadow: 0 0 0 3px transparent; } }
+.bar .tools { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+.btn { border: 1px solid var(--line); background: var(--paper); border-radius: 6px; padding: 4px 10px; font-size: 13px; line-height: 1.4; white-space: nowrap; transition: border-color .15s, background-color .15s, opacity .15s; }
+.btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-hover); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--paper); font-weight: 600; }
+.btn.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn.subtle { color: var(--muted); }
+.btn.ai-btn { border-color: var(--ai); color: var(--ai); font-weight: 600; }
+.btn.ai-btn:hover:not(:disabled) { background: var(--ai-soft); }
+.btn:disabled { opacity: .42; cursor: not-allowed; }
+.note { font-size: 12px; color: var(--muted); margin: 0 0 6px; line-height: 1.5; }
+.note:empty { display: none; }
+.editor { position: relative; flex: 1; min-height: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); overflow: hidden; box-shadow: var(--shadow-sm); }
 .editor textarea, .editor .hl {
-  position: absolute; inset: 0; margin: 0; border: 0; padding: 14px 16px; width: 100%; height: 100%;
+  position: absolute; inset: 0; margin: 0; border: 0; padding: 14px 16px 24px; width: 100%; height: 100%;
   font-family: var(--font); font-size: 15px; line-height: 1.85; letter-spacing: 0; tab-size: 4;
   white-space: pre-wrap; overflow-wrap: break-word; word-break: normal;
   overflow-y: auto; scrollbar-gutter: stable;
 }
 .editor .hl { color: transparent; pointer-events: none; overflow-y: hidden; z-index: 0; }
 .editor textarea { z-index: 1; background: transparent; color: var(--text); caret-color: var(--text); resize: none; }
-.editor textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.editor textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 10px; }
 .hl span { border-radius: 2px; }
 .hl .m-fix { background: var(--fix-bg); }
 .hl .m-check { background: var(--check-bg); }
@@ -84,26 +101,52 @@ main { display: grid; grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); ga
 .hl .u-check { text-decoration: underline wavy var(--check); text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-skip-ink: none; }
 .hl .u-fix { text-decoration: underline wavy var(--fix); text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-skip-ink: none; }
 .hl .act { box-shadow: 0 0 0 2px var(--act); }
+.sp-jump { display: none; }
 
 /* 右：指摘・辞典・使い方 */
-.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); }
-.tab { border: 0; background: none; padding: 6px 14px; font-size: 14px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+.tab { border: 0; background: none; padding: 6px 14px; font-size: 14px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color .15s; }
+.tab:hover { color: var(--text); }
 .tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); font-weight: 600; }
-.panel { flex: 1; min-height: 0; overflow-y: auto; padding: 10px 2px 20px; }
+.panel { flex: 1; min-height: 0; overflow-y: auto; padding: 10px 2px 24px; }
 .panel[hidden] { display: none; }
-.summary { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 8px; }
-.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
-.chip i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+
+/* 右ペイン上部：2段構成（1段目：フィルタ兼サマリー＋一括反映 / 2段目：オプション＋AI） */
+.find-head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.summary-row { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.chip { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--text); transition: background-color .15s, border-color .15s, box-shadow .15s; }
+.chip[hidden] { display: none; }
+.chip:hover { background: var(--surface-hover); border-color: var(--muted); }
+.chip[aria-pressed="true"] { font-weight: 600; box-shadow: inset 0 0 0 1px currentColor; }
+.chip.fix[aria-pressed="true"] { background: var(--fix-soft); border-color: var(--fix); color: var(--fix); }
+.chip.check[aria-pressed="true"] { background: var(--check-soft); border-color: var(--check); color: var(--check); }
+.chip.form[aria-pressed="true"] { background: var(--form-soft); border-color: var(--form); color: var(--form); }
+.chip.ai[aria-pressed="true"] { background: var(--ai-soft); border-color: var(--ai); color: var(--ai); }
+.chip i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; flex: none; }
 .chip.fix i { background: var(--fix-bg); outline: 1px solid var(--fix); }
 .chip.check i { background: var(--check-bg); outline: 1px solid var(--check); }
 .chip.form i { background: var(--form-bg); outline: 1px solid var(--form); }
 .chip.ai i { background: var(--ai-bg); outline: 1px solid var(--ai); }
 .chip b { font-variant-numeric: tabular-nums; }
-.controls { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 10px; font-size: 13px; }
-.controls label { display: inline-flex; align-items: center; gap: 4px; }
+.summary-row .apply-wrap { margin-left: auto; }
+.controls { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 12.5px; }
+.controls label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
 .controls .grow { flex: 1; }
+.ai-status { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+.ai-status.err { color: var(--fix); font-weight: 600; }
+.ai-pass { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.ai-pass[hidden] { display: none; }
+.ai-pass input[type=password] { padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--text); width: 12em; max-width: 100%; }
+.ai-pass label { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; }
+.filter-banner { display: flex; align-items: center; gap: 8px; padding: 5px 10px; border-radius: 6px; background: var(--accent-soft); font-size: 12.5px; color: var(--text); }
+.filter-banner[hidden] { display: none; }
+.filter-banner button { margin-left: auto; border: 0; background: none; color: var(--accent); font-weight: 600; font-size: 12.5px; padding: 2px 4px; text-decoration: underline; }
+
+/* 指摘カード */
 ul.items { list-style: none; margin: 0; padding: 0; }
-.item { border: 1px solid var(--line); border-left: 4px solid var(--line); background: var(--paper); border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; cursor: pointer; }
+.item { border: 1px solid var(--line); border-left: 4px solid var(--line); background: var(--paper); border-radius: 8px; padding: 9px 11px; margin-bottom: 8px; cursor: pointer; box-shadow: var(--shadow-sm); transition: border-color .15s, background-color .15s, box-shadow .15s; }
+.item:hover { background: var(--surface-hover); }
 .item.k-fix { border-left-color: var(--fix); }
 .item.k-check { border-left-color: var(--check); }
 .item.k-form { border-left-color: var(--form); }
@@ -112,33 +155,30 @@ ul.items { list-style: none; margin: 0; padding: 0; }
 .item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .item.group > .row1 .word { font-weight: 600; }
 .cnt { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.chev { color: var(--muted); font-size: 12px; width: 1em; }
-ul.sub { list-style: none; margin: 8px 0 0; padding: 0 0 0 8px; border-top: 1px dashed var(--line); padding-top: 8px; }
-ul.sub .item { margin-bottom: 6px; background: var(--bg); }
+.chev { color: var(--muted); font-size: 11px; width: 1em; display: inline-block; }
+ul.sub { list-style: none; margin: 8px 0 0; padding: 8px 0 0 8px; border-top: 1px dashed var(--line); }
+ul.sub .item { margin-bottom: 6px; background: var(--bg); box-shadow: none; }
 .tag { font-size: 11px; padding: 0 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); white-space: nowrap; }
 .dismissed { margin-top: 10px; font-size: 13px; color: var(--muted); display: flex; gap: 8px; align-items: center; }
 .dismissed[hidden] { display: none; }
-.row1 { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.badge { font-size: 11px; padding: 1px 6px; border-radius: 4px; color: var(--paper); font-weight: 600; white-space: nowrap; }
+.row1 { display: flex; align-items: flex-start; gap: 8px; flex-wrap: nowrap; }
+.row1-main { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 6px; }
+.row1-acts { flex: none; display: inline-flex; align-items: center; gap: 4px; }
+.badge { font-size: 11px; padding: 1px 6px; border-radius: 4px; color: var(--paper); font-weight: 600; white-space: nowrap; line-height: 1.45; }
 .b-fix { background: var(--fix); } .b-check { background: var(--check); } .b-form { background: var(--form); } .b-ai { background: var(--ai); }
-.word { font-size: 15px; }
-.arrow { color: var(--muted); }
-.to { font-size: 15px; font-weight: 600; }
-.sp { flex: 1; }
-.mini { border: 1px solid var(--line); background: var(--paper); border-radius: 5px; padding: 1px 8px; font-size: 12px; }
-.mini.apply { border-color: var(--fix); color: var(--fix); }
-.mini.x { color: var(--muted); }
+.word { font-size: 14.5px; overflow-wrap: anywhere; }
+.arrow { color: var(--muted); font-size: 13px; }
+.to { font-size: 14.5px; font-weight: 600; overflow-wrap: anywhere; }
+.mini { border: 1px solid var(--line); background: var(--paper); border-radius: 5px; padding: 2px 9px; font-size: 12px; line-height: 1.45; white-space: nowrap; transition: background-color .15s, border-color .15s; }
+.mini:hover { background: var(--surface-hover); border-color: var(--muted); }
+.mini.apply { border-color: var(--fix); color: var(--fix); font-weight: 600; }
+.mini.apply:hover { background: var(--fix-soft); }
+.mini.x { color: var(--muted); padding: 2px 7px; }
 .item.k-ai .mini.apply { border-color: var(--ai); color: var(--ai); }
-.ai-box { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: 0 0 8px; font-size: 12px; }
-.ai-box .note { margin: 0; flex: 1 1 200px; }
-.ai-box .note.err { color: var(--fix); }
-.ai-pass { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; width: 100%; }
-.ai-pass[hidden] { display: none; }
-.ai-pass input[type=password] { padding: 3px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--text); width: 12em; max-width: 100%; }
-.ai-pass label { display: inline-flex; align-items: center; gap: 4px; }
-.ai-panel { border: 1px solid var(--ai); border-radius: 8px; margin: 0 0 10px; background: var(--paper); }
+.item.k-ai .mini.apply:hover { background: var(--ai-soft); }
+.ai-panel { border: 1px solid var(--ai); border-radius: 8px; margin: 0 0 10px; background: var(--paper); box-shadow: var(--shadow-sm); }
 .ai-panel[hidden] { display: none; }
-.ai-panel > summary { cursor: pointer; padding: 6px 10px; font-weight: 600; color: var(--ai); font-size: 14px; }
+.ai-panel > summary { cursor: pointer; padding: 7px 10px; font-weight: 600; color: var(--ai); font-size: 13.5px; }
 .ai-sec { padding: 2px 12px 10px; border-top: 1px solid var(--line); }
 .ai-sec[hidden] { display: none; }
 .ai-sec h3 { font-size: 13px; margin: 8px 0 4px; color: var(--muted); font-weight: 600; }
@@ -155,50 +195,88 @@ ul.sub .item { margin-bottom: 6px; background: var(--bg); }
 .ai-full .del { display: inline-block; width: 2px; height: 1em; vertical-align: -2px; background: var(--ai); margin: 0 1px; }
 .ai-acts { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
 .ai-panel .mini.apply { border-color: var(--ai); color: var(--ai); }
-.why { font-size: 13px; margin-top: 4px; }
-.src { font-size: 12px; color: var(--muted); margin-top: 2px; }
-.empty { color: var(--muted); padding: 24px 4px; }
-.dict-item { border-bottom: 1px solid var(--line); padding: 7px 2px; }
+.why { font-size: 13px; margin-top: 5px; line-height: 1.55; }
+.src { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+.empty { color: var(--muted); padding: 28px 12px; text-align: center; background: var(--paper); border: 1px dashed var(--line); border-radius: 8px; font-size: 13.5px; line-height: 1.7; }
+.dict-controls { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin-bottom: 8px; font-size: 13px; }
+.dict-item { border-bottom: 1px solid var(--line-soft); padding: 8px 4px; }
+.dict-item .row1 { align-items: baseline; }
 .dict-item .row1 .label { font-size: 14px; font-weight: 600; }
 .help h2 { font-size: 15px; margin: 16px 0 6px; }
 .help p, .help li { font-size: 13.5px; }
 .help ul { padding-left: 1.2em; }
 .ws { color: var(--muted); }
-#toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--text); color: var(--paper); padding: 6px 14px; border-radius: 6px; font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; }
-#toast.show { opacity: .92; }
+#toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--text); color: var(--paper); padding: 8px 16px; border-radius: 8px; font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 50; box-shadow: var(--shadow-md); max-width: calc(100vw - 32px); text-align: center; }
+#toast.show { opacity: .94; }
 
-/* できること・できないこと（12/2） */
-header .scope { order: 5; font-size: 13px; }
-header .scope[open] { flex-basis: 100%; }
-header .scope > summary { cursor: pointer; display: inline-block; padding: 3px 10px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 600; list-style: none; }
-header .scope > summary::-webkit-details-marker { display: none; }
-header .scope > summary::before { content: "ⓘ "; }
-.scope-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; margin: 8px 0 2px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
-.scope-body h2 { font-size: 14px; margin: 0 0 4px; }
-.scope-body ul { margin: 0; padding-left: 1.2em; }
-.scope-body li { font-size: 13px; line-height: 1.6; }
-.scope-body .scope-foot { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+/* できること・できないこと モーダル */
+dialog.scope-dialog { width: min(760px, calc(100vw - 24px)); max-height: calc(100vh - 32px); border: 1px solid var(--line); border-radius: 12px; padding: 0; background: var(--paper); color: var(--text); box-shadow: var(--shadow-md); overflow: hidden; }
+dialog.scope-dialog::backdrop { background: rgba(15, 20, 28, .48); backdrop-filter: blur(2px); }
+.dialog-head { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); background: var(--paper); }
+.dialog-head h2 { margin: 0; font-size: 16px; }
+.dialog-close { margin-left: auto; border: 1px solid var(--line); background: var(--paper); color: var(--muted); border-radius: 6px; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; }
+.dialog-close:hover { border-color: var(--accent); color: var(--text); }
+.dialog-body { padding: 14px 18px 18px; overflow-y: auto; max-height: calc(100vh - 110px); }
+.dialog-lede { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+.scope-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
+.scope-card { background: var(--bg); border: 1px solid var(--line-soft); border-radius: 8px; padding: 12px 14px; }
+.scope-card h3 { font-size: 14px; margin: 0 0 6px; }
+.scope-card ul { margin: 0; padding-left: 1.2em; }
+.scope-card li { font-size: 13px; line-height: 1.65; margin-bottom: 4px; }
+.scope-foot { margin: 12px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.65; }
+.dialog-foot { display: flex; justify-content: flex-end; padding: 10px 18px; border-top: 1px solid var(--line-soft); background: var(--bg); }
+
 @media (max-width: 900px) {
-  header { padding: 10px 16px; }
-  header .meta { margin-left: 0; }
-  header .scope > summary { padding: 11px 14px; }
-  .scope-body { grid-template-columns: minmax(0, 1fr); }
-  main { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; flex: none; padding: 12px 16px; }
-  .editor { min-height: 60vh; flex: none; height: 60vh; }
-  .panel { overflow: visible; }
+  html, body { height: auto; }
+  header { padding: 10px 14px; gap: 6px 10px; }
+  header h1 { font-size: 15px; }
+  .header-right { margin-left: 0; width: 100%; justify-content: space-between; }
+  .btn-scope { min-height: 36px; padding: 5px 12px; }
+  .scope-grid { grid-template-columns: minmax(0, 1fr); }
+  main { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; flex: none; padding: 10px 14px 28px; gap: 12px; }
+  .bar { gap: 8px; }
+  .bar .tools { width: 100%; margin-left: 0; }
+  .bar .tools .btn { flex: 1; min-height: 40px; }
+  .editor { min-height: 280px; height: 48vh; max-height: 440px; flex: none; }
+  .sp-jump { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; padding: 9px 12px; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 600; width: 100%; min-height: 42px; text-align: left; }
+  .sp-jump[hidden] { display: none; }
+  .sp-jump .sp-jump-sub { font-weight: 400; font-size: 12px; color: var(--text); }
+  .panel { overflow: visible; padding: 10px 0 24px; }
+  .tab { min-height: 42px; padding: 8px 14px; }
+  .chip { min-height: 36px; padding: 4px 10px; }
+  .summary-row .apply-wrap { width: 100%; margin-left: 0; }
+  .summary-row .apply-wrap .btn { width: 100%; min-height: 42px; }
+  .btn, select, input[type="search"] { min-height: 38px; }
+  .controls label { min-height: 36px; }
+  .mini { min-height: 36px; padding: 4px 10px; font-size: 12.5px; }
+  .mini.x { min-width: 36px; padding: 4px 8px; }
+  .item.group .row1 { flex-wrap: wrap; }
+  .item.group .row1-acts { width: 100%; justify-content: flex-end; margin-top: 4px; }
 }
 </style>
 </head>
 <body>
 <header>
-  <h1>宗像経済新聞 表記チェッカー（試作）</h1>
-  <p class="lede">原稿を貼ると、記者ガイドの表記ルールに当たる語が光ります。原稿を外に送るのは［AI に添削してもらう］を押したときだけです。</p>
-  <span class="meta" id="meta"></span>
-  <details class="scope" id="scope">
-    <summary>このチェッカーでできること・できないこと</summary>
-    <div class="scope-body">
-      <div>
-        <h2>できること</h2>
+  <div class="brand">
+    <h1>宗像経済新聞 表記チェッカー</h1>
+    <span class="badge-proto">試作</span>
+  </div>
+  <div class="header-right">
+    <span class="meta" id="meta"></span>
+    <button class="btn-scope" id="scope-open" type="button">できること・できないこと</button>
+  </div>
+</header>
+
+<dialog class="scope-dialog" id="scope-dialog" aria-labelledby="scope-title">
+  <div class="dialog-head">
+    <h2 id="scope-title">このチェッカーでできること・できないこと</h2>
+    <button class="dialog-close" id="scope-close" type="button" aria-label="閉じる">×</button>
+  </div>
+  <div class="dialog-body">
+    <p class="dialog-lede">原稿を貼ると、記者ガイドの表記ルールに当たる語が光ります。原稿を外に送るのは［AI に添削してもらう］を押したときだけです。</p>
+    <div class="scope-grid">
+      <div class="scope-card">
+        <h3>できること</h3>
         <ul>
           <li>記者ガイドの表記ルール（313件）に当たる語に色をつけます。直す（赤）・確かめる（黄）・形（青）の3種類です。</li>
           <li>答えが一つに決まる語（「様々」→「さまざま」など）は［直す］で置き換えられます。</li>
@@ -207,37 +285,48 @@ header .scope > summary::before { content: "ⓘ "; }
           <li>［AI に添削してもらう］（合言葉が要ります・1日10回まで）を押すと、AI（Claude Sonnet 5.5）が、読点・助詞・言い回し・文の書き直しの提案、講評、確かめてほしい点、タイトル案3つ、写真の説明を返します。直しを当てた全文も作れます。AI の答えは正しいとは限らないので、1件ずつ確かめてください。</li>
         </ul>
       </div>
-      <div>
-        <h2>できないこと</h2>
+      <div class="scope-card">
+        <h3>できないこと</h3>
         <ul>
           <li>事実の確認（日付・名前の読み・価格・施設名などの裏取り）。AI も確かめられないので、怪しい所は「確かめてほしい点」に挙げるだけです。</li>
           <li>写真ファイルの縮小・名前付け。AI は写真を見ないので、写真の説明は原稿の文から作ります。</li>
           <li>本部の直しをすべて先回りすること。AI の直しにも誤りや、本部と好みの違う直しがあります。</li>
         </ul>
       </div>
-      <p class="scope-foot">本部が直した所のうち、表の点検で見つかるのは2割弱です（本部の返却版1年分・243本で測定）。光らない所が正しいとは限りません。光った指摘も6割ほどは本部が直していないので、記者ガイドと文脈で判断してください。AI の添削は、過去の原稿14本で試したところ、箇所ごとの直しの約1割に誤り（主語や意味が変わる、原稿に無いことを足すなど）がありました。1件ずつ確かめてから反映してください。最後はデスクが確認して仕上げます。</p>
     </div>
-  </details>
-</header>
+    <p class="scope-foot">本部が直した所のうち、表の点検で見つかるのは2割弱です（本部の返却版1年分・243本で測定）。光らない所が正しいとは限りません。光った指摘も6割ほどは本部が直していないので、記者ガイドと文脈で判断してください。AI の添削は、過去の原稿14本で試したところ、箇所ごとの直しの約1割に誤り（主語や意味が変わる、原稿に無いことを足すなど）がありました。1件ずつ確かめてから反映してください。最後はデスクが確認して仕上げます。</p>
+  </div>
+  <div class="dialog-foot">
+    <button class="btn primary" id="scope-ok" type="button">閉じる</button>
+  </div>
+</dialog>
+
 <main>
   <section class="pane" aria-label="原稿">
     <div class="bar">
-      <span class="meter" id="m-title">タイトル <b>－</b></span>
-      <span class="meter" id="m-lead">リード <b>－</b></span>
-      <span class="meter" id="m-body">リード＋本文 <b>－</b></span>
+      <div class="meters">
+        <span class="meter" id="m-title">タイトル <b>－</b></span>
+        <span class="meter" id="m-lead">リード <b>－</b></span>
+        <span class="meter" id="m-body">本文 <b>－</b></span>
+      </div>
       <span class="tools">
         <button class="btn" id="sample" type="button">サンプル原稿</button>
-        <button class="btn" id="copy" type="button">原稿をコピー</button>
+        <button class="btn subtle" id="clear" type="button" disabled>クリア</button>
+        <button class="btn" id="copy" type="button" disabled>原稿をコピー</button>
       </span>
     </div>
     <p class="note" id="mode-note"></p>
     <div class="editor">
       <div class="hl" id="hl" aria-hidden="true"></div>
-      <textarea id="src" spellcheck="false" aria-label="原稿" placeholder="ここに原稿を貼り付けてください。&#10;▽タイトル・▽写真キャプション・▽本文 の印があれば、欄ごとに点検します（印がなければ1行目をタイトル、次の段落をリードとみなします）。"></textarea>
+      <textarea id="src" spellcheck="false" aria-label="原稿" placeholder="ここに原稿を貼り付けてください。&#10;▽タイトル・▽写真キャプション・▽本文 の印があれば、欄ごとに点検します（印がなければ1行目をタイトル、次の段落をリードとみなします）。&#10;&#10;※ 表の点検はブラウザ内だけで動き、原稿を外に送りません。"></textarea>
     </div>
+    <button class="sp-jump" id="sp-jump" type="button" hidden>
+      <span id="sp-jump-text">指摘を見る</span>
+      <span>確認する ↓</span>
+    </button>
   </section>
 
-  <section class="pane" aria-label="指摘とルール">
+  <section class="pane" id="pane-right" aria-label="指摘とルール">
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" aria-selected="true" data-tab="p-find" type="button">指摘</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="p-dict" type="button">ルール辞典</button>
@@ -245,21 +334,40 @@ header .scope > summary::before { content: "ⓘ "; }
     </div>
 
     <div class="panel" id="p-find" role="tabpanel">
-      <div class="summary" aria-live="polite" aria-atomic="true">
-        <span class="chip fix"><i></i>直す <b id="c-fix">0</b></span>
-        <span class="chip check"><i></i>確かめる <b id="c-check">0</b></span>
-        <span class="chip form"><i></i>形 <b id="c-form">0</b></span>
-        <span class="chip ai" id="chip-ai" hidden><i></i>AI <b id="c-ai">0</b></span>
-      </div>
-      <div class="ai-box">
-        <button class="btn" id="ai-run" type="button">AI に添削してもらう</button>
-        <p class="note" id="ai-note" aria-live="polite">押すと原稿（3,000字まで）を Anthropic の Claude（Sonnet 5.5）に送ります。1日10回まで。答えが届くまで1〜2分かかります。</p>
+      <div class="find-head">
+        <div class="summary-row" aria-live="polite">
+          <div class="chips" role="group" aria-label="指摘の種類で絞り込み">
+            <button class="chip fix" type="button" data-filter="fix" aria-pressed="false" title="「直す」だけに絞り込む"><i></i>直す <b id="c-fix">0</b></button>
+            <button class="chip check" type="button" data-filter="check" aria-pressed="false" title="「確かめる」だけに絞り込む"><i></i>確かめる <b id="c-check">0</b></button>
+            <button class="chip form" type="button" data-filter="form" aria-pressed="false" title="「形」だけに絞り込む"><i></i>形 <b id="c-form">0</b></button>
+            <button class="chip ai" id="chip-ai" type="button" data-filter="ai" aria-pressed="false" title="「AI の直し」だけに絞り込む" hidden><i></i>AI <b id="c-ai">0</b></button>
+          </div>
+          <span class="apply-wrap">
+            <button class="btn primary" id="apply-all" type="button" disabled>置き換えを全部反映（0件）</button>
+          </span>
+        </div>
+
+        <div class="controls">
+          <label><input type="checkbox" id="desk"> 細かい点も表示</label>
+          <label>並び <select id="sort"><option value="pos" selected>原稿の順</option><option value="n">本部に直された回数の順</option></select></label>
+          <span class="grow"></span>
+          <button class="btn ai-btn" id="ai-run" type="button" disabled>AI に添削してもらう</button>
+        </div>
+
+        <p class="ai-status" id="ai-note" aria-live="polite">原稿を外に送るのは［AI に添削してもらう］を押したときだけ（Claude Sonnet 5.5・3,000字・1日10回まで・1〜2分）。</p>
+
         <form class="ai-pass" id="ai-pass-form" hidden>
           <label>合言葉 <input type="password" id="ai-pass" autocomplete="off" spellcheck="false"></label>
           <label><input type="checkbox" id="ai-remember" checked> この端末で覚える</label>
           <button class="btn primary" type="submit">送る</button>
         </form>
+
+        <div class="filter-banner" id="filter-banner" hidden>
+          <span id="filter-label"></span>
+          <button type="button" id="filter-clear">すべて表示</button>
+        </div>
       </div>
+
       <details class="ai-panel" id="ai-panel" open hidden>
         <summary>AI の添削（Claude Sonnet 5.5・正しいとは限りません）</summary>
         <div class="ai-sec"><h3>講評</h3><p id="ai-review"></p></div>
@@ -272,24 +380,19 @@ header .scope > summary::before { content: "ⓘ "; }
           <p class="note">下の一覧に出ている［直す］と AI の直しを、原稿に当てた文です（紫が直した所）。×で消した指摘と「確かめる」は入りません。［全文を反映］は ⌘＋Z（Ctrl＋Z）1回で戻せます。</p>
         </div>
       </details>
-      <div class="controls">
-        <label><input type="checkbox" id="desk"> 細かい点も表示（デスク向け）</label>
-        <label>並び <select id="sort"><option value="pos" selected>原稿の順</option><option value="n">本部に直された回数の順</option></select></label>
-        <span class="grow"></span>
-        <button class="btn primary" id="apply-all" type="button">置き換えを全部反映</button>
-      </div>
+
       <ul class="items" id="list"></ul>
       <div class="dismissed" id="dismissed" hidden><span id="dismissed-n" aria-live="polite"></span><button class="btn" id="undismiss" type="button">元に戻す</button></div>
     </div>
 
     <div class="panel" id="p-dict" role="tabpanel" hidden>
-      <div class="controls">
-        <input type="search" id="q" placeholder="語・理由で探す" style="flex:1;min-width:140px;padding:3px 8px;border:1px solid var(--line);border-radius:6px;background:var(--paper)">
+      <div class="dict-controls">
+        <input type="search" id="q" placeholder="語・理由で探す" style="flex:1;min-width:140px;padding:4px 8px">
         <select id="f-ch"></select>
         <select id="f-kind"><option value="">種類すべて</option><option value="fix">直す</option><option value="check">確かめる</option><option value="form">形</option></select>
         <select id="f-sort"><option value="n">回数の順</option><option value="ch">章の順</option></select>
       </div>
-      <div class="controls"><span id="d-count"></span><span class="grow"></span><button class="btn" id="dl" type="button">表記ルール.md をダウンロード</button></div>
+      <div class="dict-controls"><span id="d-count"></span><span class="grow"></span><button class="btn" id="dl" type="button">表記ルール.md をダウンロード</button></div>
       <div id="dict"></div>
     </div>
 
@@ -960,6 +1063,7 @@ const META = {"built": "2026-12-02", "count": 313};
   let dismissed = new Set();
   let findings = [];
   let activeKey = null;
+  let filterKind = ''; // ''=すべて / 'fix' / 'check' / 'form' / 'ai'
   let timer = null;
   let aiSugs = []; // 最後に AI が返した対照表 {before, after, basis, reason}。毎回 before で原稿の位置を引き直す
   let aiRes = null; // 最後に AI が返した講評・要確認・タイトル案・写真説明
@@ -1028,8 +1132,12 @@ const META = {"built": "2026-12-02", "count": 313};
     set('#m-title', 'タイトル', t === undefined ? '－' : t + '/' + LIMIT.title, t > LIMIT.title);
     set('#m-lead', 'リード', st.lead === null ? '－' : st.lead + '/' + LIMIT.lead, st.lead > LIMIT.lead);
     const b = st.body;
-    set('#m-body', 'リード＋本文', b ? b + '字（目安' + LIMIT.bodyMin + '〜' + LIMIT.bodyMax + '）' : '－', b && (b < LIMIT.bodyMin || b > LIMIT.bodyMax));
-    $('#mode-note').textContent = ta.value.trim() && !st.hasMarks ? '▽印がないので、1行目をタイトル、次の段落をリード（最初の「。」まで）とみなしています。' : '';
+    set('#m-body', '本文', b ? b + '字（目安' + LIMIT.bodyMin + '〜' + LIMIT.bodyMax + '）' : '－', b && (b < LIMIT.bodyMin || b > LIMIT.bodyMax));
+    const hasText = !!ta.value.trim();
+    $('#copy').disabled = !hasText;
+    $('#clear').disabled = !hasText;
+    if (!aiBusy) $('#ai-run').disabled = !hasText;
+    $('#mode-note').textContent = hasText && !st.hasMarks ? '▽印がないので、1行目をタイトル、次の段落をリード（最初の「。」まで）とみなしています。' : '';
   }
   function flash(area) {
     const el = $({ title: '#m-title', lead: '#m-lead' }[area] || '#m-body');
@@ -1120,9 +1228,10 @@ const META = {"built": "2026-12-02", "count": 313};
     const tag = f.down === 'name' ? '<span class="tag">かっこの中</span>' : f.down === 'utter' ? '<span class="tag">発言の中</span>' : '';
     const area = AREA[f.area] ? '<span class="src">' + AREA[f.area] + '</span>' : '';
     return '<li class="item k-' + r.kind + (f.key === activeKey ? ' act' : '') + '" data-k="' + esc(f.key) + '" tabindex="0">' +
-      '<div class="row1"><span class="badge b-' + r.kind + '">' + KIND[r.kind] + '</span>' + word + to + tag + area + '<span class="sp"></span>' +
+      '<div class="row1"><div class="row1-main"><span class="badge b-' + r.kind + '">' + KIND[r.kind] + '</span>' + word + to + tag + area + '</div>' +
+      '<div class="row1-acts">' +
       (canFix(f) ? '<button class="mini apply" type="button" data-act="apply">直す</button>' : '') +
-      '<button class="mini x" type="button" data-act="x" title="この指摘を消す" aria-label="この指摘を消す">×</button></div>' +
+      '<button class="mini x" type="button" data-act="x" title="この指摘を消す" aria-label="この指摘を消す">×</button></div></div>' +
       '<div class="why">' + (r.kind === 'ai' ? '' : esc(r.label) + '：') + esc(r.why) + '</div>' +
       '<div class="src">' + esc(srcLine(r)) + '</div></li>';
   }
@@ -1131,10 +1240,11 @@ const META = {"built": "2026-12-02", "count": 313};
     const open = openGroups.has(gid);
     const fixable = fs.every(canFix);
     return '<li class="item group k-' + r.kind + '" data-g="' + esc(gid) + '" tabindex="0" aria-expanded="' + open + '">' +
-      '<div class="row1"><span class="chev" aria-hidden="true">' + (open ? '▼' : '▶') + '</span><span class="badge b-' + r.kind + '">' + KIND[r.kind] + '</span>' +
-      '<span class="word">' + esc(r.label) + '</span><span class="cnt">' + fs.length + '件</span><span class="sp"></span>' +
+      '<div class="row1"><div class="row1-main"><span class="chev" aria-hidden="true">' + (open ? '▼' : '▶') + '</span><span class="badge b-' + r.kind + '">' + KIND[r.kind] + '</span>' +
+      '<span class="word">' + esc(r.label) + '</span><span class="cnt">' + fs.length + '件</span></div>' +
+      '<div class="row1-acts">' +
       (fixable ? '<button class="mini apply" type="button" data-act="apply-group">まとめて直す</button>' : '') +
-      '<button class="mini x" type="button" data-act="x-group" title="この規則の指摘をまとめて消す">まとめて消す</button></div>' +
+      '<button class="mini x" type="button" data-act="x-group" title="この規則の指摘をまとめて消す">まとめて消す</button></div></div>' +
       '<div class="why">' + esc(r.why) + '</div>' +
       '<div class="src">' + esc(srcLine(r)) + '</div>' +
       (open ? '<ul class="sub items">' + fs.map(itemHTML).join('') + '</ul>' : '') + '</li>';
@@ -1150,6 +1260,20 @@ const META = {"built": "2026-12-02", "count": 313};
     $('#c-form').textContent = c.form;
     $('#c-ai').textContent = c.ai;
     $('#chip-ai').hidden = !aiUsed;
+    if (filterKind === 'ai' && !aiUsed) filterKind = '';
+    for (const ch of document.querySelectorAll('.chip[data-filter]')) {
+      ch.setAttribute('aria-pressed', ch.dataset.filter === filterKind ? 'true' : 'false');
+    }
+    const fbar = $('#filter-banner');
+    fbar.hidden = !filterKind;
+    if (filterKind) $('#filter-label').textContent = '「' + KIND[filterKind] + '」だけを表示中（' + c[filterKind] + '件）';
+    const jump = $('#sp-jump');
+    if (ta.value.trim()) {
+      jump.hidden = false;
+      $('#sp-jump-text').innerHTML = '指摘 ' + findings.length + '件 <span class="sp-jump-sub">（直す ' + c.fix + '・確かめる ' + c.check + '・形 ' + c.form + (aiUsed ? '・AI ' + c.ai : '') + '）</span>';
+    } else {
+      jump.hidden = true;
+    }
     const n = findings.filter(canAll).length;
     const btn = $('#apply-all');
     btn.textContent = '置き換えを全部反映（' + n + '件）';
@@ -1158,14 +1282,18 @@ const META = {"built": "2026-12-02", "count": 313};
     dbar.hidden = dismissedN === 0;
     $('#dismissed-n').textContent = dismissedN ? '消した指摘 ' + dismissedN + '件' : '';
     if (!ta.value.trim()) {
-      list.innerHTML = '<li class="empty">原稿を貼ると、ここに指摘が出ます。［サンプル原稿］で試せます。</li>';
+      list.innerHTML = '<li class="empty">原稿を貼ると、ここに指摘が出ます。<br>まずは［サンプル原稿］で動きを試せます。</li>';
       return;
     }
     if (!findings.length) {
       list.innerHTML = '<li class="empty">' + (dismissedN ? '表示中の指摘はありません（消した指摘が' + dismissedN + '件あります）。' : '表で見つかる指摘はありません。機械で見つけられない規則は［使い方］を見てください。') + '</li>';
       return;
     }
-    const all = sorted();
+    const all = filterKind ? sorted().filter((f) => f.rule.kind === filterKind) : sorted();
+    if (!all.length) {
+      list.innerHTML = '<li class="empty">「' + esc(KIND[filterKind]) + '」の指摘はありません。上のチップをもう一度押すとすべて表示します。</li>';
+      return;
+    }
     const byG = new Map();
     for (const f of all) {
       const g = gidOf(f);
@@ -1408,18 +1536,51 @@ const META = {"built": "2026-12-02", "count": 313};
     if (ta.value.trim() && !confirm('いまの原稿をサンプル原稿に置き換えます。よろしいですか？')) return;
     dismissed = new Set();
     openGroups.clear();
+    filterKind = '';
     aiReset();
     replaceRange(0, ta.value.length, SAMPLE);
     ta.setSelectionRange(0, 0);
     ta.scrollTop = 0;
     run();
   });
+  $('#clear').addEventListener('click', () => {
+    if (!ta.value) return;
+    dismissed = new Set();
+    openGroups.clear();
+    filterKind = '';
+    aiReset();
+    replaceRange(0, ta.value.length, '');
+    ta.setSelectionRange(0, 0);
+    ta.scrollTop = 0;
+    run();
+    toast('原稿をクリアしました（⌘＋Z／Ctrl＋Z で戻せます）');
+  });
   $('#copy').addEventListener('click', () => {
+    if (!ta.value.trim()) return;
     const done = () => toast('原稿をコピーしました');
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(ta.value).then(done, () => { ta.select(); document.execCommand('copy'); done(); });
     } else { ta.select(); document.execCommand('copy'); done(); }
   });
+  for (const ch of document.querySelectorAll('.chip[data-filter]')) {
+    ch.addEventListener('click', () => {
+      const k = ch.dataset.filter;
+      filterKind = filterKind === k ? '' : k;
+      renderList();
+    });
+  }
+  $('#filter-clear').addEventListener('click', () => { filterKind = ''; renderList(); });
+  $('#sp-jump').addEventListener('click', () => {
+    const tabFind = document.querySelector('.tab[data-tab="p-find"]');
+    if (tabFind && tabFind.getAttribute('aria-selected') !== 'true') tabFind.click();
+    $('#pane-right').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  const scopeDlg = $('#scope-dialog');
+  $('#scope-open').addEventListener('click', () => { if (scopeDlg.showModal) scopeDlg.showModal(); else scopeDlg.setAttribute('open', ''); });
+  const closeScope = () => { if (scopeDlg.close) scopeDlg.close(); else scopeDlg.removeAttribute('open'); };
+  $('#scope-close').addEventListener('click', closeScope);
+  $('#scope-ok').addEventListener('click', closeScope);
+  scopeDlg.addEventListener('click', (ev) => { if (ev.target === scopeDlg) closeScope(); });
   window.addEventListener('resize', renderHL);
 
   // ---- AI の添削（［AI に添削してもらう］を押したときだけ中継に送る） ----
@@ -1651,7 +1812,7 @@ const META = {"built": "2026-12-02", "count": 313};
     clearTimeout(stop);
     clearInterval(iv);
     aiBusy = false;
-    btn.disabled = false;
+    btn.disabled = !ta.value.trim();
     btn.textContent = AI_RUN_LABEL;
     if (j && j.ok) {
       aiSugs = Array.isArray(j.edits) ? j.edits : [];
@@ -1722,9 +1883,17 @@ const META = {"built": "2026-12-02", "count": 313};
       (!q || (r.label + ' ' + r.why + ' ' + r.sec + ' ' + r.r).indexOf(q) >= 0));
     if ($('#f-sort').value === 'n') rs = rs.slice().sort((a, b) => b.n - a.n || PRI[a.kind] - PRI[b.kind]);
     else rs = rs.slice().sort((a, b) => (a.ch === 0) - (b.ch === 0) || a.ch - b.ch || PRI[a.kind] - PRI[b.kind]);
-    $('#d-count').textContent = rs.length + '件';
-    $('#dict').innerHTML = rs.map((r) => '<div class="dict-item"><div class="row1"><span class="badge b-' + r.kind + '">' + KIND[r.kind] +
-      '</span><span class="label">' + esc(r.label) + '</span></div><div class="why">' + esc(r.why) + '</div><div class="src">' + esc(srcLine(r)) + '</div></div>').join('');
+    const seen = new Set();
+    const uniq = [];
+    for (const r of rs) {
+      const dk = r.kind + '|' + r.label + '|' + r.why + '|' + r.ch + '|' + r.sec;
+      if (seen.has(dk)) continue;
+      seen.add(dk);
+      uniq.push(r);
+    }
+    $('#d-count').textContent = uniq.length + '件';
+    $('#dict').innerHTML = uniq.map((r) => '<div class="dict-item"><div class="row1"><div class="row1-main"><span class="badge b-' + r.kind + '">' + KIND[r.kind] +
+      '</span><span class="label">' + esc(r.label) + '</span></div></div><div class="why">' + esc(r.why) + '</div><div class="src">' + esc(srcLine(r)) + '</div></div>').join('');
   }
   for (const id of ['#q', '#f-ch', '#f-kind', '#f-sort']) $(id).addEventListener('input', renderDict);
   $('#dl').addEventListener('click', () => {
