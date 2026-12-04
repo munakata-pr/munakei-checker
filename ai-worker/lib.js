@@ -22,9 +22,11 @@ export const LIM = {
   what: 120,
   titles: 3,
   title: 50, // 頼むのは全角35字以内（超えた案はページで字数を赤く出す）
-  captions: 8,
-  target: 60,
-  caption: 200,
+  captions: 10,
+  target: 80,
+  caption: 240,
+  linkKeywords: 5,
+  linkKeyword: 30,
 };
 
 // 単価（USD / 1トークン）。Sonnet 5.5：入力 $2・出力 $10・5分キャッシュ書き $2.50・キャッシュ読み $0.10（/100万）
@@ -78,8 +80,9 @@ export const SCHEMA = {
         additionalProperties: false,
       },
     },
+    link_keywords: { type: 'array', items: { type: 'string' } },
   },
-  required: ['review', 'edits', 'confirm', 'titles', 'captions'],
+  required: ['review', 'edits', 'confirm', 'titles', 'captions', 'link_keywords'],
   additionalProperties: false,
 };
 
@@ -209,7 +212,14 @@ export function sanitize(text, data) {
     if (!t) continue;
     captions.push({ target: cut(str(c && c.target).trim(), LIM.target), text: t });
   }
-  return { review, edits, confirm, titles, captions, dropped };
+
+  const link_keywords = [];
+  for (const kw of arr(d.link_keywords)) {
+    if (link_keywords.length >= LIM.linkKeywords) break;
+    const v = cut(str(kw).replace(/[\r\n]+/g, ' ').trim(), LIM.linkKeyword);
+    if (v && link_keywords.indexOf(v) < 0) link_keywords.push(v);
+  }
+  return { review, edits, confirm, titles, captions, link_keywords, dropped };
 }
 
 // usage を数える。fallback で2つのモデルが動いたときは iterations の合計のほうが大きければそちらを使う（多めに見る）

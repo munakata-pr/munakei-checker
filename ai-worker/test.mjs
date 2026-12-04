@@ -59,6 +59,7 @@ function answer(over = {}) {
     confirm: [{ where: '同店は大人気', what: '「同店」に対応する店名が前にあるか' }],
     titles: ['宗像　試験の催しを開く', '宗像で試験の催し', '宗像　催しの試験'],
     captions: [{ target: '会場の様子', text: '宗像市で開く試験の催しの会場。' }],
+    link_keywords: ['宗像 催し', '試験 イベント'],
     ...over,
   };
 }
@@ -174,6 +175,7 @@ const last = async (r) => { const ls = await lines(r); return ls[ls.length - 1];
   ok('要確認1件', fin.confirm.length === 1 && fin.confirm[0].where === '同店は大人気');
   ok('タイトル案3つ', fin.titles.length === 3);
   ok('写真説明の最後の「。」を落とす', fin.captions.length === 1 && fin.captions[0].text === '宗像市で開く試験の催しの会場', JSON.stringify(fin.captions));
+  ok('関連リンク検索キーワードが返る', Array.isArray(fin.link_keywords) && fin.link_keywords.length === 2, JSON.stringify(fin.link_keywords));
   ok('今日の残り9回', fin.left === 9, fin.left);
   ok('usage と費用を返す', fin.usage.cacheWrite === 6000 && fin.usd > 0, JSON.stringify(fin.usage) + ' ' + fin.usd);
   ok('fallback ではない', fin.fallback === false);
@@ -330,7 +332,7 @@ const last = async (r) => { const ls = await lines(r); return ls[ls.length - 1];
   ok('parseResult：JSON でない', parseResult('こんにちは') === null && parseResult('') === null && parseResult('[1,2]') === null);
   const s = sanitize('あいう', { edits: [{ before: 'あい', after: 'あえ', basis: 1, reason: null }] });
   ok('sanitize：basis・reason が文字列でなければ空', s.edits[0].basis === '' && s.edits[0].reason === '');
-  ok('sanitize：欄が無くても空で返す', JSON.stringify(sanitize('x', null)) === '{"review":"","edits":[],"confirm":[],"titles":[],"captions":[],"dropped":{}}');
+  ok('sanitize：欄が無くても空で返す', JSON.stringify(sanitize('x', null)) === '{"review":"","edits":[],"confirm":[],"titles":[],"captions":[],"link_keywords":[],"dropped":{}}');
   ok('usageOf：iterations の合計のほうが大きければそちら', usageOf({ input_tokens: 1, output_tokens: 1, iterations: [{ type: 'message', output_tokens: 100 }, { type: 'compaction', output_tokens: 9999 }] }).out === 100);
   ok('costUSD：出力100万で10ドル', Math.abs(costUSD({ out: 1e6 }) - 10) < 1e-9);
   ok('仮の積み：入力12,000・出力12,000', RESERVE_IN === 12000 && MAX_TOKENS === 12000);

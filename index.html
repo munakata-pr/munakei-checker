@@ -195,6 +195,12 @@ ul.sub .item { margin-bottom: 6px; background: var(--bg); box-shadow: none; }
 .ai-full .del { display: inline-block; width: 2px; height: 1em; vertical-align: -2px; background: var(--ai); margin: 0 1px; }
 .ai-acts { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
 .ai-panel .mini.apply { border-color: var(--ai); color: var(--ai); }
+.kw-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.kw-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--accent); font-size: 12.5px; text-decoration: none; transition: border-color .15s, background-color .15s; }
+.kw-chip:hover { border-color: var(--accent); background: var(--accent-soft); }
+.ai-sub-box { max-height: 18em; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.75; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; margin: 4px 0 8px; }
+.ai-sub-opts { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 12px; color: var(--muted); margin: 4px 0 6px; }
+.ai-sub-opts label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
 .why { font-size: 13px; margin-top: 5px; line-height: 1.55; }
 .src { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
 .empty { color: var(--muted); padding: 28px 12px; text-align: center; background: var(--paper); border: 1px dashed var(--line); border-radius: 8px; font-size: 13.5px; line-height: 1.7; }
@@ -373,8 +379,21 @@ dialog.scope-dialog::backdrop { background: rgba(15, 20, 28, .48); backdrop-filt
         <div class="ai-sec"><h3>講評</h3><p id="ai-review"></p></div>
         <div class="ai-sec"><h3>確かめてほしい点</h3><ul id="ai-confirm"></ul></div>
         <div class="ai-sec"><h3>タイトル案</h3><ul id="ai-titles"></ul></div>
-        <div class="ai-sec"><h3>写真の説明</h3><ul id="ai-captions"></ul></div>
-        <div class="ai-sec"><h3>直しを当てた全文 <span class="n" id="ai-full-n"></span></h3>
+        <div class="ai-sec"><h3>写真の説明（メイン・関連画像）</h3><ul id="ai-captions"></ul></div>
+        <div class="ai-sec" id="ai-links-sec" hidden><h3>関連リンクを探す（宗像経済新聞 過去記事）</h3><div class="kw-list" id="ai-links"></div><p class="note" style="margin-top:4px">押すと宗像経済新聞のサイト内検索を別タブで開きます（架空のURLを作らないための検索補助です）。</p></div>
+        <div class="ai-sec"><h3>入稿完成フォーマット（一括出力）</h3>
+          <div class="ai-sub-opts">
+            <label><input type="checkbox" id="sub-use-title" checked> タイトル案1を使う</label>
+            <label><input type="checkbox" id="sub-use-caps" checked> AIの写真説明（メイン・関連画像）を組み込む</label>
+          </div>
+          <div class="ai-sub-box" id="ai-sub"></div>
+          <div class="ai-acts">
+            <button class="btn primary" id="ai-sub-copy" type="button" style="padding:4px 12px;font-size:12.5px">入稿フォーマットで一括コピー</button>
+            <button class="mini apply" id="ai-sub-apply" type="button">エディタに反映</button>
+          </div>
+          <p class="note" style="margin-top:5px">▽タイトル・▽写真キャプション・▽本文・▽関連画像・▽関連リンク・▽外部リンク・▽住所 を入稿形式にまとめて出力します。</p>
+        </div>
+        <div class="ai-sec"><h3>直しを当てた全文（差分確認） <span class="n" id="ai-full-n"></span></h3>
           <div class="ai-full" id="ai-full"></div>
           <div class="ai-acts"><button class="mini" id="ai-full-copy" type="button">全文をコピー</button><button class="mini apply" id="ai-full-apply" type="button">全文を反映</button></div>
           <p class="note">下の一覧に出ている［直す］と AI の直しを、原稿に当てた文です（紫が直した所）。×で消した指摘と「確かめる」は入りません。［全文を反映］は ⌘＋Z（Ctrl＋Z）1回で戻せます。</p>
@@ -1658,7 +1677,73 @@ const META = {"built": "2026-12-02", "count": 313};
       '<li><span class="t">' + (c.target ? '<span class="n">' + esc(c.target) + '</span><br>' : '') + esc(c.text) + '</span>' +
       '<span class="n">' + cpCount(c.text) + '字</span>' +
       '<button class="mini" type="button" data-ai="cap-copy" data-i="' + i + '">コピー</button></li>').join('') : none;
+    const kws = Array.isArray(r.link_keywords) ? r.link_keywords : [];
+    $('#ai-links-sec').hidden = !kws.length;
+    $('#ai-links').innerHTML = kws.map((kw) =>
+      '<a class="kw-chip" href="https://www.google.com/search?q=' + encodeURIComponent('site:munakata.keizai.biz ' + kw) + '" target="_blank" rel="noopener noreferrer">🔍 ' + esc(kw) + '</a>').join('');
     renderAIFull();
+  }
+  // ▽見出しごとに原稿テキストを分割（入稿完成フォーマットの組み立て用）
+  function splitDraftBlocks(text) {
+    const lines = text.replace(/\r\n?/g, '\n').split('\n');
+    const blocks = {};
+    const order = [];
+    let cur = null;
+    for (const line of lines) {
+      const m = line.match(/^▽(タイトル|写真タイトル|写真キャプション|本文|関連画像|関連リンク|外部リンク|住所)/);
+      if (m) {
+        cur = m[1];
+        if (!blocks[cur]) { blocks[cur] = []; order.push(cur); }
+        continue;
+      }
+      if (cur) blocks[cur].push(line);
+      else {
+        if (!blocks._raw) blocks._raw = [];
+        blocks._raw.push(line);
+      }
+    }
+    const cleanBlock = (arr) => {
+      if (!arr) return '';
+      const out = arr.filter((l) => !/^[＊*]/.test(l.trim())).join('\n').trim();
+      return out;
+    };
+    const res = {};
+    for (const k of order) res[k] = cleanBlock(blocks[k]);
+    if (!order.length && blocks._raw) {
+      const rawLines = blocks._raw.join('\n').trim().split('\n');
+      res['タイトル'] = (rawLines[0] || '').trim();
+      res['本文'] = rawLines.slice(1).join('\n').trim();
+    }
+    return res;
+  }
+  function formatCapEntry(c) {
+    const t = (c.target || '').trim();
+    const isFile = /\.(jpe?g|png|webp|heic|gif)$/i.test(t) || (t && !/^▽/.test(t) && t.length <= 50 && c.text.indexOf(t) !== 0);
+    return isFile ? t + '\n' + c.text : c.text;
+  }
+  function buildSubmissionDraft() {
+    const composed = aiFullText();
+    const b = splitDraftBlocks(composed);
+    const useTitle = $('#sub-use-title') && $('#sub-use-title').checked && aiRes && aiRes.titles && aiRes.titles[0];
+    const useCaps = $('#sub-use-caps') && $('#sub-use-caps').checked && aiRes && aiRes.captions && aiRes.captions.length;
+    const parts = [];
+    const title = useTitle ? aiRes.titles[0] : (b['タイトル'] || '');
+    if (title) parts.push('▽タイトル\n' + title);
+    const mainCap = useCaps ? formatCapEntry(aiRes.captions[0]) : (b['写真キャプション'] || '');
+    if (mainCap) parts.push('▽写真キャプション\n' + mainCap);
+    if (b['本文']) parts.push('▽本文\n' + b['本文']);
+    const subCaps = useCaps && aiRes.captions.length > 1
+      ? aiRes.captions.slice(1).map(formatCapEntry).join('\n\n')
+      : (b['関連画像'] || '');
+    if (subCaps) parts.push('▽関連画像\n' + subCaps);
+    if (b['関連リンク']) parts.push('▽関連リンク\n' + b['関連リンク']);
+    if (b['外部リンク']) parts.push('▽外部リンク\n' + b['外部リンク']);
+    if (b['住所']) parts.push('▽住所\n' + b['住所']);
+    return parts.join('\n\n');
+  }
+  function renderSubmissionDraft() {
+    if (!aiRes) return;
+    $('#ai-sub').textContent = buildSubmissionDraft();
   }
   // 直しを当てた全文：applyEdits と同じ順（後ろから・重なりは飛ばす）で当て、直した所に印を付ける
   function aiFullEdits() {
@@ -1689,6 +1774,7 @@ const META = {"built": "2026-12-02", "count": 313};
     $('#ai-full').innerHTML = html;
     $('#ai-full-n').textContent = kept.length ? '（直し ' + kept.length + 'か所）' : '（直しはありません）';
     $('#ai-full-apply').disabled = kept.length === 0;
+    renderSubmissionDraft();
   }
   function aiFullText() {
     return eng.compose(ta.value, findings);
@@ -1730,6 +1816,17 @@ const META = {"built": "2026-12-02", "count": 313};
     commit(full);
     run();
     toast('直しを当てた全文にしました（⌘＋Z／Ctrl＋Z 1回で戻せます）');
+  });
+  $('#sub-use-title').addEventListener('change', renderSubmissionDraft);
+  $('#sub-use-caps').addEventListener('change', renderSubmissionDraft);
+  $('#ai-sub-copy').addEventListener('click', () => { flush(); copyText(buildSubmissionDraft(), '入稿完成フォーマットをコピーしました'); });
+  $('#ai-sub-apply').addEventListener('click', () => {
+    flush();
+    const draft = buildSubmissionDraft();
+    if (!draft || draft === ta.value) return;
+    commit(draft);
+    run();
+    toast('入稿完成フォーマットをエディタに反映しました（⌘＋Z／Ctrl＋Z で戻せます）');
   });
   function aiStoredPass() {
     try { return localStorage.getItem(AI_PASS_KEY) || aiPassMem; } catch (e) { return aiPassMem; }
@@ -1817,7 +1914,7 @@ const META = {"built": "2026-12-02", "count": 313};
     if (j && j.ok) {
       aiSugs = Array.isArray(j.edits) ? j.edits : [];
       const arr = (v) => (Array.isArray(v) ? v : []);
-      aiRes = { review: typeof j.review === 'string' ? j.review : '', confirm: arr(j.confirm), titles: arr(j.titles), captions: arr(j.captions) };
+      aiRes = { review: typeof j.review === 'string' ? j.review : '', confirm: arr(j.confirm), titles: arr(j.titles), captions: arr(j.captions), link_keywords: arr(j.link_keywords) };
       aiUsed = true;
       run();
       renderAIPanel();
