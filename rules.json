@@ -2317,6 +2317,91 @@
   "level": 1,
   "area": "all",
   "ji": 0,
+  "re": "癒し",
+  "to": "癒やし",
+  "label": "癒し→癒やし",
+  "why": "ひらがなで書く語（基本リスト）",
+  "ch": 8,
+  "sec": "8-1 ひらがな・漢字の使い分け（用字）",
+  "r": "",
+  "stat": "",
+  "n": 0,
+  "src": "guide"
+ },
+ {
+  "id": "k138",
+  "kind": "fix",
+  "level": 1,
+  "area": "all",
+  "ji": 0,
+  "re": "日ごろ",
+  "to": "日頃",
+  "label": "日ごろ→日頃",
+  "why": "ひらがなで書く語（基本リスト）",
+  "ch": 8,
+  "sec": "8-1 ひらがな・漢字の使い分け（用字）",
+  "r": "",
+  "stat": "",
+  "n": 0,
+  "src": "guide"
+ },
+ {
+  "id": "k139",
+  "kind": "fix",
+  "level": 1,
+  "area": "all",
+  "ji": 0,
+  "re": "こまめに",
+  "to": "小まめに",
+  "label": "こまめに→小まめに",
+  "why": "ひらがなで書く語（基本リスト）",
+  "ch": 8,
+  "sec": "8-1 ひらがな・漢字の使い分け（用字）",
+  "r": "",
+  "stat": "",
+  "n": 0,
+  "src": "guide"
+ },
+ {
+  "id": "k140",
+  "kind": "fix",
+  "level": 1,
+  "area": "all",
+  "ji": 0,
+  "re": "手掛(?=[ぁ-ゖ])",
+  "to": "手が",
+  "label": "手掛ける→手がける",
+  "why": "ひらがなで書く語（基本リスト）",
+  "ch": 8,
+  "sec": "8-1 ひらがな・漢字の使い分け（用字）",
+  "r": "",
+  "stat": "",
+  "n": 0,
+  "src": "guide"
+ },
+ {
+  "id": "k141",
+  "kind": "fix",
+  "level": 1,
+  "area": "all",
+  "ji": 0,
+  "re": "町作(?=[ぁ-ゖ])",
+  "to": "まちづく",
+  "label": "町作り→まちづくり",
+  "why": "ひらがなで書く語（基本リスト）",
+  "ch": 8,
+  "sec": "8-1 ひらがな・漢字の使い分け（用字）",
+  "r": "",
+  "stat": "",
+  "n": 0,
+  "src": "guide"
+ },
+ {
+  "id": "k142",
+  "kind": "fix",
+  "level": 1,
+  "area": "all",
+  "ji": 0,
   "re": "て貰(?=[わいうえおっ])",
   "to": "てもら",
   "label": "教えて貰う→教えてもらう",
@@ -2329,7 +2414,7 @@
   "src": "guide"
  },
  {
-  "id": "k138",
+  "id": "k143",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2346,7 +2431,7 @@
   "src": "guide"
  },
  {
-  "id": "k139",
+  "id": "k144",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -2363,7 +2448,7 @@
   "src": "guide"
  },
  {
-  "id": "k140",
+  "id": "k145",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2380,7 +2465,7 @@
   "src": "guide"
  },
  {
-  "id": "k141",
+  "id": "k146",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2397,7 +2482,7 @@
   "src": "guide"
  },
  {
-  "id": "k142",
+  "id": "k147",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2414,7 +2499,7 @@
   "src": "guide"
  },
  {
-  "id": "k143",
+  "id": "k148",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2431,7 +2516,7 @@
   "src": "guide"
  },
  {
-  "id": "k144",
+  "id": "k149",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2448,7 +2533,7 @@
   "src": "guide"
  },
  {
-  "id": "k145",
+  "id": "k150",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2465,7 +2550,7 @@
   "src": "guide"
  },
  {
-  "id": "k146",
+  "id": "k151",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2482,7 +2567,7 @@
   "src": "guide"
  },
  {
-  "id": "k147",
+  "id": "k152",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2499,7 +2584,7 @@
   "src": "guide"
  },
  {
-  "id": "k148",
+  "id": "k153",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -2516,7 +2601,7 @@
   "src": "guide"
  },
  {
-  "id": "k149",
+  "id": "k154",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -2533,7 +2618,7 @@
   "src": "guide"
  },
  {
-  "id": "k150",
+  "id": "k155",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -2550,7 +2635,7 @@
   "src": "guide"
  },
  {
-  "id": "k151",
+  "id": "k156",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2567,7 +2652,7 @@
   "src": "guide"
  },
  {
-  "id": "k152",
+  "id": "k157",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2584,7 +2669,7 @@
   "src": "guide"
  },
  {
-  "id": "k153",
+  "id": "k158",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -2601,7 +2686,7 @@
   "src": "guide"
  },
  {
-  "id": "k154",
+  "id": "k159",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2618,7 +2703,7 @@
   "src": "guide"
  },
  {
-  "id": "k155",
+  "id": "k160",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -2635,7 +2720,7 @@
   "src": "guide"
  },
  {
-  "id": "k156",
+  "id": "k161",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -2652,7 +2737,7 @@
   "src": "guide"
  },
  {
-  "id": "k157",
+  "id": "k162",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2669,7 +2754,7 @@
   "src": "guide"
  },
  {
-  "id": "k158",
+  "id": "k163",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2686,7 +2771,7 @@
   "src": "guide"
  },
  {
-  "id": "k159",
+  "id": "k164",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2703,7 +2788,7 @@
   "src": "guide"
  },
  {
-  "id": "k160",
+  "id": "k165",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2720,7 +2805,7 @@
   "src": "guide"
  },
  {
-  "id": "k161",
+  "id": "k166",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2737,7 +2822,7 @@
   "src": "guide"
  },
  {
-  "id": "k162",
+  "id": "k167",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -2754,7 +2839,7 @@
   "src": "guide"
  },
  {
-  "id": "k163",
+  "id": "k168",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -2771,7 +2856,7 @@
   "src": "guide"
  },
  {
-  "id": "k164",
+  "id": "k169",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -2788,7 +2873,7 @@
   "src": "guide"
  },
  {
-  "id": "k165",
+  "id": "k170",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2805,7 +2890,7 @@
   "src": "guide"
  },
  {
-  "id": "k166",
+  "id": "k171",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2822,7 +2907,7 @@
   "src": "guide"
  },
  {
-  "id": "k167",
+  "id": "k172",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -2839,7 +2924,7 @@
   "src": "guide"
  },
  {
-  "id": "k168",
+  "id": "k173",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2856,7 +2941,7 @@
   "src": "guide"
  },
  {
-  "id": "k169",
+  "id": "k174",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2873,7 +2958,7 @@
   "src": "guide"
  },
  {
-  "id": "k170",
+  "id": "k175",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2890,7 +2975,7 @@
   "src": "guide"
  },
  {
-  "id": "k171",
+  "id": "k176",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2907,7 +2992,7 @@
   "src": "guide"
  },
  {
-  "id": "k172",
+  "id": "k177",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2924,7 +3009,7 @@
   "src": "guide"
  },
  {
-  "id": "k173",
+  "id": "k178",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -2941,7 +3026,7 @@
   "src": "guide"
  },
  {
-  "id": "k174",
+  "id": "k179",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2958,7 +3043,7 @@
   "src": "guide"
  },
  {
-  "id": "k175",
+  "id": "k180",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -2975,7 +3060,7 @@
   "src": "guide"
  },
  {
-  "id": "k176",
+  "id": "k181",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -2992,7 +3077,7 @@
   "src": "guide"
  },
  {
-  "id": "k177",
+  "id": "k182",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3009,7 +3094,7 @@
   "src": "guide"
  },
  {
-  "id": "k178",
+  "id": "k183",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -3026,7 +3111,7 @@
   "src": "guide"
  },
  {
-  "id": "k179",
+  "id": "k184",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -3043,7 +3128,7 @@
   "src": "guide"
  },
  {
-  "id": "k180",
+  "id": "k185",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3060,7 +3145,7 @@
   "src": "guide"
  },
  {
-  "id": "k181",
+  "id": "k186",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -3077,7 +3162,7 @@
   "src": "guide"
  },
  {
-  "id": "k182",
+  "id": "k187",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -3094,7 +3179,7 @@
   "src": "guide"
  },
  {
-  "id": "k183",
+  "id": "k188",
   "kind": "check",
   "level": 1,
   "area": "text",
@@ -3111,7 +3196,7 @@
   "src": "guide"
  },
  {
-  "id": "k184",
+  "id": "k189",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -3128,7 +3213,7 @@
   "src": "guide"
  },
  {
-  "id": "k185",
+  "id": "k190",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3145,7 +3230,7 @@
   "src": "guide"
  },
  {
-  "id": "k186",
+  "id": "k191",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3162,7 +3247,7 @@
   "src": "guide"
  },
  {
-  "id": "k187",
+  "id": "k192",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3179,7 +3264,7 @@
   "src": "guide"
  },
  {
-  "id": "k188",
+  "id": "k193",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3196,7 +3281,7 @@
   "src": "guide"
  },
  {
-  "id": "k189",
+  "id": "k194",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3213,7 +3298,7 @@
   "src": "guide"
  },
  {
-  "id": "k190",
+  "id": "k195",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3230,7 +3315,7 @@
   "src": "guide"
  },
  {
-  "id": "k191",
+  "id": "k196",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3247,7 +3332,7 @@
   "src": "guide"
  },
  {
-  "id": "k192",
+  "id": "k197",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3264,7 +3349,7 @@
   "src": "guide"
  },
  {
-  "id": "k193",
+  "id": "k198",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3281,7 +3366,7 @@
   "src": "guide"
  },
  {
-  "id": "k194",
+  "id": "k199",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3298,7 +3383,7 @@
   "src": "guide"
  },
  {
-  "id": "k195",
+  "id": "k200",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3315,7 +3400,7 @@
   "src": "guide"
  },
  {
-  "id": "k196",
+  "id": "k201",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3332,7 +3417,7 @@
   "src": "guide"
  },
  {
-  "id": "k197",
+  "id": "k202",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3349,7 +3434,7 @@
   "src": "guide"
  },
  {
-  "id": "k198",
+  "id": "k203",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3366,7 +3451,7 @@
   "src": "guide"
  },
  {
-  "id": "k199",
+  "id": "k204",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3383,7 +3468,7 @@
   "src": "guide"
  },
  {
-  "id": "k200",
+  "id": "k205",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3400,7 +3485,7 @@
   "src": "guide"
  },
  {
-  "id": "k201",
+  "id": "k206",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3417,7 +3502,7 @@
   "src": "guide"
  },
  {
-  "id": "k202",
+  "id": "k207",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3434,7 +3519,7 @@
   "src": "guide"
  },
  {
-  "id": "k203",
+  "id": "k208",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3451,7 +3536,7 @@
   "src": "guide"
  },
  {
-  "id": "k204",
+  "id": "k209",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3468,7 +3553,7 @@
   "src": "guide"
  },
  {
-  "id": "k205",
+  "id": "k210",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3485,7 +3570,7 @@
   "src": "guide"
  },
  {
-  "id": "k206",
+  "id": "k211",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3502,7 +3587,7 @@
   "src": "guide"
  },
  {
-  "id": "k207",
+  "id": "k212",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3519,7 +3604,7 @@
   "src": "guide"
  },
  {
-  "id": "k208",
+  "id": "k213",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -3536,7 +3621,7 @@
   "src": "guide"
  },
  {
-  "id": "k209",
+  "id": "k214",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -3553,7 +3638,7 @@
   "src": "guide"
  },
  {
-  "id": "k210",
+  "id": "k215",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3570,7 +3655,7 @@
   "src": "guide"
  },
  {
-  "id": "k211",
+  "id": "k216",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -3587,7 +3672,7 @@
   "src": "guide"
  },
  {
-  "id": "k212",
+  "id": "k217",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3604,7 +3689,7 @@
   "src": "guide"
  },
  {
-  "id": "k213",
+  "id": "k218",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3621,7 +3706,7 @@
   "src": "guide"
  },
  {
-  "id": "k214",
+  "id": "k219",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3638,7 +3723,7 @@
   "src": "guide"
  },
  {
-  "id": "k215",
+  "id": "k220",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3655,7 +3740,7 @@
   "src": "guide"
  },
  {
-  "id": "k216",
+  "id": "k221",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3672,7 +3757,7 @@
   "src": "guide"
  },
  {
-  "id": "k217",
+  "id": "k222",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3689,7 +3774,7 @@
   "src": "guide"
  },
  {
-  "id": "k218",
+  "id": "k223",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3706,7 +3791,7 @@
   "src": "guide"
  },
  {
-  "id": "k219",
+  "id": "k224",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3723,7 +3808,7 @@
   "src": "guide"
  },
  {
-  "id": "k220",
+  "id": "k225",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3740,7 +3825,7 @@
   "src": "guide"
  },
  {
-  "id": "k221",
+  "id": "k226",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3757,7 +3842,7 @@
   "src": "guide"
  },
  {
-  "id": "k222",
+  "id": "k227",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3774,7 +3859,7 @@
   "src": "guide"
  },
  {
-  "id": "k223",
+  "id": "k228",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3791,7 +3876,7 @@
   "src": "guide"
  },
  {
-  "id": "k224",
+  "id": "k229",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -3808,7 +3893,7 @@
   "src": "guide"
  },
  {
-  "id": "k225",
+  "id": "k230",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3825,7 +3910,7 @@
   "src": "guide"
  },
  {
-  "id": "k226",
+  "id": "k231",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3842,7 +3927,7 @@
   "src": "guide"
  },
  {
-  "id": "k227",
+  "id": "k232",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3859,7 +3944,7 @@
   "src": "guide"
  },
  {
-  "id": "k228",
+  "id": "k233",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3876,7 +3961,7 @@
   "src": "guide"
  },
  {
-  "id": "k229",
+  "id": "k234",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3893,7 +3978,7 @@
   "src": "guide"
  },
  {
-  "id": "k230",
+  "id": "k235",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3910,7 +3995,7 @@
   "src": "guide"
  },
  {
-  "id": "k231",
+  "id": "k236",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3927,7 +4012,7 @@
   "src": "guide"
  },
  {
-  "id": "k232",
+  "id": "k237",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3944,7 +4029,7 @@
   "src": "guide"
  },
  {
-  "id": "k233",
+  "id": "k238",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3961,7 +4046,7 @@
   "src": "guide"
  },
  {
-  "id": "k234",
+  "id": "k239",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3978,7 +4063,7 @@
   "src": "guide"
  },
  {
-  "id": "k235",
+  "id": "k240",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -3995,7 +4080,7 @@
   "src": "guide"
  },
  {
-  "id": "k236",
+  "id": "k241",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -4012,7 +4097,7 @@
   "src": "guide"
  },
  {
-  "id": "k237",
+  "id": "k242",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -4029,7 +4114,7 @@
   "src": "guide"
  },
  {
-  "id": "k238",
+  "id": "k243",
   "kind": "form",
   "level": 1,
   "area": "all",
@@ -4046,7 +4131,7 @@
   "src": "guide"
  },
  {
-  "id": "k239",
+  "id": "k244",
   "kind": "form",
   "level": 1,
   "area": "all",
@@ -4063,7 +4148,7 @@
   "src": "guide"
  },
  {
-  "id": "k240",
+  "id": "k245",
   "kind": "form",
   "level": 1,
   "area": "all",
@@ -4080,7 +4165,7 @@
   "src": "guide"
  },
  {
-  "id": "k241",
+  "id": "k246",
   "kind": "form",
   "level": 2,
   "area": "all",
@@ -4097,7 +4182,7 @@
   "src": "guide"
  },
  {
-  "id": "k242",
+  "id": "k247",
   "kind": "form",
   "level": 2,
   "area": "all",
@@ -4114,7 +4199,7 @@
   "src": "guide"
  },
  {
-  "id": "k243",
+  "id": "k248",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -4131,7 +4216,7 @@
   "src": "guide"
  },
  {
-  "id": "k244",
+  "id": "k249",
   "kind": "form",
   "level": 1,
   "area": "all",
@@ -4148,7 +4233,7 @@
   "src": "guide"
  },
  {
-  "id": "k245",
+  "id": "k250",
   "kind": "form",
   "level": 1,
   "area": "all",
@@ -4165,7 +4250,7 @@
   "src": "autopilot"
  },
  {
-  "id": "k246",
+  "id": "k251",
   "kind": "form",
   "level": 1,
   "area": "all",
@@ -4182,7 +4267,7 @@
   "src": "guide"
  },
  {
-  "id": "k247",
+  "id": "k252",
   "kind": "form",
   "level": 1,
   "area": "all",
@@ -4199,7 +4284,7 @@
   "src": "guide"
  },
  {
-  "id": "k248",
+  "id": "k253",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -4216,7 +4301,7 @@
   "src": "guide"
  },
  {
-  "id": "k249",
+  "id": "k254",
   "kind": "form",
   "level": 1,
   "area": "all",
@@ -4233,7 +4318,7 @@
   "src": "guide"
  },
  {
-  "id": "k250",
+  "id": "k255",
   "kind": "form",
   "level": 1,
   "area": "all",
@@ -4250,7 +4335,7 @@
   "src": "guide"
  },
  {
-  "id": "k251",
+  "id": "k256",
   "kind": "form",
   "level": 1,
   "area": "all",
@@ -4267,7 +4352,7 @@
   "src": "guide"
  },
  {
-  "id": "k252",
+  "id": "k257",
   "kind": "form",
   "level": 1,
   "area": "all",
@@ -4284,7 +4369,7 @@
   "src": "guide"
  },
  {
-  "id": "k253",
+  "id": "k258",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -4301,7 +4386,7 @@
   "src": "guide"
  },
  {
-  "id": "k254",
+  "id": "k259",
   "kind": "form",
   "level": 1,
   "area": "all",
@@ -4318,7 +4403,7 @@
   "src": "guide"
  },
  {
-  "id": "k255",
+  "id": "k260",
   "kind": "form",
   "level": 1,
   "area": "all",
@@ -4335,7 +4420,7 @@
   "src": "guide"
  },
  {
-  "id": "k256",
+  "id": "k261",
   "kind": "form",
   "level": 1,
   "area": "all",
@@ -4352,7 +4437,7 @@
   "src": "guide"
  },
  {
-  "id": "k257",
+  "id": "k262",
   "kind": "form",
   "level": 1,
   "area": "all",
@@ -4369,7 +4454,7 @@
   "src": "guide"
  },
  {
-  "id": "k258",
+  "id": "k263",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -4386,7 +4471,7 @@
   "src": "guide"
  },
  {
-  "id": "k259",
+  "id": "k264",
   "kind": "form",
   "level": 1,
   "area": "all",
@@ -4403,7 +4488,7 @@
   "src": "guide"
  },
  {
-  "id": "k260",
+  "id": "k265",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -4420,7 +4505,7 @@
   "src": "guide"
  },
  {
-  "id": "k261",
+  "id": "k266",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -4437,7 +4522,7 @@
   "src": "guide"
  },
  {
-  "id": "k262",
+  "id": "k267",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -4454,7 +4539,7 @@
   "src": "autopilot"
  },
  {
-  "id": "k263",
+  "id": "k268",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -4471,7 +4556,7 @@
   "src": "guide"
  },
  {
-  "id": "k264",
+  "id": "k269",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -4488,7 +4573,7 @@
   "src": "guide"
  },
  {
-  "id": "k265",
+  "id": "k270",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -4505,7 +4590,7 @@
   "src": "guide"
  },
  {
-  "id": "k266",
+  "id": "k271",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -4522,7 +4607,7 @@
   "src": "guide"
  },
  {
-  "id": "k267",
+  "id": "k272",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -4539,7 +4624,7 @@
   "src": "guide"
  },
  {
-  "id": "k268",
+  "id": "k273",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -4556,7 +4641,7 @@
   "src": "guide"
  },
  {
-  "id": "k269",
+  "id": "k274",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -4573,7 +4658,7 @@
   "src": "guide"
  },
  {
-  "id": "k270",
+  "id": "k275",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -4590,7 +4675,7 @@
   "src": "guide"
  },
  {
-  "id": "k271",
+  "id": "k276",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -4607,7 +4692,7 @@
   "src": "guide"
  },
  {
-  "id": "k272",
+  "id": "k277",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -4624,7 +4709,7 @@
   "src": "guide"
  },
  {
-  "id": "k273",
+  "id": "k278",
   "kind": "check",
   "level": 2,
   "area": "text",
@@ -4641,7 +4726,7 @@
   "src": "guide"
  },
  {
-  "id": "k274",
+  "id": "k279",
   "kind": "check",
   "level": 2,
   "area": "text",
@@ -4658,7 +4743,7 @@
   "src": "guide"
  },
  {
-  "id": "k275",
+  "id": "k280",
   "kind": "check",
   "level": 1,
   "area": "text",
@@ -4675,7 +4760,7 @@
   "src": "guide"
  },
  {
-  "id": "k276",
+  "id": "k281",
   "kind": "fix",
   "level": 1,
   "area": "title",
@@ -4692,7 +4777,7 @@
   "src": "guide"
  },
  {
-  "id": "k277",
+  "id": "k282",
   "kind": "check",
   "level": 1,
   "area": "title",
@@ -4709,7 +4794,7 @@
   "src": "guide"
  },
  {
-  "id": "k278",
+  "id": "k283",
   "kind": "fix",
   "level": 1,
   "area": "title",
@@ -4726,7 +4811,7 @@
   "src": "guide"
  },
  {
-  "id": "k279",
+  "id": "k284",
   "kind": "check",
   "level": 1,
   "area": "title",
@@ -4743,7 +4828,7 @@
   "src": "guide"
  },
  {
-  "id": "k280",
+  "id": "k285",
   "kind": "check",
   "level": 1,
   "area": "caption",
@@ -4760,7 +4845,7 @@
   "src": "guide"
  },
  {
-  "id": "k281",
+  "id": "k286",
   "kind": "check",
   "level": 1,
   "area": "caption",
@@ -4777,7 +4862,7 @@
   "src": "guide"
  },
  {
-  "id": "k282",
+  "id": "k287",
   "kind": "check",
   "level": 1,
   "area": "caption",
@@ -4794,7 +4879,7 @@
   "src": "guide"
  },
  {
-  "id": "k283",
+  "id": "k288",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -4811,7 +4896,7 @@
   "src": "autopilot"
  },
  {
-  "id": "k284",
+  "id": "k289",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -4828,7 +4913,7 @@
   "src": "autopilot"
  },
  {
-  "id": "k285",
+  "id": "k290",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -4845,7 +4930,7 @@
   "src": "autopilot"
  },
  {
-  "id": "k286",
+  "id": "k291",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -4862,7 +4947,7 @@
   "src": "autopilot"
  },
  {
-  "id": "k287",
+  "id": "k292",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -4879,7 +4964,7 @@
   "src": "autopilot"
  },
  {
-  "id": "k288",
+  "id": "k293",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -4896,7 +4981,7 @@
   "src": "autopilot"
  },
  {
-  "id": "k289",
+  "id": "k294",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -4913,7 +4998,7 @@
   "src": "autopilot"
  },
  {
-  "id": "k290",
+  "id": "k295",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -4930,7 +5015,7 @@
   "src": "autopilot"
  },
  {
-  "id": "k291",
+  "id": "k296",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -4947,7 +5032,7 @@
   "src": "autopilot"
  },
  {
-  "id": "k292",
+  "id": "k297",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -4964,7 +5049,7 @@
   "src": "autopilot"
  },
  {
-  "id": "k293",
+  "id": "k298",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -4981,7 +5066,7 @@
   "src": "autopilot"
  },
  {
-  "id": "k294",
+  "id": "k299",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -4998,7 +5083,7 @@
   "src": "guide"
  },
  {
-  "id": "k295",
+  "id": "k300",
   "kind": "form",
   "level": 1,
   "area": "all",
@@ -5015,7 +5100,7 @@
   "src": "guide"
  },
  {
-  "id": "k296",
+  "id": "k301",
   "kind": "form",
   "level": 1,
   "area": "all",
@@ -5032,7 +5117,7 @@
   "src": "guide"
  },
  {
-  "id": "k297",
+  "id": "k302",
   "kind": "form",
   "level": 1,
   "area": "title",
@@ -5049,7 +5134,7 @@
   "src": "guide"
  },
  {
-  "id": "k298",
+  "id": "k303",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -5066,7 +5151,7 @@
   "src": "guide"
  },
  {
-  "id": "k299",
+  "id": "k304",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -5083,7 +5168,7 @@
   "src": "guide"
  },
  {
-  "id": "k300",
+  "id": "k305",
   "kind": "check",
   "level": 2,
   "area": "all",
@@ -5100,7 +5185,7 @@
   "src": "guide"
  },
  {
-  "id": "k301",
+  "id": "k306",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -5117,7 +5202,7 @@
   "src": "autopilot"
  },
  {
-  "id": "k302",
+  "id": "k307",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -5134,7 +5219,7 @@
   "src": "autopilot"
  },
  {
-  "id": "k303",
+  "id": "k308",
   "kind": "check",
   "level": 1,
   "area": "all",
@@ -5151,7 +5236,7 @@
   "src": "autopilot"
  },
  {
-  "id": "k304",
+  "id": "k309",
   "kind": "check",
   "level": 2,
   "area": "text",
@@ -5168,7 +5253,75 @@
   "src": "autopilot"
  },
  {
-  "id": "k305",
+  "id": "k310",
+  "kind": "fix",
+  "level": 1,
+  "area": "all",
+  "ji": 0,
+  "re": "一つひとつ",
+  "to": "一つ一つ",
+  "label": "一つひとつ→一つ一つ",
+  "why": "記者ハンドブック準拠で「一つ一つ」（2026-12 本部修正・R61）",
+  "ch": 8,
+  "sec": "8-7 記者ハンドブック細部用字の補強",
+  "r": "",
+  "stat": "本部修正",
+  "n": 0,
+  "src": "guide"
+ },
+ {
+  "id": "k311",
+  "kind": "fix",
+  "level": 1,
+  "area": "all",
+  "ji": 0,
+  "re": "指揮をと(?=[るったてり])",
+  "to": "指揮を取",
+  "label": "指揮をとる→指揮を取る",
+  "why": "記者ハンドブック準拠で「指揮を取る」（2026-12 本部修正・R61）",
+  "ch": 8,
+  "sec": "8-7 記者ハンドブック細部用字の補強",
+  "r": "",
+  "stat": "本部修正",
+  "n": 0,
+  "src": "guide"
+ },
+ {
+  "id": "k312",
+  "kind": "fix",
+  "level": 1,
+  "area": "all",
+  "ji": 0,
+  "re": "立ち(?:よりどころ|拠り所)",
+  "to": "よりどころ",
+  "label": "立ちよりどころ→よりどころ",
+  "why": "「よりどころ」に統一（2026-12 本部修正・R61）",
+  "ch": 8,
+  "sec": "8-7 記者ハンドブック細部用字の補強",
+  "r": "",
+  "stat": "本部修正",
+  "n": 0,
+  "src": "guide"
+ },
+ {
+  "id": "k313",
+  "kind": "check",
+  "level": 2,
+  "area": "all",
+  "ji": 0,
+  "re": "孟宗竹",
+  "to": null,
+  "label": "孟宗竹→モウソウチク",
+  "why": "難読の植物和名はカタカナ表記を検討（2026-12 本部修正・R61）",
+  "ch": 8,
+  "sec": "8-7 記者ハンドブック細部用字の補強",
+  "r": "",
+  "stat": "本部修正",
+  "n": 0,
+  "src": "guide"
+ },
+ {
+  "id": "k314",
   "kind": "form",
   "level": 1,
   "area": "title",
@@ -5186,7 +5339,7 @@
   "builtin": "title_len"
  },
  {
-  "id": "k306",
+  "id": "k315",
   "kind": "check",
   "level": 1,
   "area": "title",
@@ -5204,7 +5357,7 @@
   "builtin": "title_space"
  },
  {
-  "id": "k307",
+  "id": "k316",
   "kind": "form",
   "level": 1,
   "area": "lead",
@@ -5222,7 +5375,7 @@
   "builtin": "lead_len"
  },
  {
-  "id": "k308",
+  "id": "k317",
   "kind": "form",
   "level": 1,
   "area": "text",
@@ -5240,7 +5393,7 @@
   "builtin": "body_len"
  },
  {
-  "id": "k309",
+  "id": "k318",
   "kind": "form",
   "level": 1,
   "area": "text",
@@ -5258,7 +5411,7 @@
   "builtin": "indent"
  },
  {
-  "id": "k310",
+  "id": "k319",
   "kind": "form",
   "level": 2,
   "area": "all",
@@ -5276,7 +5429,7 @@
   "builtin": "blank_space"
  },
  {
-  "id": "k311",
+  "id": "k320",
   "kind": "fix",
   "level": 1,
   "area": "all",
@@ -5294,7 +5447,7 @@
   "builtin": "nested_quote"
  },
  {
-  "id": "k312",
+  "id": "k321",
   "kind": "form",
   "level": 1,
   "area": "title",
@@ -5312,7 +5465,7 @@
   "builtin": "title_halfspace"
  },
  {
-  "id": "k313",
+  "id": "k322",
   "kind": "form",
   "level": 1,
   "area": "all",
