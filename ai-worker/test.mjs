@@ -118,10 +118,12 @@ const last = async (r) => { const ls = await lines(r); return ls[ls.length - 1];
   ok('OPTIONS に CORS（許した出どころ）', r.headers.get('Access-Control-Allow-Origin') === ORIGIN);
   r = await handle(req({ text: TEXT, pass: PASS }, { origin: 'https://evil.example' }), e, client(reply(answer())));
   ok('ほかの出どころは403', r.status === 403, r.status);
+  ok('403にもセキュリティヘッダ付与', r.headers.get('X-Robots-Tag') === 'noindex, nofollow' && r.headers.get('X-Content-Type-Options') === 'nosniff' && r.headers.get('Referrer-Policy') === 'no-referrer');
   r = await handle(req(null, { method: 'GET' }), e, client(reply(answer())));
   ok('GET は405', r.status === 405, r.status);
   r = await handle(req({ text: TEXT, pass: PASS }, { path: '/' }), e, client(reply(answer())));
   ok('/check 以外は404', r.status === 404, r.status);
+  ok('404にもセキュリティヘッダ付与', r.headers.get('X-Robots-Tag') === 'noindex, nofollow' && r.headers.get('X-Content-Type-Options') === 'nosniff' && r.headers.get('Referrer-Policy') === 'no-referrer');
   r = await handle(new Request('https://x.example/check', { method: 'POST', headers: { Origin: ORIGIN }, body: '{壊れた' }), e, client(reply(answer())));
   ok('壊れた JSON は400', r.status === 400, r.status);
   ok('呼ぶ前の失敗は JSON 1行（ページは NDJSON と同じ読み方で読める）', (await r.text()).trim().split('\n').length === 1);
@@ -153,9 +155,11 @@ const last = async (r) => { const ls = await lines(r); return ls[ls.length - 1];
   ok('NDJSON で返す', /application\/x-ndjson/.test(r.headers.get('Content-Type')), r.headers.get('Content-Type'));
   ok('CORS が付く', r.headers.get('Access-Control-Allow-Origin') === ORIGIN);
   ok('no-store', r.headers.get('Cache-Control') === 'no-store');
+  ok('NDJSONにもセキュリティヘッダ付与', r.headers.get('X-Robots-Tag') === 'noindex, nofollow' && r.headers.get('X-Content-Type-Options') === 'nosniff' && r.headers.get('Referrer-Policy') === 'no-referrer');
   const ls = await lines(r);
   const fin = ls[ls.length - 1];
   const prog = ls.slice(0, -1);
+  ok('provider と model を返す', fin.provider === 'anthropic' && fin.model === MODEL, fin.provider + '/' + fin.model);
   ok('最初の行は進み具合 {p:0}', prog.length >= 1 && prog[0].p === 0, JSON.stringify(ls[0]));
   ok('進み具合は p だけの行', prog.every((x) => Object.keys(x).join() === 'p' && typeof x.p === 'number'));
   ok('進み具合が増える（遅い答えで2行以上）', prog.length >= 2 && prog[prog.length - 1].p > 0, prog.map((x) => x.p).join(','));
@@ -446,6 +450,18 @@ function sseEvents(text, nDeltas, usage = USAGE) {
   ok('feedback：1,001字は413', r.status === 413, r.status);
   r = await handle(req({ kind: 'その他', body: 'ok' }, { path: '/feedback', origin: 'https://evil.example' }), e);
   ok('feedback：許可外のOriginは403', r.status === 403, r.status);
+  r = await handle(req({ kind: 'その他', body: 'ok' }, { path: '/feedback', origin: '' }), e);
+  ok('feedback：Origin無し直叩きも403で遮断', r.status === 403, r.status);
+  const fbCountBeforeHp = e.DB.db.prepare('SELECT COUNT(*) AS c FROM feedbacks').get().c;
+  const hpSlack = [];
+  r = await handle(
+    req({ kind: 'その他', body: 'bot spam', website: 'https://spam.example' }, { path: '/feedback' }),
+    env({ SLACK_WEBHOOK_URL: 'https://hooks.slack.com/services/T00/B00/XXX', DB: e.DB }),
+    undefined,
+    null,
+    async (u, p) => { hpSlack.push({ u, p }); return { ok: true, status: 200 }; },
+  );
+  ok('feedback：ハニーポット記入時は200吸収・D1未保存・Slack未送信', r.status === 200 && (await last(r)).ok === true && e.DB.db.prepare('SELECT COUNT(*) AS c FROM feedbacks').get().c === fbCountBeforeHp && hpSlack.length === 0);
   ok('feedback：ログに要望本文が出ない', logs.join('\n').indexOf(FB_SECRET) < 0);
 
   // Slack通知テスト

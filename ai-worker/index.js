@@ -21,6 +21,11 @@ const SQL_FB_COUNT = 'SELECT COUNT(*) AS c FROM feedbacks WHERE substr(created_a
 const SQL_FB_INS = 'INSERT INTO feedbacks (created_at, kind, body, name) VALUES (?, ?, ?, ?)';
 const FB_KINDS = ['使いやすさ・機能要望', '表記ルールの追加・修正', '不具合の報告', 'その他'];
 const FB_DAILY_LIMIT = 50;
+const SEC_HEADERS = {
+  'X-Robots-Tag': 'noindex, nofollow',
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'no-referrer',
+};
 
 function defaultClient(env) {
   // 流して受けるので時間切れは長め（ページは180秒で打ち切る）。再試行は接続の失敗・混雑の時だけ SDK が1回
@@ -49,19 +54,25 @@ export async function handle(request, env, makeClient = defaultClient, ctx = nul
   const origin = request.headers.get('Origin');
   const allowed = allowedOrigins(env);
   // ブラウザからの呼び出しは、決めた出どころ（GitHub Pages）だけ。Origin の無い呼び出し（試験の node）は合言葉で守る
-  if (origin && !allowed.includes(origin)) return new Response('forbidden', { status: 403 });
+  if (origin && !allowed.includes(origin)) {
+    return new Response('forbidden', { status: 403, headers: { 'Cache-Control': 'no-store', ...SEC_HEADERS } });
+  }
   const cors = origin ? corsHeaders(origin) : {};
   const json = (obj, status = 200) => new Response(JSON.stringify(obj) + '\n', {
     status,
-    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...cors },
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...SEC_HEADERS, ...cors },
   });
 
   const url = new URL(request.url);
   if (url.pathname !== '/check' && url.pathname !== '/feedback') return json({ ok: false, error: 'not_found' }, 404);
-  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...SEC_HEADERS, ...cors } });
   if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
 
   if (url.pathname === '/feedback') {
+    // 合言葉を持たない要望窓口は許可Origin必須（外部スクリプトのOrigin無し直叩きを遮断）
+    if (!origin || !allowed.includes(origin)) {
+      return new Response('forbidden', { status: 403, headers: { 'Cache-Control': 'no-store', ...SEC_HEADERS } });
+    }
     const len = Number(request.headers.get('Content-Length') || 0);
     if (len > 8000) return json({ ok: false, error: 'too_long' }, 413);
     let fb;
@@ -71,6 +82,11 @@ export async function handle(request, env, makeClient = defaultClient, ctx = nul
       fb = JSON.parse(raw);
     } catch (e) {
       return json({ ok: false, error: 'bad' }, 400);
+    }
+    // ハニーポット欄に値がある自動ボット送信は静かに破棄（D1保存・Slack通知をスキップ）
+    if (fb && typeof fb.website === 'string' && fb.website.trim()) {
+      log({ ev: 'feedback_honeypot' });
+      return json({ ok: true });
     }
     const kind = fb && typeof fb.kind === 'string' && FB_KINDS.includes(fb.kind) ? fb.kind : 'その他';
     const textBody = fb && typeof fb.body === 'string' ? fb.body.trim() : '';
@@ -225,7 +241,7 @@ export async function handle(request, env, makeClient = defaultClient, ctx = nul
       const rawN = Array.isArray(parsed.data.edits) ? parsed.data.edits.length : 0;
       const truncated = maxTokensHit || parsed.partial;
       log({ ev: 'ok', provider, effort, model: modelName || null, fallback, raw: rawN, n: clean.edits.length, confirm: clean.confirm.length, titles: clean.titles.length, captions: clean.captions.length, dropped: clean.dropped, stop: maxTokensHit ? 'max_tokens' : 'end_turn', ms, usd, ...usage });
-      await send({ ok: true, ...clean, raw: rawN, left, truncated, fallback, usage, usd, ms });
+      await send({ ok: true, ...clean, raw: rawN, left, truncated, fallback, provider, model: modelName || null, usage, usd, ms });
     } finally {
       if (timer) clearInterval(timer);
       if (open) { try { await writer.close(); } catch (e) { /* 閉じられている */ } }
@@ -235,7 +251,7 @@ export async function handle(request, env, makeClient = defaultClient, ctx = nul
 
   return new Response(readable, {
     status: 200,
-    headers: { 'Content-Type': 'application/x-ndjson; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...cors },
+    headers: { 'Content-Type': 'application/x-ndjson; charset=utf-8', 'Cache-Control': 'no-store', ...SEC_HEADERS, ...cors },
   });
 }
 
